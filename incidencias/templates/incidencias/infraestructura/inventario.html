@@ -15,6 +15,17 @@ Vista consolidada de ubicaciones, nodos y componentes de red registrados.
 {% block content %}
 
 <div id="inventory-page" class="page-layout">
+    {% if componentes_pendientes %}
+    <section class="page-card">
+        <div class="page-card-header">
+            <div class="page-card-heading">
+                <h3>Componentes pendientes de asignación: {{ componentes_pendientes }}</h3>
+                <p>Equipos importados que todavía necesitan asociarse a un nodo.</p>
+            </div>
+            <a class="btn btn-primary" href="{% url 'incidencias:componentes_lista' %}?pendientes=1">Asignar nodos</a>
+        </div>
+    </section>
+    {% endif %}
 
     <!-- =====================================================
          RESUMEN

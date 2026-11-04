@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib.auth.models import User
 from django.utils import timezone
+from .constants import CODIGO_NODO_PENDIENTE, NOMBRE_NODO_PENDIENTE
 from .models import (
     PerfilUsuario,
     RolUsuario,
@@ -12,7 +13,63 @@ from .models import (
     ComentarioIncidencia,
     Incidencia,
     TipoComentario,
+    OrigenIncidencia,
 )
+
+
+class IncidenciaManualForm(forms.ModelForm):
+    class Meta:
+        model = Incidencia
+        fields = [
+            "titulo", "descripcion", "nodo_afectado", "componente_principal",
+            "categoria", "tipo_afectacion", "severidad", "prioridad",
+            "fecha_deteccion", "ticket_externo", "observaciones",
+        ]
+        labels = {
+            "titulo": "Título", "descripcion": "Descripción",
+            "nodo_afectado": "Nodo afectado", "componente_principal": "Componente principal",
+            "categoria": "Categoría", "tipo_afectacion": "Tipo de afectación",
+            "severidad": "Severidad", "prioridad": "Prioridad",
+            "fecha_deteccion": "Fecha de detección", "ticket_externo": "Ticket externo",
+            "observaciones": "Observaciones",
+        }
+        widgets = {
+            "titulo": forms.TextInput(attrs={"placeholder": "Ejemplo: Router sin conexión en Cerro Miluchaca"}),
+            "ticket_externo": forms.TextInput(attrs={"placeholder": "Ejemplo: PROV-12345 (opcional)"}),
+            "descripcion": forms.Textarea(attrs={"rows": 4}),
+            "observaciones": forms.Textarea(attrs={"rows": 3}),
+            "fecha_deteccion": forms.DateTimeInput(
+                format="%Y-%m-%dT%H:%M", attrs={"type": "datetime-local"}
+            ),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.instance.origen = OrigenIncidencia.MANUAL
+        self.fields["nodo_afectado"].queryset = Nodo.objects.filter(activo=True).exclude(codigo=CODIGO_NODO_PENDIENTE).order_by("nombre")
+        self.fields["componente_principal"].queryset = ComponenteRed.objects.filter(
+            activo=True, nodo__activo=True
+        ).exclude(nodo__codigo=CODIGO_NODO_PENDIENTE).select_related("nodo").order_by("nodo__nombre", "nombre")
+        nodo_id = self.data.get(self.add_prefix("nodo_afectado")) if self.is_bound else self.initial.get("nodo_afectado")
+        try:
+            nodo_id = int(nodo_id)
+        except (TypeError, ValueError):
+            nodo_id = None
+        self.fields["componente_principal"].queryset = self.fields["componente_principal"].queryset.filter(nodo_id=nodo_id)
+        self.fields["componente_principal"].empty_label = "Seleccione un componente"
+        self.fields["titulo"].help_text = "Resumen breve del problema; aparecerá en la columna Incidencia del listado."
+        self.fields["ticket_externo"].help_text = "Número de reporte de otro sistema o proveedor. Si no existe, deje este campo vacío; el código de incidencia se genera automáticamente."
+        self.fields["categoria"].queryset = self.fields["categoria"].queryset.filter(activo=True)
+        self.fields["componente_principal"].help_text = "Seleccione un componente del nodo indicado. Obligatorio para afectación sectorial o de componente."
+        self.fields["fecha_deteccion"].initial = timezone.localtime().replace(second=0, microsecond=0)
+        for field in self.fields.values():
+            field.widget.attrs["class"] = "form-control"
+
+    def clean_fecha_deteccion(self):
+        fecha = self.cleaned_data["fecha_deteccion"]
+        if fecha > timezone.now():
+            raise forms.ValidationError("La fecha de detección no puede estar en el futuro.")
+        return fecha
 
 
 class UsuarioForm(forms.ModelForm):
@@ -262,7 +319,7 @@ class NodoForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        self.fields["ubicacion"].queryset = Ubicacion.objects.filter(activo=True).order_by("nombre")
+        self.fields["ubicacion"].queryset = Ubicacion.objects.filter(activo=True).exclude(nombre=NOMBRE_NODO_PENDIENTE).order_by("nombre")
 
         for field in self.fields.values():
             field.widget.attrs.update({"class": "form-control"})
@@ -333,7 +390,7 @@ class NodoForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        self.fields["ubicacion"].queryset = Ubicacion.objects.filter(activo=True).order_by("nombre")
+        self.fields["ubicacion"].queryset = Ubicacion.objects.filter(activo=True).exclude(nombre=NOMBRE_NODO_PENDIENTE).order_by("nombre")
 
         for field in self.fields.values():
             field.widget.attrs.update({"class": "form-control"})
@@ -441,7 +498,11 @@ class ComponenteRedForm(forms.ModelForm):
 
         self.fields["nodo"].queryset = Nodo.objects.filter(
             activo=True
-        ).order_by("codigo")
+        ).exclude(codigo=CODIGO_NODO_PENDIENTE).order_by("codigo")
+        self.fields["nodo"].empty_label = "Seleccione un nodo"
+        if self.instance.pk and self.instance.nodo.codigo == CODIGO_NODO_PENDIENTE:
+            self.initial["nodo"] = None
+            self.fields["nodo"].help_text = "Este componente está pendiente de asignación. Seleccione el nodo al que pertenece."
 
         for field in self.fields.values():
             field.widget.attrs.update({"class": "form-control"})

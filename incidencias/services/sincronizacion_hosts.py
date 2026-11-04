@@ -19,8 +19,7 @@ from ..models import (
 from ..zabbix_api import ZabbixClient
 
 
-CODIGO_NODO_PENDIENTE = "ZBX-PENDIENTE"
-NOMBRE_NODO_PENDIENTE = "Pendiente de clasificación Zabbix"
+from ..constants import CODIGO_NODO_PENDIENTE, NOMBRE_NODO_PENDIENTE
 
 
 def obtener_usuario_valido(usuario):

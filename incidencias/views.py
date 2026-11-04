@@ -32,7 +32,8 @@ from django.utils.dateparse import parse_date
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
-from .forms import AsignacionIncidenciaForm, RegistroAvanceIncidenciaForm
+from .forms import AsignacionIncidenciaForm, RegistroAvanceIncidenciaForm, IncidenciaManualForm
+from .constants import CODIGO_NODO_PENDIENTE, NOMBRE_NODO_PENDIENTE
 from .models import (
     AccionHistorial,
     AlertaZabbix,
@@ -497,7 +498,7 @@ def dashboard(request):
     # DATOS DE INFRAESTRUCTURA SECUNDARIOS
     # ==========================================================
 
-    total_nodos = Nodo.objects.count()
+    total_nodos = Nodo.objects.exclude(codigo=CODIGO_NODO_PENDIENTE).count()
     total_componentes = (
         ComponenteRed.objects.count()
     )
@@ -829,7 +830,7 @@ def ubicaciones_lista(request):
 
     query = request.GET.get("q", "")
 
-    ubicaciones = Ubicacion.objects.all().order_by("nombre")
+    ubicaciones = Ubicacion.objects.exclude(nombre=NOMBRE_NODO_PENDIENTE).order_by("nombre")
 
     if query:
         ubicaciones = ubicaciones.filter(
@@ -943,7 +944,7 @@ def nodos_lista(request):
 
     query = request.GET.get("q", "")
 
-    nodos = Nodo.objects.select_related("ubicacion").all().order_by("codigo")
+    nodos = Nodo.objects.select_related("ubicacion").exclude(codigo=CODIGO_NODO_PENDIENTE).order_by("codigo")
 
     if query:
         nodos = nodos.filter(
@@ -1066,6 +1067,9 @@ def componentes_lista(request):
         "nodo__ubicacion"
     ).all().order_by("nodo__codigo", "codigo")
 
+    if request.GET.get("pendientes") == "1":
+        componentes = componentes.filter(nodo__codigo=CODIGO_NODO_PENDIENTE)
+
     if query:
         componentes = componentes.filter(
             Q(codigo__icontains=query) |
@@ -1187,9 +1191,10 @@ def infraestructura_inventario(request):
 
     query = request.GET.get("q", "")
 
+    from django.db.models import Prefetch
     ubicaciones = Ubicacion.objects.prefetch_related(
-        "nodos__componentes_red"
-    ).all().order_by("nombre")
+        Prefetch("nodos", queryset=Nodo.objects.exclude(codigo=CODIGO_NODO_PENDIENTE).prefetch_related("componentes_red"))
+    ).exclude(nombre=NOMBRE_NODO_PENDIENTE).order_by("nombre")
 
     if query:
         ubicaciones = ubicaciones.filter(
@@ -1206,8 +1211,8 @@ def infraestructura_inventario(request):
             Q(nodos__componentes_red__modelo__icontains=query)
         ).distinct()
 
-    total_ubicaciones = Ubicacion.objects.count()
-    total_nodos = Nodo.objects.count()
+    total_ubicaciones = Ubicacion.objects.exclude(nombre=NOMBRE_NODO_PENDIENTE).count()
+    total_nodos = Nodo.objects.exclude(codigo=CODIGO_NODO_PENDIENTE).count()
     total_componentes = ComponenteRed.objects.count()
     componentes_activos = ComponenteRed.objects.filter(activo=True).count()
     componentes_caidos = ComponenteRed.objects.filter(estado_operativo="CAIDO").count()
@@ -1222,6 +1227,7 @@ def infraestructura_inventario(request):
         "componentes_activos": componentes_activos,
         "componentes_caidos": componentes_caidos,
         "componentes_mantenimiento": componentes_mantenimiento,
+        "componentes_pendientes": ComponenteRed.objects.filter(nodo__codigo=CODIGO_NODO_PENDIENTE).count(),
     }
 
     return render(request, "incidencias/infraestructura/inventario.html", context)
@@ -2101,6 +2107,7 @@ def incidencias_page(request):
 
     nodos = (
         Nodo.objects
+        .exclude(codigo=CODIGO_NODO_PENDIENTE)
         .filter(activo=True)
         .order_by(
             "codigo",
@@ -2141,6 +2148,7 @@ def incidencias_page(request):
     # ==========================================================
 
     context = {
+        "puede_crear_incidencia": es_operacion_noc(request.user),
         "incidencias": incidencias,
         "total_incidencias": total_general,
 
@@ -2166,6 +2174,35 @@ def incidencias_page(request):
         "incidencias/incidencias/lista.html",
         context,
     )
+
+
+@login_required
+@user_passes_test(es_operacion_noc, login_url="incidencias:acceso_denegado")
+def incidencia_crear(request):
+    form = IncidenciaManualForm(request.POST if request.method == "POST" else None)
+    if request.method == "POST" and form.is_valid():
+        try:
+            with transaction.atomic():
+                incidencia = form.save(commit=False)
+                incidencia.registrado_por = request.user
+                incidencia.creado_por = request.user
+                incidencia.actualizado_por = request.user
+                incidencia.save()
+                HistorialIncidencia.objects.create(
+                    incidencia=incidencia, usuario=request.user,
+                    accion=AccionHistorial.CREACION, estado_nuevo=incidencia.estado,
+                    descripcion="Incidencia registrada manualmente.",
+                    creado_por=request.user, actualizado_por=request.user,
+                )
+            messages.success(request, f"Incidencia {incidencia.codigo} creada correctamente.")
+            return redirect("incidencias:incidencia_detalle", incidencia_id=incidencia.pk)
+        except ValidationError as error:
+            form.add_error(None, "; ".join(error.messages))
+    componentes = list(ComponenteRed.objects.filter(activo=True, nodo__activo=True).exclude(nodo__codigo=CODIGO_NODO_PENDIENTE)
+                       .order_by("nombre").values("id", "nodo_id", "codigo", "nombre"))
+    return render(request, "incidencias/incidencias/formulario.html", {
+        "form": form, "componentes_por_nodo": componentes,
+    })
 
 
 @login_required
@@ -4997,6 +5034,7 @@ def reporte_sla_tiempos(request):
 
     nodos = (
         Nodo.objects
+        .exclude(codigo=CODIGO_NODO_PENDIENTE)
         .filter(activo=True)
         .order_by(
             "codigo",

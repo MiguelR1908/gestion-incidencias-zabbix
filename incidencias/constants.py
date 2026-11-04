@@ -1,0 +1,2 @@
+CODIGO_NODO_PENDIENTE = "ZBX-PENDIENTE"
+NOMBRE_NODO_PENDIENTE = "Pendiente de clasificación Zabbix"

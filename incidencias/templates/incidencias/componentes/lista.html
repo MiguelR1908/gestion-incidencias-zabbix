@@ -116,7 +116,9 @@ Administración de routers, radios AP, switches, UPS y demás equipos asociados 
                                 <td>{{ componente.nombre }}</td>
 
                                 <td>
-                                    {% if componente.nodo %}
+                                    {% if componente.nodo.codigo == 'ZBX-PENDIENTE' %}
+                                        <span class="badge badge-warning">Sin nodo asignado</span>
+                                    {% elif componente.nodo %}
                                         {{ componente.nodo.codigo }}
                                     {% else %}
                                         —

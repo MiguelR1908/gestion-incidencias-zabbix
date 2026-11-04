@@ -201,6 +201,11 @@ Registro, seguimiento, asignación y cierre de incidencias operativas.
             </div>
 
             <div class="incident-toolbar-actions">
+                {% if puede_crear_incidencia %}
+                <a href="{% url 'incidencias:incidencia_crear' %}" class="btn btn-primary">
+                    <span aria-hidden="true">+</span> Nueva incidencia
+                </a>
+                {% endif %}
 
                 <!-- Indicador de recarga automática de la pantalla -->
                 <div

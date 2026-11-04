@@ -1,0 +1,62 @@
+{% extends "incidencias/base.html" %}
+{% block title %}Nueva incidencia | Fiber Z NOC{% endblock %}
+{% block page_title %}Nueva incidencia{% endblock %}
+{% block page_subtitle %}Registro manual de una incidencia operativa.{% endblock %}
+{% block content %}
+<div class="page-layout">
+    <section class="page-card">
+        <header class="page-card-header">
+            <div class="page-card-heading">
+                <h3>Crear incidencia manual</h3>
+                <p>El código, el usuario de registro y el SLA se asignan automáticamente. La incidencia quedará pendiente de asignación.</p>
+            </div>
+            <div class="page-card-actions">
+                <a href="{% url 'incidencias:incidencias' %}" class="btn btn-secondary">Volver</a>
+            </div>
+        </header>
+        <div class="page-card-body">
+            <form method="post" class="form-grid">
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                <div class="alert alert-danger form-full-width" role="alert">{{ form.non_field_errors }}</div>
+                {% endif %}
+                {% for field in form %}
+                <div class="form-group{% if field.name == 'descripcion' or field.name == 'observaciones' %} form-full-width{% endif %}">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+                    {{ field }}
+                    {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+                    {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                </div>
+                {% endfor %}
+                <div class="form-full-width page-card-actions">
+                    <button type="submit" class="btn btn-primary">Crear incidencia</button>
+                    <a href="{% url 'incidencias:incidencias' %}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </section>
+</div>
+{{ componentes_por_nodo|json_script:"componentes-por-nodo" }}
+<script>
+(() => {
+    const nodo = document.getElementById('id_nodo_afectado');
+    const componente = document.getElementById('id_componente_principal');
+    const componentes = JSON.parse(document.getElementById('componentes-por-nodo').textContent);
+    function actualizarComponentes() {
+        const anterior = componente.value;
+        const disponibles = componentes.filter(item => String(item.nodo_id) === nodo.value);
+        const mensaje = !nodo.value ? 'Seleccione primero un nodo' :
+            disponibles.length ? 'Seleccione un componente' : 'Este nodo no tiene componentes activos';
+        componente.replaceChildren(new Option(mensaje, ''));
+        disponibles.forEach(item => componente.add(new Option(`${item.codigo} - ${item.nombre}`, item.id)));
+        if (disponibles.some(item => String(item.id) === anterior)) componente.value = anterior;
+        componente.disabled = !nodo.value || !disponibles.length;
+    }
+    nodo.addEventListener('change', () => {
+        componente.value = '';
+        actualizarComponentes();
+    });
+    actualizarComponentes();
+})();
+</script>
+{% endblock %}

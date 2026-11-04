@@ -56,6 +56,7 @@ Complete los datos técnicos y operativos del componente de red.
                 <div class="form-group">
                     <label for="{{ form.nodo.id_for_label }}">Nodo asociado</label>
                     {{ form.nodo }}
+                    {% if form.nodo.help_text %}<small class="field-help">{{ form.nodo.help_text }}</small>{% endif %}
                     {% for error in form.nodo.errors %}
                         <small class="field-error">{{ error }}</small>
                     {% endfor %}

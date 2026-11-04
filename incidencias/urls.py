@@ -7,6 +7,7 @@ app_name = "incidencias"
 
 
 urlpatterns = [
+    path("incidencias/crear/", views.incidencia_crear, name="incidencia_crear"),
 
     # ==========================================================
     # DASHBOARD
