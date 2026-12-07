@@ -1,0 +1,13 @@
+{% if datos %}
+<div class="zabbix-recovery-card">
+    <div class="zabbix-recovery-heading">
+        <div><span class="zabbix-recovery-label">Alerta recuperada</span><strong class="zabbix-recovery-title">{{ datos.alerta }}</strong></div>
+        {% if datos.duracion %}<div class="zabbix-recovery-duration"><span class="zabbix-recovery-label">Duración de la afectación</span><strong>{{ datos.duracion }}</strong></div>{% endif %}
+    </div>
+    <dl class="zabbix-recovery-identifiers">
+        <div><dt>Trigger ID</dt><dd>{{ datos.trigger }}</dd></div>
+        <div><dt>Evento del problema</dt><dd>{{ datos.problema }}</dd></div>
+        <div><dt>Evento de recuperación</dt><dd>{{ datos.recuperacion }}</dd></div>
+    </dl>
+</div>
+{% else %}<div class="incident-history-description">{{ descripcion|linebreaksbr }}</div>{% endif %}

@@ -1,0 +1,8 @@
+{% if campos %}
+<div class="zabbix-event-card">
+    <strong class="zabbix-event-title">{{ titulo }}</strong>
+    <dl class="zabbix-event-facts">
+        {% for etiqueta, valor in campos %}<div{% if etiqueta == 'Tiempo activo al crear la incidencia' or etiqueta == 'Tiempo mínimo requerido' %} class="zabbix-time-fact"{% endif %}><dt>{{ etiqueta }}:</dt><dd>{{ valor }}</dd></div>{% endfor %}
+    </dl>
+</div>
+{% else %}<div class="incident-history-description">{{ descripcion|linebreaksbr }}</div>{% endif %}

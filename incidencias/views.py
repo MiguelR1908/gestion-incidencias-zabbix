@@ -22,8 +22,12 @@ from django.contrib.auth.decorators import (
 )
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
+from django.core.paginator import Paginator
 from django.db import transaction
 from django.db.models import Case, Count, IntegerField, Q, Value, When
+from .services.listado_noc import (
+    FILTROS_NOC, ORDENES_NOC, anotar_estado_noc, filtrar_estado_noc, ordenar_estado_noc,
+)
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -49,6 +53,7 @@ from .models import (
     Nodo,
     NotificacionIncidencia,
     SLAIncidencia,
+    Severidad,
     TipoComentario,
     Ubicacion,
     calcular_minutos,
@@ -2101,6 +2106,19 @@ def incidencias_page(request):
         base_incidencias,
     )
 
+    filtro_noc = request.GET.get("operativa", "")
+    if filtro_noc not in dict(FILTROS_NOC):
+        filtro_noc = ""
+    orden_noc = request.GET.get("ordenar", "actividad_desc")
+    if orden_noc not in dict(ORDENES_NOC):
+        orden_noc = "actividad_desc"
+    base_noc = anotar_estado_noc(incidencias)
+    contadores_noc = [
+        {"valor": valor, "etiqueta": etiqueta, "total": filtrar_estado_noc(base_noc, valor).count()}
+        for valor, etiqueta in FILTROS_NOC if valor in ("activas", "recuperadas", "reincidentes", "cerradas")
+    ]
+    incidencias = ordenar_estado_noc(filtrar_estado_noc(base_noc, filtro_noc), orden_noc)
+
     # ==========================================================
     # NODOS PARA SELECT
     # ==========================================================
@@ -2119,44 +2137,29 @@ def incidencias_page(request):
     # RESUMEN DEL RESULTADO FILTRADO
     # ==========================================================
 
-    total_general = incidencias.count()
-
-    incidencias_detectadas = incidencias.filter(
-        estado=EstadoIncidencia.DETECTADA,
-    ).count()
-
-    incidencias_en_proceso = incidencias.filter(
-        estado__in=[
-            EstadoIncidencia.ASIGNADA,
-            EstadoIncidencia.EN_ATENCION,
-        ],
-    ).count()
-
-    incidencias_altas = incidencias.filter(
-        severidad__in=[
-            "ALTA",
-            "CRITICA",
-        ],
-    ).count()
-
-    incidencias_cerradas = incidencias.filter(
-        estado=EstadoIncidencia.CERRADA,
-    ).count()
+    paginador = Paginator(incidencias, 25)
+    total_general = paginador.count
 
     # ==========================================================
     # CONTEXTO
     # ==========================================================
 
+    pagina = paginador.get_page(request.GET.get("page"))
     context = {
         "puede_crear_incidencia": es_operacion_noc(request.user),
-        "incidencias": incidencias,
+        "puede_asignar_incidencia": es_operacion_noc(request.user),
+        "contadores_noc": contadores_noc,
+        "page_obj": pagina,
+        "estados_noc": EstadoIncidencia.choices,
+        "severidades_noc": Severidad.choices,
+        "filtros_noc": FILTROS_NOC,
+        "filtro_noc": filtro_noc,
+        "ordenes_noc": ORDENES_NOC,
+        "orden_noc": orden_noc,
+        "incidencias": pagina.object_list,
         "total_incidencias": total_general,
 
         "total_general": total_general,
-        "incidencias_detectadas": incidencias_detectadas,
-        "incidencias_en_proceso": incidencias_en_proceso,
-        "incidencias_altas": incidencias_altas,
-        "incidencias_cerradas": incidencias_cerradas,
 
         "nodos": nodos,
 
@@ -2461,6 +2464,9 @@ def incidencia_detalle(request, incidencia_id):
         .select_related("usuario")
         .order_by("-fecha_evento")
     )
+    mostrar_notificaciones = request.GET.get("mostrar_notificaciones") == "1"
+    if not mostrar_notificaciones:
+        historial = historial.exclude(accion=AccionHistorial.NOTIFICACION)
 
 
     # ==========================================================
@@ -2571,6 +2577,12 @@ def incidencia_detalle(request, incidencia_id):
                     # ESCALAMIENTO / REASIGNACIÓN
                     # ==================================================
 
+                    # Revalidar permisos y estado después de adquirir el bloqueo.
+                    if incidencia_bloqueada.estado in [EstadoIncidencia.CERRADA, EstadoIncidencia.CANCELADA]:
+                        raise ValidationError("La incidencia ya está finalizada y no admite acciones.")
+                    if es_tecnico and incidencia_bloqueada.tecnico_asignado_id != request.user.pk:
+                        raise ValidationError("La incidencia ya no está bajo tu responsabilidad.")
+
                     if tipo == TipoComentario.ESCALAMIENTO:
 
                         nuevo_tecnico = (
@@ -2583,6 +2595,9 @@ def incidencia_detalle(request, incidencia_id):
                             incidencia_bloqueada
                             .tecnico_asignado
                         )
+
+                        if tecnico_anterior and tecnico_anterior.pk == nuevo_tecnico.pk:
+                            raise ValidationError("El nuevo responsable ya es el técnico actual.")
 
 
                         AsignacionIncidencia.objects.create(
@@ -2892,13 +2907,23 @@ def incidencia_detalle(request, incidencia_id):
     # TEMPLATE
     # ==========================================================
 
+    incidencia_noc = anotar_estado_noc(Incidencia.objects.filter(pk=incidencia.pk)).get()
+    if request.method == "GET" and request.GET.get("panel") == "1":
+        return render(request, "incidencias/incidencias/panel.html", {
+            "incidencia": incidencia, "noc": incidencia_noc, "historial": historial,
+            "mostrar_notificaciones": mostrar_notificaciones,
+            "puede_asignar": es_operacion_noc(request.user),
+        })
+
     return render(
         request,
         "incidencias/incidencias/detalle.html",
         {
             "incidencia": incidencia,
+            "noc": incidencia_noc,
             "historial": historial,
             "form_avance": form_avance,
+            "mostrar_notificaciones": mostrar_notificaciones,
 
             # Permisos para el template
             "es_tecnico": es_tecnico,

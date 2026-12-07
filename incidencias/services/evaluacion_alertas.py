@@ -116,6 +116,10 @@ def evaluar_alerta_para_incidencia(alerta, usuario=None):
 
         if incidencia_existente:
 
+            if alerta.incidencia_seguimiento_id != incidencia_existente.pk:
+                alerta.incidencia_seguimiento = incidencia_existente
+                alerta.save(update_fields=["incidencia_seguimiento"])
+
             # Si existe una incidencia, aseguramos que la alerta
             # quede marcada como procesada.
             if not alerta.procesada:
@@ -281,6 +285,7 @@ def evaluar_alerta_para_incidencia(alerta, usuario=None):
             # La nueva alerta queda procesada para que una siguiente
             # sincronización no vuelva a registrar la misma recurrencia.
             alerta.procesada = True
+            alerta.incidencia_seguimiento = incidencia_activa
 
             if usuario_valido:
                 alerta.actualizado_por = usuario_valido
@@ -293,6 +298,8 @@ def evaluar_alerta_para_incidencia(alerta, usuario=None):
                 incidencia=incidencia_activa,
                 usuario=usuario_valido,
                 accion=AccionHistorial.REINCIDENCIA_ALERTA,
+                fecha_evento=alerta.fecha_evento,
+                campo_modificado="estado_zabbix", valor_nuevo=EstadoZabbix.PROBLEM,
                 estado_anterior=estado_anterior,
                 estado_nuevo=incidencia_activa.estado,
                 descripcion=(
@@ -451,6 +458,7 @@ def evaluar_alerta_para_incidencia(alerta, usuario=None):
         )
 
         incidencia.save()
+        alerta.incidencia_seguimiento = incidencia
         crear_notificacion_sistema(
             incidencia=incidencia,
             mensaje=(
@@ -480,11 +488,14 @@ def evaluar_alerta_para_incidencia(alerta, usuario=None):
             incidencia=incidencia,
             usuario=usuario_valido,
             accion=AccionHistorial.CREACION,
+            fecha_evento=alerta.fecha_evento,
+            campo_modificado="estado_zabbix", valor_nuevo=EstadoZabbix.PROBLEM,
             estado_nuevo=incidencia.estado,
 
             descripcion=(
                 "Incidencia creada automáticamente desde una "
                 "alerta de Zabbix. "
+                f"PROBLEM. Event ID: {alerta.event_id}. Trigger ID: {alerta.trigger_id or 'Sin trigger'}. "
                 f"Severidad: {alerta.get_severidad_display()}. "
                 f"Tiempo activa: {minutos_activa:.1f} minutos. "
                 f"Tiempo mínimo requerido: "

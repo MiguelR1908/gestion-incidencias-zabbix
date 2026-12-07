@@ -129,6 +129,37 @@ class ZabbixClient:
             auth=True,
         )
 
+    def obtener_recuperaciones(self, event_ids):
+        """Confirma recuperaciones por ID, sin inferirlas de problemas ausentes."""
+        if not event_ids:
+            return []
+        self.login()
+        recuperaciones = []
+        for inicio in range(0, len(event_ids), 200):
+            eventos = self._request("event.get", {
+                "output": ["eventid", "r_eventid"],
+                "eventids": event_ids[inicio:inicio + 200],
+                "source": 0, "object": 0,
+            })
+            resueltos = [e for e in eventos if e.get("r_eventid") not in (None, "", "0", 0)]
+            if not resueltos:
+                continue
+            recuperados = self._request("event.get", {
+                "output": ["eventid", "clock"],
+                "eventids": list({str(e["r_eventid"]) for e in resueltos}),
+                "source": 0, "object": 0,
+            })
+            fechas = {str(e["eventid"]): e["clock"] for e in recuperados}
+            for evento in resueltos:
+                recovery_id = str(evento["r_eventid"])
+                if recovery_id not in fechas:
+                    raise ZabbixAPIError(f"No se pudo obtener la fecha del evento de recuperación {recovery_id}.")
+                recuperaciones.append({
+                    "eventid": str(evento["eventid"]),
+                    "r_eventid": recovery_id, "r_clock": fechas[recovery_id],
+                })
+        return recuperaciones
+
     def obtener_problemas_activos(self):
         """
         Consulta problemas activos desde Zabbix.

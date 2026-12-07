@@ -1,16 +1,22 @@
 from datetime import datetime
 
 from django.utils import timezone
+from django.db import transaction
 
 from ..models import (
     AlertaZabbix,
     ComponenteRed,
     LogIntegracionZabbix,
+    AccionHistorial,
+    EstadoZabbix,
+    HistorialIncidencia,
+    Incidencia,
 )
 from ..zabbix_api import ZabbixClient
 from .evaluacion_alertas import (
     evaluar_alerta_para_incidencia,
 )
+from .listado_noc import formatear_duracion
 
 
 def obtener_usuario_valido(usuario):
@@ -70,6 +76,42 @@ def crear_cliente_zabbix(configuracion):
     )
 
 
+def registrar_recuperacion_alerta(evento, usuario=None):
+    """Guarda RESOLVED y su historial de forma atómica e idempotente."""
+    usuario = obtener_usuario_valido(usuario)
+    fecha = datetime.fromtimestamp(int(evento["r_clock"]), tz=timezone.get_current_timezone())
+    with transaction.atomic():
+        alerta = AlertaZabbix.objects.select_for_update().get(event_id=str(evento["eventid"]))
+        if alerta.estado_zabbix == EstadoZabbix.RESOLVED:
+            return False
+        if fecha < alerta.fecha_evento:
+            raise ValueError("La recuperación no puede ser anterior al problema Zabbix.")
+        # La recuperación también se conserva si el componente se desactivó.
+        AlertaZabbix.objects.filter(pk=alerta.pk).update(
+            estado_zabbix=EstadoZabbix.RESOLVED,
+            fecha_recuperacion=fecha, recovery_event_id=str(evento["r_eventid"]),
+            actualizado_por=usuario,
+        )
+        if alerta.incidencia_seguimiento_id:
+            incidencia = Incidencia.objects.select_for_update().get(pk=alerta.incidencia_seguimiento_id)
+            HistorialIncidencia.objects.create(
+                incidencia=incidencia, usuario=usuario,
+                accion=AccionHistorial.RECUPERACION_ALERTA,
+                campo_modificado="estado_zabbix",
+                valor_anterior=EstadoZabbix.PROBLEM, valor_nuevo=EstadoZabbix.RESOLVED,
+                fecha_evento=fecha,
+                descripcion=(
+                    f"Zabbix registró RESOLVED: recuperación de la alerta '{alerta.nombre_alerta}'. "
+                    f"Trigger ID: {alerta.trigger_id or 'Sin trigger'}. "
+                    f"Event ID: {alerta.event_id}. Recovery Event ID: {evento['r_eventid']}. "
+                    f"Duración de la afectación: {formatear_duracion(fecha - alerta.fecha_evento)}. "
+                    "El estado administrativo del ticket se mantiene sin cambios."
+                ),
+                creado_por=usuario, actualizado_por=usuario,
+            )
+        return True
+
+
 def sincronizar_alertas_zabbix(
     configuracion,
     usuario=None,
@@ -101,6 +143,7 @@ def sincronizar_alertas_zabbix(
     total_esperando = 0
     total_no_aplican = 0
     total_errores = 0
+    total_recuperadas = 0
 
     errores = []
     evaluaciones = []
@@ -276,7 +319,7 @@ def sincronizar_alertas_zabbix(
                         tz=timezone.get_current_timezone(),
                     )
                 else:
-                    fecha_evento = timezone.now()
+                    raise ValueError("Zabbix no devolvió la fecha real del evento (clock).")
 
                 # =================================================
                 # 3. MAPEAR SEVERIDAD ZABBIX → SISTEMA
@@ -359,12 +402,16 @@ def sincronizar_alertas_zabbix(
                     "actualizado_por": usuario_valido,
                 }
 
-                alerta, creada = (
-                    AlertaZabbix.objects.update_or_create(
-                        event_id=event_id,
-                        defaults=defaults,
+                with transaction.atomic():
+                    # Un snapshot PROBLEM anterior a una recuperación ya
+                    # procesada no debe reabrir el mismo Event ID.
+                    alerta, creada = AlertaZabbix.objects.select_for_update().get_or_create(
+                        event_id=event_id, defaults=defaults,
                     )
-                )
+                    if not creada and alerta.estado_zabbix != EstadoZabbix.RESOLVED:
+                        for campo, valor in defaults.items():
+                            setattr(alerta, campo, valor)
+                        alerta.save()
 
                 if creada:
                     total_creadas += 1
@@ -443,6 +490,19 @@ def sincronizar_alertas_zabbix(
                 evaluaciones.append(error)
 
         # ========================================================
+        # Confirmar recuperaciones incluso de eventos originales o reincidentes
+        # antiguos: problem.get solo devuelve los problemas activos.
+        pendientes = list(AlertaZabbix.objects.filter(
+            estado_zabbix=EstadoZabbix.PROBLEM,
+        ).values_list("event_id", flat=True))
+        for evento in cliente.obtener_recuperaciones(pendientes):
+            try:
+                if registrar_recuperacion_alerta(evento, usuario_valido):
+                    total_recuperadas += 1
+            except Exception as exc:
+                total_errores += 1
+                errores.append({"event_id": evento.get("eventid"), "estado": "ERROR_RECUPERACION", "error": str(exc)})
+
         # 6. CONSTRUIR RESUMEN
         # ========================================================
 
@@ -451,6 +511,7 @@ def sincronizar_alertas_zabbix(
             f"Consultadas: {total_alertas}. "
             f"Nuevas: {total_creadas}. "
             f"Actualizadas: {total_actualizadas}. "
+            f"Recuperadas: {total_recuperadas}. "
             f"Sin componente: {total_sin_componente}. "
             f"Incidencias creadas: "
             f"{total_incidencias_creadas}. "
@@ -478,12 +539,14 @@ def sincronizar_alertas_zabbix(
             total_procesadas=(
                 total_creadas
                 + total_actualizadas
+                + total_recuperadas
             ),
             total_errores=total_errores,
             fecha_inicio=fecha_inicio,
             fecha_fin=timezone.now(),
             detalle_json={
                 "total_alertas": total_alertas,
+                "total_recuperadas": total_recuperadas,
                 "total_creadas": total_creadas,
                 "total_actualizadas": (
                     total_actualizadas
@@ -513,6 +576,7 @@ def sincronizar_alertas_zabbix(
             "consultadas": total_alertas,
             "creadas": total_creadas,
             "actualizadas": total_actualizadas,
+            "recuperadas": total_recuperadas,
             "sin_componente": total_sin_componente,
             "incidencias_creadas": (
                 total_incidencias_creadas

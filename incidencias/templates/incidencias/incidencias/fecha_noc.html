@@ -1,0 +1,4 @@
+{% load tz %}
+{% if fecha %}
+<div class="incident-date-cell detail-time-stamp"><span>{{ fecha|localtime|date:"d/m/Y" }}</span><strong>{{ fecha|localtime|date:"H:i:s" }}</strong></div>
+{% else %}<span class="incident-empty-value">—</span>{% endif %}

@@ -1,0 +1,32 @@
+:root,html[data-theme='dark'],html[data-theme='light'] {
+    --primary: var(--ui-primary); --secondary: var(--ui-sidebar); --accent: var(--ui-focus); --primary-fg: var(--ui-text);
+    --body-bg: var(--ui-bg); --body-fg: var(--ui-text); --body-quiet-color: var(--ui-muted); --body-loud-color: var(--ui-text);
+    --darkened-bg: var(--ui-sidebar); --selected-bg: var(--ui-surface-raised); --selected-row: var(--ui-surface-raised);
+    --hairline-color: var(--ui-border); --border-color: var(--ui-border);
+    --header-bg: var(--ui-sidebar); --header-color: var(--ui-text); --header-link-color: var(--ui-text);
+    --breadcrumbs-bg: var(--ui-surface); --breadcrumbs-fg: var(--ui-muted);
+    --link-fg: #9bcbff; --link-hover-color: #d3eaff; --link-selected-fg: #d3eaff;
+    --button-bg: var(--ui-primary); --default-button-bg: var(--ui-primary);
+    --button-hover-bg: var(--ui-primary-hover); --default-button-hover-bg: var(--ui-primary-hover);
+    --close-button-bg: var(--ui-neutral-bg); --close-button-hover-bg: var(--ui-surface-raised);
+}
+body { font-size: 14px; line-height: 1.6; }
+#header { gap: 16px; flex-wrap: wrap; }
+#content { padding: 24px; min-width: 0; }
+#content-main,.module,.form-row { min-width: 0; }
+.module { background: var(--ui-surface); border-radius: 10px; overflow: auto; }
+.module h2,.module caption { background: var(--ui-surface-raised); font-size: 14px; padding: 12px; }
+th,td { font-size: 13px; line-height: 1.6; padding: 10px; overflow-wrap: anywhere; }
+input,textarea,select,.form-row label { font-size: 14px; }
+.help,.helptext,div.help,.form-row p { font-size: 13px; line-height: 1.6; color: var(--ui-muted); }
+#user-tools,.object-tools a,.module caption .section,.actions,.actions label,.module small { font-size: 12px; }
+#container #user-tools :is(a,strong,span) { font-size: 12px; }
+#header #user-tools button,#container .object-tools a { font-size: 12px; }
+#container :is(.small,.mini,h5,blockquote,.datetimeshortcuts,.timezonewarning,.inline-related h3,.inline-group th) { font-size: 12px; }
+#container .help,#container .helptext,#container .help li { font-size: 13px; }
+#container .inline-group :is(th,td,label,small,span,a,p),#container .form-row :is(label,small,span,p,a) { font-size: max(12px,1em); }
+.form-row { padding: 16px; }
+.form-row input:not([type='checkbox']),.form-row textarea,.form-row select { max-width: 100%; box-sizing: border-box; }
+.submit-row { display: flex; flex-wrap: wrap; gap: 12px; background: var(--ui-surface); border-color: var(--ui-border); }
+:is(input,select,textarea,button,a):focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 3px; }
+@media(max-width: 820px) { #content { padding: 16px; } .aligned .form-row div { max-width: 100%; } }

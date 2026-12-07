@@ -1,0 +1,5 @@
+<form method="get" action="{% url 'incidencias:incidencia_detalle' incidencia.pk %}#bitacora" class="history-notifications-filter" data-noc-history-filter>
+    {% for clave, valor in request.GET.items %}{% if clave != 'mostrar_notificaciones' %}<input type="hidden" name="{{ clave }}" value="{{ valor }}">{% endif %}{% endfor %}
+    <label><input type="checkbox" name="mostrar_notificaciones" value="1"{% if mostrar_notificaciones %} checked{% endif %} data-notifications-filter> Mostrar notificaciones</label>
+    <button type="submit" class="btn btn-secondary">Aplicar</button>
+</form>

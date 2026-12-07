@@ -2,7 +2,7 @@ import uuid
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
-from django.db import models
+from django.db import models, transaction
 from django.db.models import Q
 from django.utils import timezone
 
@@ -169,6 +169,7 @@ class EstadoNotificacion(models.TextChoices):
 class AccionHistorial(models.TextChoices):
     CREACION = "CREACION", "Creación"
     REINCIDENCIA_ALERTA = "REINCIDENCIA_ALERTA", "Reincidencia de Alerta"
+    RECUPERACION_ALERTA = "RECUPERACION_ALERTA", "Recuperación de alerta Zabbix (RESOLVED)"
     ASIGNACION = "ASIGNACION", "Asignación"
     REASIGNACION = "REASIGNACION", "Reasignación"
     NOTIFICACION = "NOTIFICACION", "Notificación"
@@ -684,6 +685,11 @@ class ConfiguracionZabbix(ModeloCatalogo):
 # =====================================================
 
 class AlertaZabbix(ModeloAuditoria):
+    incidencia_seguimiento = models.ForeignKey(
+        "Incidencia", on_delete=models.SET_NULL, related_name="alertas_seguimiento",
+        blank=True, null=True,
+    )
+
     componente_red = models.ForeignKey(
         ComponenteRed,
         on_delete=models.PROTECT,
@@ -1341,10 +1347,17 @@ class AsignacionIncidencia(ModeloAuditoria):
                     "El técnico seleccionado no se encuentra disponible."
                 )
 
+    @transaction.atomic
     def save(self, *args, **kwargs):
+        instancia_original = self.incidencia
+        incidencia = Incidencia.objects.select_for_update().get(pk=self.incidencia_id)
+        self.incidencia = incidencia
         self.full_clean()
 
-        incidencia = self.incidencia
+        # Guardar una asignación histórica no debe cambiar el responsable actual.
+        if not self.activo:
+            return super().save(*args, **kwargs)
+
         tecnico_anterior = incidencia.tecnico_asignado
         estado_anterior = incidencia.estado
 
@@ -1411,6 +1424,9 @@ class AsignacionIncidencia(ModeloAuditoria):
             "descripcion": descripcion,
             "creado_por": self.asignado_por,
             "actualizado_por": self.asignado_por,
+            "campo_modificado": "tecnico_asignado",
+            "valor_anterior": str(tecnico_anterior) if tecnico_anterior else "Sin asignar",
+            "valor_nuevo": str(self.tecnico),
         }
 
         # En una reasignación normalmente el estado sigue EN_ATENCION; evitamos
@@ -1420,6 +1436,7 @@ class AsignacionIncidencia(ModeloAuditoria):
             historial_kwargs["estado_nuevo"] = incidencia.estado
 
         HistorialIncidencia.objects.create(**historial_kwargs)
+        instancia_original.refresh_from_db()
 
     def __str__(self):
         return f"{self.incidencia.codigo} → {self.tecnico}"

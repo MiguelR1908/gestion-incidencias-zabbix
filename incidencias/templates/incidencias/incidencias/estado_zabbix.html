@@ -1,0 +1,4 @@
+{% if noc.zabbix_estado == 'PROBLEM' %}<span class="noc-badge noc-badge--problem">● PROBLEM</span>
+{% elif noc.zabbix_estado == 'RESOLVED' %}<span class="noc-badge noc-badge--resolved">● RESOLVED</span>
+{% else %}<span class="noc-badge noc-badge--unknown">Sin información / No aplica</span>{% endif %}
+{% if noc.zabbix_reincidente %}<span class="noc-badge noc-badge--flapping" title="Reincidencias en este ticket">↻ Flapping</span>{% endif %}

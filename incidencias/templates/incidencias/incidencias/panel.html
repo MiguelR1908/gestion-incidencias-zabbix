@@ -1,0 +1,38 @@
+{% load tz noc %}
+<article class="noc-panel-detail">
+    <div class="noc-panel-heading"><span class="noc-code">{{ incidencia.codigo }}</span><h3>{{ incidencia.titulo }}</h3><p>{{ incidencia.nodo_afectado.codigo }} · {{ incidencia.nodo_afectado.nombre }}</p></div>
+    <div class="noc-panel-links"><a class="btn btn-primary" href="{% url 'incidencias:incidencia_detalle' incidencia.pk %}">Abrir página completa</a>{% if puede_asignar and incidencia.estado == 'DETECTADA' and not incidencia.tecnico_asignado_id %}<a class="btn btn-warning" href="{% url 'incidencias:incidencia_asignar' incidencia.pk %}">Asignar</a>{% endif %}</div>
+    <section id="panel-resumen">
+    <dl class="noc-detail-grid">
+        <div><dt>Estado NOC</dt><dd>{{ incidencia.get_estado_display }}</dd></div>
+        <div><dt>Estado Zabbix</dt><dd>{% include "incidencias/incidencias/estado_zabbix.html" %}</dd></div>
+        <div><dt>Técnico</dt><dd>{% if incidencia.tecnico_asignado %}{{ incidencia.tecnico_asignado.get_full_name|default:incidencia.tecnico_asignado.username }}{% else %}Sin asignar{% endif %}</dd></div>
+        <div><dt>Prioridad / Severidad</dt><dd>{{ incidencia.get_prioridad_display }} / {{ incidencia.get_severidad_display }}</dd></div>
+        <div><dt>Detección</dt><dd>{% include "incidencias/incidencias/fecha_noc.html" with fecha=incidencia.fecha_deteccion only %}</dd></div>
+        <div><dt>Inicio último episodio Zabbix</dt><dd>{% include "incidencias/incidencias/fecha_noc.html" with fecha=noc.zabbix_inicio only %}</dd></div>
+        <div><dt>Recuperación Zabbix</dt><dd>{% include "incidencias/incidencias/fecha_noc.html" with fecha=noc.zabbix_recuperacion only %}</dd></div>
+        <div><dt>Resolución NOC</dt><dd>{% include "incidencias/incidencias/fecha_noc.html" with fecha=incidencia.fecha_resolucion only %}</dd></div>
+        <div><dt>Cierre NOC</dt><dd>{% if incidencia.estado == 'CERRADA' %}{% include "incidencias/incidencias/fecha_noc.html" with fecha=incidencia.fecha_cierre only %}{% else %}—{% endif %}</dd></div>
+        <div><dt>Última actividad</dt><dd>{% include 'incidencias/incidencias/tiempo_destacado.html' with fecha=noc.ultima_actividad only %}</dd></div>
+        <div class="detail-duration-focus"><dt>Tiempo de afectación</dt><dd>{{ noc.tiempo_afectacion|duracion_noc }}</dd></div>
+        <div><dt>SLA de resolución</dt><dd>{% if incidencia.sla %}{{ incidencia.sla.nombre }} · {{ incidencia.sla.tiempo_max_resolucion_min }} min<br>{% if incidencia.cumple_sla_resolucion is True %}Cumplido{% elif incidencia.cumple_sla_resolucion is False %}Incumplido{% else %}Pendiente de resolución{% endif %}{% else %}Sin SLA configurado{% endif %}</dd></div>
+    </dl>
+    <h3>Descripción</h3><p class="noc-detail-text">{{ incidencia.descripcion|default:'Sin descripción'|linebreaksbr }}</p>
+    {% if incidencia.solucion %}<h3>Solución</h3><p class="noc-detail-text">{{ incidencia.solucion|linebreaksbr }}</p>{% endif %}
+    </section>
+    <div class="noc-panel-action-link"><a class="btn btn-primary" href="{% url 'incidencias:incidencia_detalle' incidencia.pk %}#accion">Registrar acción en la página completa ↗</a></div>
+    <section id="panel-bitacora">
+    <h3>Historial</h3>
+    {% include "incidencias/incidencias/filtro_notificaciones.html" %}
+    <ol class="noc-history">
+        {% for evento in historial %}
+        <li>{% include "incidencias/incidencias/badge_historial.html" %}<time>{{ evento.fecha_evento|localtime|date:'d/m/Y H:i:s' }}</time>
+            {% if evento.campo_modificado == 'tecnico_asignado' %}<p>Responsable: <strong>{{ evento.valor_anterior }}</strong> → <strong>{{ evento.valor_nuevo }}</strong></p>{% endif %}
+            {% if evento.accion == 'RECUPERACION_ALERTA' %}<p>Monitoreo: PROBLEM → RESOLVED. Estado NOC sin cambios.</p>{% elif evento.estado_anterior and evento.estado_nuevo and evento.estado_anterior != evento.estado_nuevo %}<p>{{ evento.get_estado_anterior_display }} → {{ evento.get_estado_nuevo_display }}</p>{% endif %}
+            {% if evento.accion == 'RECUPERACION_ALERTA' %}{% recuperacion_zabbix evento %}{% elif evento.accion == 'CREACION' or evento.accion == 'REINCIDENCIA_ALERTA' %}{% evento_zabbix evento incidencia %}{% else %}<p>{{ evento.descripcion|default:''|linebreaksbr }}</p>{% endif %}
+            <small>Registrado por: {% if evento.usuario %}{{ evento.usuario.get_full_name|default:evento.usuario.username }}{% else %}Sistema{% endif %}</small>
+            <div class="zabbix-event-times"><div><span>Procesado en Django:</span>{% include 'incidencias/incidencias/tiempo_destacado.html' with fecha=evento.creado_en only %}</div></div>
+        </li>{% empty %}<li>Sin movimientos registrados.</li>{% endfor %}
+    </ol>
+    </section>
+</article>

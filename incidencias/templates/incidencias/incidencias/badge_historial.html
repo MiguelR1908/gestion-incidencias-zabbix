@@ -1,0 +1,6 @@
+{% if evento.accion == 'RECUPERACION_ALERTA' %}<span class="detail-event-badge detail-event--resolved">RESOLVED</span>
+{% elif evento.accion == 'REINCIDENCIA_ALERTA' %}<span class="detail-event-badge detail-event--recurrence">REINCIDENCIA · PROBLEM</span>
+{% elif evento.accion == 'ASIGNACION' or evento.accion == 'REASIGNACION' %}<span class="detail-event-badge detail-event--assignment">{{ evento.get_accion_display|upper }}</span>
+{% elif evento.accion == 'CIERRE' %}<span class="detail-event-badge detail-event--closure">CIERRE NOC</span>
+{% elif evento.campo_modificado == 'estado_zabbix' and evento.valor_nuevo == 'PROBLEM' %}<span class="detail-event-badge detail-event--problem">PROBLEM</span>
+{% else %}<span class="detail-event-badge">{{ evento.get_accion_display }}</span>{% endif %}

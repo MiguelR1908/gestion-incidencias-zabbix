@@ -1,0 +1,1 @@
+{% load tz %}{% if fecha %}<span class="detail-time-stamp"><span>{{ fecha|localtime|date:'d/m/Y' }}</span><strong>{{ fecha|localtime|date:'H:i:s' }}</strong></span>{% else %}—{% endif %}

@@ -1,0 +1,14 @@
+{% extends "incidencias/base.html" %}{% load tz %}
+{% block title %}Alertas del sistema | Fiber Z NOC{% endblock %}
+{% block page_title %}Alertas del sistema{% endblock %}
+{% block page_subtitle %}Eventos de Zabbix sincronizados y almacenados en el sistema.{% endblock %}
+{% block content %}<div class="page-layout">
+<section class="report-summary-grid" aria-label="Resumen de alertas">
+<article class="report-summary-card"><span>Total</span><strong class="report-summary-value">{{ total_alertas }}</strong></article>
+<article class="report-summary-card"><span>Pendientes de evaluación</span><strong class="report-summary-value">{{ total_pendientes }}</strong></article>
+<article class="report-summary-card"><span>Procesadas</span><strong class="report-summary-value">{{ total_procesadas }}</strong></article></section>
+<section class="page-card"><header class="page-card-header"><div class="page-card-heading"><h2>Eventos almacenados</h2><p>Consultar esta lista no inicia una sincronización con Zabbix.</p></div></header>
+<div class="page-card-body"><form method="get" class="search-toolbar"><div class="search-toolbar-field"><label for="alertas-busqueda">Buscar evento, alerta, componente o nodo</label><input type="search" id="alertas-busqueda" name="q" value="{{ query }}"></div><button class="btn btn-primary">Buscar</button><a class="btn btn-secondary" href="{% url 'incidencias:alertas_sistema_lista' %}">Limpiar</a></form></div>
+<div class="table-wrapper"><table class="table data-table"><thead><tr><th>Evento</th><th>Alerta / Componente</th><th>Nodo</th><th>Severidad</th><th>Estado Zabbix</th><th>Fecha del evento</th><th>Evaluación</th></tr></thead><tbody>
+{% for alerta in alertas %}<tr><td>{{ alerta.event_id }}</td><td><strong>{{ alerta.nombre_alerta }}</strong><small class="table-secondary-value">{{ alerta.componente_red.codigo }} · {{ alerta.componente_red.nombre }}</small></td><td>{{ alerta.componente_red.nodo.codigo }}</td><td>{{ alerta.get_severidad_display }}</td><td><span class="badge {% if alerta.estado_zabbix == 'PROBLEM' %}badge-danger{% else %}badge-success{% endif %}">{{ alerta.estado_zabbix }}</span></td><td>{{ alerta.fecha_evento|localtime|date:'d/m/Y H:i:s' }}</td><td>{{ alerta.procesada|yesno:'Procesada,Pendiente' }}</td></tr>{% empty %}<tr><td colspan="7">No hay eventos para los filtros seleccionados.</td></tr>{% endfor %}
+</tbody></table></div></section></div>{% endblock %}

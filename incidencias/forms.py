@@ -822,6 +822,18 @@ class RegistroAvanceIncidenciaForm(forms.Form):
             "username",
         )
 
+        if self.is_bound:
+            tipo = self.data.get(self.add_prefix("tipo_registro"))
+            self.fields["nuevo_tecnico"].disabled = tipo != TipoComentario.ESCALAMIENTO
+            self.fields["nuevo_tecnico"].required = tipo == TipoComentario.ESCALAMIENTO
+            self.fields["fecha_cierre"].disabled = tipo != self.TIPO_CIERRE
+            self.fields["fecha_cierre"].required = tipo == self.TIPO_CIERRE
+            self.fields["detalle"].label = (
+                "Solución / validación final" if tipo == self.TIPO_CIERRE
+                else "Motivo / comentario" if tipo == TipoComentario.ESCALAMIENTO
+                else "Comentario / detalle"
+            )
+
         if not incidencia:
             self.fields["tipo_registro"].choices = []
             return

@@ -118,7 +118,7 @@ body {
 }
 
 .menu-title {
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     text-transform: uppercase;
     color: var(--fiber-yellow);
     letter-spacing: 1px;
@@ -266,7 +266,7 @@ body {
 .metric-label {
     display: block;
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     margin-bottom: 6px;
 }
 
@@ -281,7 +281,7 @@ body {
 .metric-note {
     display: block;
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 .card {
@@ -336,7 +336,7 @@ body {
     justify-content: center;
     gap: 0.5rem;                  /* Espaciado entre el icono ▣ y el texto */
     background-color: #facc15;     /* Amarillo de tu diseño */
-    color: #0f172a !important;     /* Forzar texto oscuro */
+    color: var(--ui-primary-text, #0f172a);
     padding: 0.5rem 1.25rem;
     border-radius: 9999px;         /* Forma de píldora */
     text-decoration: none !important;
@@ -347,7 +347,7 @@ body {
 .btn-primary:visited,
 .btn-primary:active,
 .btn-primary span {
-    color: #0f172a !important;
+    color: inherit;
 }
 
 .btn-primary:hover {
@@ -941,7 +941,7 @@ textarea:focus {
 
 .inventory-metric-card span {
     display: block;
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     color: var(--text-muted);
     margin-bottom: 6px;
 }
@@ -956,7 +956,7 @@ textarea:focus {
 
 .inventory-metric-card small {
     display: block;
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     color: var(--text-muted);
 }
 
@@ -1125,7 +1125,7 @@ textarea:focus {
 #incidents-page .incident-summary-note {
     display: block;
     color: #91a8e8;
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 #incidents-page .incident-summary-detected .incident-summary-icon {
@@ -1232,7 +1232,7 @@ textarea:focus {
     display: block;
     margin-bottom: 7px;
     color: #dce7ff;
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -1299,7 +1299,7 @@ textarea:focus {
     color: #ffe869;
     background: rgba(255, 214, 10, 0.12);
     border: 1px solid rgba(255, 214, 10, 0.30);
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 800;
 }
 
@@ -1313,7 +1313,7 @@ textarea:focus {
 
 #incidents-page .incident-table {
     width: 100%;
-    min-width: 1420px;
+    min-width: 2100px;
     border-collapse: separate;
     border-spacing: 0;
 }
@@ -1326,7 +1326,7 @@ textarea:focus {
     color: #ecea53;
     background: #0b1f5c;
     border-bottom: 1px solid rgba(236, 234, 83, 0.20);
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 900;
     letter-spacing: 0.55px;
     text-transform: uppercase;
@@ -1398,6 +1398,77 @@ textarea:focus {
     width: 190px;
 }
 
+#incidents-page .noc-quick-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0;
+}
+#incidents-page .noc-filter {
+    padding: 7px 11px;
+    border: 1px solid #49649b;
+    border-radius: 18px;
+    background: #10265c;
+    color: #dbeafe;
+    font-size: 12px;
+    text-decoration: none;
+}
+#incidents-page .noc-filter.is-active {
+    background: #2563eb;
+    border-color: #93c5fd;
+    color: #fff;
+}
+#incidents-page .noc-table-help {
+    color: #a9bde8;
+    font-size: 12px;
+    margin: 0 0 12px;
+}
+#incidents-page .noc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    border: 1px solid currentColor;
+    border-radius: 12px;
+    font-size: var(--ui-font-small, 12px);
+    font-weight: 700;
+    white-space: nowrap;
+}
+#incidents-page .noc-badge--problem { color: #fecaca; background: #591d35; }
+#incidents-page .noc-badge--resolved { color: #bbf7d0; background: #124637; }
+#incidents-page .noc-badge--flapping { color: #fed7aa; background: #613815; }
+#incidents-page .noc-badge--unknown { color: #cbd5e1; background: #334155; }
+#incidents-page .noc-status-dot {
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+#incidents-page .noc-event-cell small,
+#incidents-page .noc-duration-cell small {
+    display: block;
+    margin-top: 5px;
+    color: #a9bde8;
+    font-size: var(--ui-font-small, 12px);
+}
+#incidents-page .noc-duration-cell,
+#incidents-page .incident-date-cell { white-space: nowrap; }
+#incidents-page .incident-table-wrapper:focus-visible,
+#incidents-page .noc-filter:focus-visible { outline: 2px solid #facc15; outline-offset: 3px; }
+@media (max-width: 900px) {
+    #incidents-page .incident-table { min-width: 1900px; }
+    #incidents-page .column-incident { min-width: 220px; }
+    #incidents-page .incident-table th:first-child,
+    #incidents-page .incident-table td:first-child {
+        position: sticky;
+        left: 0;
+        background: #0b1f5c;
+        z-index: 1;
+    }
+    #incidents-page .incident-table th:first-child { z-index: 3; }
+}
+
 
 /* =====================================================
    CONTENIDO DE CELDAS
@@ -1407,7 +1478,7 @@ textarea:focus {
     display: block;
     margin-bottom: 4px;
     color: #ffffff;
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     overflow-wrap: anywhere;
 }
 
@@ -1417,7 +1488,7 @@ textarea:focus {
 #incidents-page .incident-date-cell small {
     display: block;
     color: #91a8e8;
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     line-height: 1.35;
 }
 
@@ -1437,19 +1508,19 @@ textarea:focus {
     display: block;
     margin-bottom: 3px;
     color: #dce7ff;
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 #incidents-page .incident-date-cell strong {
     display: block;
     margin-bottom: 3px;
     color: #ffffff;
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 #incidents-page .incident-empty-value {
     color: #8fa4c6;
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 #incidents-page .incident-user-cell {
@@ -1468,7 +1539,7 @@ textarea:focus {
     border-radius: 50%;
     color: #071744;
     background: #ecea53;
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 900;
 }
 
@@ -1486,7 +1557,7 @@ textarea:focus {
     padding: 5px 9px;
     border-radius: 999px;
     border: 1px solid transparent;
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 900;
     white-space: nowrap;
 }
@@ -1573,7 +1644,7 @@ textarea:focus {
     padding: 0 10px !important;
     border-radius: 9px !important;
     border: 1px solid transparent !important;
-    font-size: 10px !important;
+    font-size: var(--ui-font-small, 12px) !important;
     font-weight: 900 !important;
     line-height: 1 !important;
     text-decoration: none !important;
@@ -1811,7 +1882,7 @@ textarea:focus {
     color: #a7f3c2;
     background: rgba(34, 197, 94, 0.11);
 
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 800;
     white-space: nowrap;
 }
@@ -2183,7 +2254,7 @@ textarea:focus {
     background: rgba(59, 130, 246, 0.13);
     color: #bfdbfe;
 
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 800;
     letter-spacing: 0.6px;
     text-transform: uppercase;
@@ -2280,7 +2351,7 @@ textarea:focus {
 
 .incident-event-user small {
     color: #94a3b8;
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 .incident-event-user strong {
@@ -2337,7 +2408,7 @@ textarea:focus {
 
     border-radius: 999px;
 
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 700;
 }
 
@@ -2551,7 +2622,7 @@ textarea:focus {
     background: rgba(59, 130, 246, 0.13);
     color: #bfdbfe;
 
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 800;
     letter-spacing: 0.4px;
     text-transform: uppercase;
@@ -2638,7 +2709,7 @@ textarea:focus {
     margin-bottom: 7px;
 
     color: var(--detail-muted);
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 700;
     letter-spacing: 0.5px;
     text-transform: uppercase;
@@ -2688,7 +2759,7 @@ textarea:focus {
     margin-bottom: 5px;
 
     color: #86efac;
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     text-transform: uppercase;
 }
 
@@ -2813,7 +2884,7 @@ textarea:focus {
     margin-bottom: 18px;
 
     color: #94a3b8;
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 .incident-history-order svg {
@@ -2970,7 +3041,7 @@ textarea:focus {
     background: rgba(59, 130, 246, 0.1);
     color: #bfdbfe;
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 900;
     letter-spacing: 0.7px;
     text-transform: uppercase;
@@ -3006,7 +3077,7 @@ textarea:focus {
 
 .incident-history-date span {
     color: #94a3b8;
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 .incident-history-user {
@@ -3042,7 +3113,7 @@ textarea:focus {
 
 .incident-history-user-data small {
     color: #94a3b8;
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     text-transform: uppercase;
 }
 
@@ -3081,7 +3152,7 @@ textarea:focus {
 
 .incident-history-transition-label {
     color: #94a3b8;
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 700;
     text-transform: uppercase;
 }
@@ -3101,7 +3172,7 @@ textarea:focus {
 
     border-radius: 999px;
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 800;
 }
 
@@ -3656,7 +3727,7 @@ textarea:focus {
 
     color: #dce7ff;
 
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 800;
 
     text-transform: uppercase;
@@ -3804,7 +3875,7 @@ textarea:focus {
 
     color: #b8c9ff;
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 800;
 
     text-transform: uppercase;
@@ -3828,7 +3899,7 @@ textarea:focus {
 #recurrence-report-page .recurrence-summary-note {
     color: #91a8e8;
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 
@@ -3858,7 +3929,7 @@ textarea:focus {
     background:
         rgba(96, 165, 250, 0.10);
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 700;
 
     white-space: nowrap;
@@ -3890,7 +3961,7 @@ textarea:focus {
 
     color: var(--fiber-yellow);
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 900;
 
     text-transform: uppercase;
@@ -3908,7 +3979,7 @@ textarea:focus {
 
     color: #f8fafc;
 
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 
     vertical-align: middle;
 }
@@ -3961,14 +4032,14 @@ td:nth-last-child(-n+4) {
     background:
         rgba(96, 165, 250, 0.10);
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 900;
 }
 
 #recurrence-report-page .recurrence-code {
     color: #ffffff;
 
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 #recurrence-report-page .recurrence-name {
@@ -3995,7 +4066,7 @@ td:nth-last-child(-n+4) {
 
     color: #91a8e8;
 
-    font-size: 9px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 
@@ -4018,7 +4089,7 @@ td:nth-last-child(-n+4) {
 
     border-radius: 999px;
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 900;
 }
 
@@ -4055,7 +4126,7 @@ td:nth-last-child(-n+4) {
 #recurrence-report-page .recurrence-zero {
     color: #7185b5;
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 
@@ -4087,7 +4158,7 @@ td:nth-last-child(-n+4) {
 #recurrence-report-page .recurrence-empty-content span {
     color: #91a8e8;
 
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 
@@ -4212,7 +4283,7 @@ td:nth-last-child(-n+4) {
 
     color: #dce7ff;
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 800;
 
     text-transform: uppercase;
@@ -4403,7 +4474,7 @@ td:nth-last-child(-n+4) {
 
     color: #b7c9ff;
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 800;
 
     text-transform: uppercase;
@@ -4429,7 +4500,7 @@ td:nth-last-child(-n+4) {
 
     color: #8ea3da;
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 
@@ -4496,7 +4567,7 @@ td:nth-last-child(-n+4) {
 
     color: #aebeea;
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 700;
 
     text-transform: uppercase;
@@ -4520,7 +4591,7 @@ td:nth-last-child(-n+4) {
 
     color: #8297cd;
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 
@@ -4550,7 +4621,7 @@ td:nth-last-child(-n+4) {
     border:
         1px solid rgba(96, 165, 250, 0.24);
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 800;
 
     white-space: nowrap;
@@ -4582,7 +4653,7 @@ td:nth-last-child(-n+4) {
     border-bottom:
         1px solid rgba(236, 234, 83, 0.18);
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 900;
 
     text-transform: uppercase;
@@ -4600,7 +4671,7 @@ td:nth-last-child(-n+4) {
     border-bottom:
         1px solid rgba(245, 249, 250, 0.08);
 
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 
     vertical-align: middle;
 }
@@ -4633,7 +4704,7 @@ td:nth-last-child(-n+4) {
 
     border-radius: 999px;
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 900;
 }
 
@@ -4765,7 +4836,7 @@ progress.sla-progress-danger::-moz-progress-bar {
 #sla-report-page .sla-not-evaluated {
     color: #7f93c5;
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 
@@ -4821,7 +4892,7 @@ progress.sla-progress-danger::-moz-progress-bar {
 #sla-report-page .sla-operational-status p {
     margin: 0;
 
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 
     line-height: 1.5;
 }
@@ -5019,7 +5090,7 @@ progress.sla-progress-danger::-moz-progress-bar {
 
     color: #ffffff;
 
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 #sla-report-page .sla-incident-cell small {
@@ -5029,7 +5100,7 @@ progress.sla-progress-danger::-moz-progress-bar {
 
     color: #91a8e8;
 
-    font-size: 9px;
+    font-size: var(--ui-font-small, 12px);
 
     line-height: 1.35;
 
@@ -5039,7 +5110,7 @@ progress.sla-progress-danger::-moz-progress-bar {
 #sla-report-page .sla-time-table-value {
     color: #ffffff;
 
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 #sla-report-page .sla-time-table-unit {
@@ -5047,7 +5118,7 @@ progress.sla-progress-danger::-moz-progress-bar {
 
     color: #8195c7;
 
-    font-size: 9px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 
@@ -5070,7 +5141,7 @@ progress.sla-progress-danger::-moz-progress-bar {
 
     border-radius: 999px;
 
-    font-size: 9px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 900;
 
     white-space: nowrap;
@@ -5126,7 +5197,7 @@ progress.sla-progress-danger::-moz-progress-bar {
 
     border-radius: 999px;
 
-    font-size: 9px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 900;
 }
 
@@ -5178,13 +5249,13 @@ progress.sla-progress-danger::-moz-progress-bar {
 
 #sla-report-page .sla-time-limit-cell .sla-time-table-value {
     color: #ffffff;
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 800;
 }
 
 #sla-report-page .sla-limit-text {
     color: #8ea3da;
-    font-size: 9px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 600;
 }
 
@@ -5204,7 +5275,7 @@ progress.sla-progress-danger::-moz-progress-bar {
 }
 
 #sla-report-page .sla-current-status strong {
-    font-size: 9px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 900;
 
     letter-spacing: 0.3px;
@@ -5213,12 +5284,12 @@ progress.sla-progress-danger::-moz-progress-bar {
 #sla-report-page .sla-current-status span {
     color: #ffffff;
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 700;
 }
 
 #sla-report-page .sla-current-status small {
-    font-size: 9px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 #sla-report-page .sla-current-success {
@@ -5352,7 +5423,7 @@ progress.sla-progress-danger::-moz-progress-bar {
     border-bottom:
         1px solid rgba(96, 165, 250, 0.18);
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 900;
 
     text-align: left;
@@ -5371,7 +5442,7 @@ progress.sla-progress-danger::-moz-progress-bar {
     border-bottom:
         1px solid rgba(255, 255, 255, 0.06);
 
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 
     vertical-align: middle;
 }
@@ -5455,7 +5526,7 @@ progress.sla-progress-danger::-moz-progress-bar {
 
     color: #879bcc;
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 500;
 
     line-height: 1.35;
@@ -5480,7 +5551,7 @@ progress.sla-progress-danger::-moz-progress-bar {
     border: 1px solid transparent;
     border-radius: 999px;
 
-    font-size: 9px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 900;
 
     text-transform: uppercase;
@@ -5566,7 +5637,7 @@ progress.sla-progress-danger::-moz-progress-bar {
 #sla-config-page .sla-config-time span {
     color: #8197cc;
 
-    font-size: 9px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 700;
 }
 
@@ -5590,7 +5661,7 @@ progress.sla-progress-danger::-moz-progress-bar {
 
     border: 1px solid transparent;
 
-    font-size: 9px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 900;
 }
 
@@ -5631,7 +5702,7 @@ progress.sla-progress-danger::-moz-progress-bar {
 
     border-radius: 9px;
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 800;
 }
 
@@ -5704,7 +5775,7 @@ progress.sla-progress-danger::-moz-progress-bar {
 
     color: #98acd9;
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
 
     line-height: 1.6;
 }
@@ -5764,7 +5835,7 @@ progress.sla-progress-danger::-moz-progress-bar {
 
     color: #90a5d7;
 
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 
@@ -5792,7 +5863,7 @@ progress.sla-progress-danger::-moz-progress-bar {
 
     color: #8196ca;
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 #sla-config-page .sla-edit-grid {
@@ -5829,7 +5900,7 @@ progress.sla-progress-danger::-moz-progress-bar {
 
     color: #c2d0ef;
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 800;
 }
 
@@ -5884,7 +5955,7 @@ progress.sla-progress-danger::-moz-progress-bar {
 
     color: #788fc4;
 
-    font-size: 9px;
+    font-size: var(--ui-font-small, 12px);
 
     line-height: 1.4;
 }
@@ -5912,7 +5983,7 @@ progress.sla-progress-danger::-moz-progress-bar {
 
     color: #8297ca;
 
-    font-size: 9px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 800;
 
     pointer-events: none;
@@ -6001,13 +6072,13 @@ input:checked
 #sla-config-page .sla-edit-toggle-text strong {
     color: #ffffff;
 
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 #sla-config-page .sla-edit-toggle-text small {
     color: #8296c6;
 
-    font-size: 9px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 
@@ -6141,7 +6212,7 @@ input:checked
 
     color: #ffffff;
 
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 800;
 }
 
@@ -6150,7 +6221,7 @@ input:checked
 
     color: #aebfe8;
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
 
     line-height: 1.5;
 }
@@ -6246,7 +6317,7 @@ input:checked
 
     color: #8ea6d8;
 
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.6px;
@@ -6265,7 +6336,7 @@ input:checked
 
 .notifications-summary-card small {
     color: #9fb1d7;
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 .notifications-summary-pending {
@@ -6304,7 +6375,7 @@ input:checked
 
     color: #8fa5d4;
 
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 /* ==========================================================
@@ -6420,7 +6491,7 @@ input:checked
 
     color: #7186b4;
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 /* ==========================================================
@@ -6437,7 +6508,7 @@ input:checked
 
     border-radius: 999px;
 
-    font-size: 9px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 800;
 
     text-transform: uppercase;
@@ -6471,7 +6542,7 @@ input:checked
 
     color: #d8e3ff;
 
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     line-height: 1.55;
 }
 
@@ -6489,7 +6560,7 @@ input:checked
 .notification-meta span {
     color: #778dbb;
 
-    font-size: 9px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 .notification-meta strong {
@@ -6513,7 +6584,7 @@ input:checked
 
     background: rgba(239, 68, 68, 0.08);
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 /* ==========================================================
@@ -6545,7 +6616,7 @@ input:checked
 
     color: #8398c5;
 
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 /* ==========================================================
@@ -6583,7 +6654,7 @@ input:checked
 
     color: #7dbbff;
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 700;
 
     text-decoration: none;
@@ -6647,7 +6718,7 @@ input:checked
 
     color: #8fa5d4;
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     line-height: 1.5;
 }
 
@@ -6749,7 +6820,7 @@ input:checked
 
     color: #d9e7ff;
 
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 800;
 }
 
@@ -6761,7 +6832,7 @@ input:checked
 
     color: #7f94c3;
 
-    font-size: 9px;
+    font-size: var(--ui-font-small, 12px);
     line-height: 1.45;
 }
 
@@ -6858,7 +6929,7 @@ input:checked
     background: #ffeb3b;
     color: #081b52;
 
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 900;
     line-height: 1;
 
@@ -6949,7 +7020,7 @@ input:checked
 
     background: rgba(255, 255, 255, 0.1);
 
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 .notification-filter:hover {
@@ -6984,7 +7055,7 @@ input:checked
 .report-summary-card span {
     display: block;
     color: #aebfe9;
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 700;
     text-transform: uppercase;
     margin-bottom: 7px;
@@ -7001,7 +7072,7 @@ input:checked
     display: block;
     color: #8fa7dc;
     margin-top: 6px;
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 .report-filter-card,
@@ -7045,7 +7116,7 @@ input:checked
     padding: 13px 12px;
     text-align: left;
     color: #fff34f;
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     text-transform: uppercase;
     border-bottom: 1px solid rgba(255,255,255,.12);
 }
@@ -7071,7 +7142,7 @@ input:checked
     display: inline-flex;
     padding: 5px 10px;
     border-radius: 999px;
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 800;
 }
 
@@ -7138,7 +7209,7 @@ input:checked
     display: block;
     margin-top: 4px;
     color: #93c5fd;
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 600;
     white-space: nowrap;
 }
@@ -7304,7 +7375,7 @@ input:checked
     display: block;
     margin-top: 4px;
     color: var(--text-muted);
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 .table-status-stack {
@@ -7378,7 +7449,7 @@ input:checked
     display: block;
     margin-bottom: 5px;
     color: var(--text-muted);
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 700;
     text-transform: uppercase;
 }
@@ -7399,7 +7470,7 @@ input:checked
     display: block;
     margin-top: 5px;
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     line-height: 1.45;
 }
 
@@ -7407,7 +7478,7 @@ input:checked
     display: block;
     margin-top: 5px;
     color: #fca5a5;
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 700;
 }
 
@@ -7419,7 +7490,7 @@ input:checked
 .btn-sm {
     min-height: 31px;
     padding: 6px 10px;
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 .badge-neutral {
@@ -7461,7 +7532,7 @@ input:checked
 .dashboard-kpi-label {
     display: block;
     color: #a9bce8;
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
     font-weight: 800;
     letter-spacing: .5px;
     text-transform: uppercase;
@@ -7479,7 +7550,7 @@ input:checked
     display: block;
     margin-top: 5px;
     color: #91a9dc;
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 .dashboard-kpi--critical {
@@ -7510,7 +7581,7 @@ input:checked
 .dashboard-summary-item small {
     display: block;
     color: #91a7d8;
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 .dashboard-summary-item strong {
@@ -7571,7 +7642,7 @@ input:checked
 .inventory-kpi-label {
     margin-bottom: 6px;
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 .inventory-kpi-value {
@@ -7583,7 +7654,7 @@ input:checked
 
 .inventory-kpi-note {
     color: var(--text-muted);
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 .inventory-card-title,
@@ -7662,7 +7733,7 @@ input:checked
     display: block;
     margin-top: 3px;
     color: var(--text-muted);
-    font-size: 10px;
+    font-size: var(--ui-font-small, 12px);
 }
 
 
@@ -7827,7 +7898,7 @@ input:checked
     .report-filter-group label {
         color: #cbd5e1;
 
-        font-size: 11px;
+        font-size: var(--ui-font-small, 12px);
         font-weight: 700;
 
         text-transform: uppercase;
@@ -7866,7 +7937,7 @@ input:checked
 
         color: #93c5fd;
 
-        font-size: 10px;
+        font-size: var(--ui-font-small, 12px);
         font-weight: 800;
 
         text-transform: uppercase;
@@ -7919,7 +7990,7 @@ input:checked
 
         color: #94a3b8;
 
-        font-size: 11px;
+        font-size: var(--ui-font-small, 12px);
     }
 
     .report-actions {
@@ -7945,7 +8016,7 @@ input:checked
 
         color: #93c5fd;
 
-        font-size: 10px;
+        font-size: var(--ui-font-small, 12px);
         font-weight: 800;
 
         text-transform: uppercase;
@@ -7980,7 +8051,7 @@ input:checked
 
         color: #bfdbfe;
 
-        font-size: 10px;
+        font-size: var(--ui-font-small, 12px);
         font-weight: 700;
     }
 

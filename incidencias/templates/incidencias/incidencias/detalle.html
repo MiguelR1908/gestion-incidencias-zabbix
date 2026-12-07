@@ -1,6 +1,6 @@
 {% extends "incidencias/base.html" %}
 
-{% load tz %}
+{% load tz noc %}
 
 {% block title %}
 Detalle de incidencia | Fiber Z NOC
@@ -17,7 +17,7 @@ Información operativa, seguimiento y bitácora de la incidencia.
 {% block content %}
 
 
-<div id="incident-detail-page" class="page-layout">
+<div id="incident-detail-page" class="page-layout" data-action-errors="{{ form_avance.errors|yesno:'true,false' }}">
 
 <!-- ========================================================
      CABECERA
@@ -111,6 +111,13 @@ Información operativa, seguimiento y bitácora de la incidencia.
 </section>
 
 
+<section class="detail-key-data" aria-label="Datos principales de monitoreo">
+    <div><span>Estado Zabbix</span><strong>{% include "incidencias/incidencias/estado_zabbix.html" %}</strong></div>
+    <div class="detail-duration-focus"><span>Afectación del último episodio</span><strong>{{ noc.tiempo_afectacion|duracion_noc }}</strong></div>
+    <div><span>Recuperación Zabbix</span>{% include 'incidencias/incidencias/tiempo_destacado.html' with fecha=noc.zabbix_recuperacion only %}</div>
+    <div><span>Última actividad</span>{% include 'incidencias/incidencias/tiempo_destacado.html' with fecha=noc.ultima_actividad only %}</div>
+</section>
+<div id="resumen">
 <!-- ========================================================
      INFORMACIÓN GENERAL
      ======================================================== -->
@@ -244,7 +251,7 @@ Información operativa, seguimiento y bitácora de la incidencia.
 
                     {% if incidencia.fecha_deteccion %}
 
-                        {{ incidencia.fecha_deteccion|localtime|date:"d/m/Y H:i:s" }}
+                        {% include 'incidencias/incidencias/tiempo_destacado.html' with fecha=incidencia.fecha_deteccion only %}
 
                     {% else %}
 
@@ -267,7 +274,7 @@ Información operativa, seguimiento y bitácora de la incidencia.
 
                     {% if incidencia.fecha_registro %}
 
-                        {{ incidencia.fecha_registro|localtime|date:"d/m/Y H:i:s" }}
+                        {% include 'incidencias/incidencias/tiempo_destacado.html' with fecha=incidencia.fecha_registro only %}
 
                     {% else %}
 
@@ -290,7 +297,7 @@ Información operativa, seguimiento y bitácora de la incidencia.
 
                     {% if incidencia.fecha_asignacion %}
 
-                        {{ incidencia.fecha_asignacion|localtime|date:"d/m/Y H:i:s" }}
+                        {% include 'incidencias/incidencias/tiempo_destacado.html' with fecha=incidencia.fecha_asignacion only %}
 
                     {% else %}
 
@@ -313,7 +320,7 @@ Información operativa, seguimiento y bitácora de la incidencia.
 
                     {% if incidencia.fecha_resolucion %}
 
-                        {{ incidencia.fecha_resolucion|localtime|date:"d/m/Y H:i:s" }}
+                        {% include 'incidencias/incidencias/tiempo_destacado.html' with fecha=incidencia.fecha_resolucion only %}
 
                     {% else %}
 
@@ -336,7 +343,7 @@ Información operativa, seguimiento y bitácora de la incidencia.
 
                     {% if incidencia.fecha_cierre %}
 
-                        {{ incidencia.fecha_cierre|localtime|date:"d/m/Y H:i:s" }}
+                        {% include 'incidencias/incidencias/tiempo_destacado.html' with fecha=incidencia.fecha_cierre only %}
 
                     {% else %}
 
@@ -403,14 +410,12 @@ Información operativa, seguimiento y bitácora de la incidencia.
                 </h3>
 
                 <p>
-                    Datos técnicos de la alerta que originó la incidencia.
+                    Último episodio de monitoreo. La recuperación no cierra el ticket NOC.
                 </p>
 
             </div>
 
-            <span class="detail-badge detail-badge--resolved">
-                Integración activa
-            </span>
+            {% include "incidencias/incidencias/estado_zabbix.html" %}
 
         </header>
 
@@ -426,7 +431,7 @@ Información operativa, seguimiento y bitácora de la incidencia.
                     </small>
 
                     <strong>
-                        {{ incidencia.alerta_zabbix.event_id }}
+                        {{ noc.zabbix_event_id }}
                     </strong>
 
                 </div>
@@ -456,14 +461,12 @@ Información operativa, seguimiento y bitácora de la incidencia.
                     </strong>
 
                 </div>
-
+                <div class="zabbix-info-item"><small>Recuperación Zabbix</small><strong>{{ noc.zabbix_recuperacion|localtime|date:'d/m/Y H:i:s'|default:'Pendiente' }}</strong></div>
             </div>
-
         </div>
-
     </section>
-
 {% endif %}
+</div>
 
 
 <!-- ========================================================
@@ -477,14 +480,14 @@ Información operativa, seguimiento y bitácora de la incidencia.
          REGISTRAR AVANCE
          ==================================================== -->
 
-    <article class="detail-panel">
+    <article class="detail-panel" id="accion">
 
         <header class="detail-panel-header">
 
             <div>
 
                 <h3>
-                    Registrar avance
+                    Registrar acción
                 </h3>
 
                 <p>
@@ -707,11 +710,8 @@ Información operativa, seguimiento y bitácora de la incidencia.
     </article>
 
 
-    <!-- ====================================================
-         BITÁCORA
-         ==================================================== -->
-
-    <article class="detail-panel">
+    <!-- BITÁCORA -->
+    <article class="detail-panel" id="bitacora">
 
         <header class="detail-panel-header">
 
@@ -747,6 +747,7 @@ Información operativa, seguimiento y bitácora de la incidencia.
 
 
             <div class="incident-history-list">
+                {% include "incidencias/incidencias/filtro_notificaciones.html" %}
 
                 {% for evento in historial %}
 
@@ -964,7 +965,7 @@ Información operativa, seguimiento y bitácora de la incidencia.
 
                                 <span class="incident-history-action">
 
-                                    {{ evento.get_accion_display }}
+                                    {% include "incidencias/incidencias/badge_historial.html" %}
 
                                 </span>
 
@@ -1043,19 +1044,36 @@ Información operativa, seguimiento y bitácora de la incidencia.
                             <!-- DESCRIPCIÓN -->
 
                             {% if evento.descripcion %}
-
+                                {% if evento.accion == 'RECUPERACION_ALERTA' %}
+                                    {% recuperacion_zabbix evento %}
+                                {% elif evento.accion == 'CREACION' or evento.accion == 'REINCIDENCIA_ALERTA' %}
+                                    {% evento_zabbix evento incidencia %}
+                                {% else %}
                                 <div class="incident-history-description">
 
                                     {{ evento.descripcion|linebreaksbr }}
 
                                 </div>
-
+                                {% endif %}
                             {% endif %}
 
 
                             <!-- CAMBIO DE ESTADO -->
+                            {% if evento.campo_modificado == 'tecnico_asignado' %}
+                                <p class="detail-responsible-change">Responsable: <strong>{{ evento.valor_anterior }}</strong> → <strong>{{ evento.valor_nuevo }}</strong></p>
+                            {% endif %}
 
-                            {% if evento.estado_anterior or evento.estado_nuevo %}
+                            {% if evento.accion == "RECUPERACION_ALERTA" %}
+                                <div class="incident-history-transition">
+                                    <span class="incident-history-transition-label">Estado de monitoreo Zabbix</span>
+                                    <div class="incident-history-transition-values">
+                                        <span class="incident-state-value incident-state-value--before">PROBLEM</span>
+                                        <span class="incident-state-arrow">→</span>
+                                        <span class="incident-state-value incident-state-value--after">RESOLVED</span>
+                                    </div>
+                                    <small>El estado administrativo del ticket se mantiene sin cambios.</small>
+                                </div>
+                            {% elif evento.estado_anterior != evento.estado_nuevo %}
 
                                 <div class="incident-history-transition">
 
@@ -1108,6 +1126,15 @@ Información operativa, seguimiento y bitácora de la incidencia.
 
                                 </div>
 
+                            {% endif %}
+
+                            {% if evento.campo_modificado == "estado_zabbix" or evento.accion == "RECUPERACION_ALERTA" or evento.accion == "REINCIDENCIA_ALERTA" %}
+                                <div class="incident-history-description">
+                                    <div class="zabbix-event-times">
+                                        <div><span>Evento Zabbix:</span>{% include 'incidencias/incidencias/tiempo_destacado.html' with fecha=evento.fecha_evento only %}</div>
+                                        <div><span>Procesado en Django:</span>{% include 'incidencias/incidencias/tiempo_destacado.html' with fecha=evento.creado_en only %}</div>
+                                    </div>
+                                </div>
                             {% endif %}
 
                         </div>
@@ -1207,6 +1234,13 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!tipo || !detalleLabel || !boton) {
             return;
         }
+
+        const tecnico = document.getElementById('id_nuevo_tecnico');
+        const fecha = document.getElementById('id_fecha_cierre');
+        if (tecnico) { tecnico.disabled = tipo.value !== 'ESCALAMIENTO'; tecnico.required = tipo.value === 'ESCALAMIENTO'; }
+        if (fecha) { fecha.disabled = tipo.value !== 'CIERRE'; fecha.required = tipo.value === 'CIERRE'; }
+        const detalle = document.getElementById('id_detalle');
+        if (detalle) detalle.required = true;
 
 
         /* Ocultar campos especiales */

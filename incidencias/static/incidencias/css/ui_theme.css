@@ -1,0 +1,228 @@
+/* Autoridad visual compartida. Cargar después del layout histórico.
+   No colocar reglas de color ni de componentes equivalentes en hojas de módulo. */
+:root {
+    color-scheme: dark;
+    --ui-bg: #08162e;
+    --ui-sidebar: #0b1d3a;
+    --ui-surface: #102547;
+    --ui-surface-raised: #17325a;
+    --ui-input: #0a1c37;
+    --ui-text: #edf3fc;
+    --ui-muted: #b3c4dd;
+    --ui-border: #365279;
+    --ui-primary: #245fc7;
+    --ui-primary-text: #ffffff;
+    --ui-primary-hover: #3475e4;
+    --ui-info-bg: #183c70;
+    --ui-info: #c5e2ff;
+    --ui-danger-bg: #542534;
+    --ui-danger: #ffd2d7;
+    --ui-success-bg: #124b3a;
+    --ui-success: #c1f5da;
+    --ui-warning-bg: #5b381c;
+    --ui-warning: #ffdfb1;
+    --ui-neutral-bg: #2c405c;
+    --ui-neutral: #d5dfed;
+    --ui-focus: #ffd75e;
+    --ui-radius: 12px;
+    --ui-space-1: 4px;
+    --ui-space-2: 8px;
+    --ui-space-3: 12px;
+    --ui-space-4: 16px;
+    --ui-space-5: 20px;
+    --ui-font-small: 12px;
+    --ui-font-label: 13px;
+    --ui-font-body: 14px;
+    --ui-font-heading: 20px;
+    --fiber-dark: var(--ui-bg);
+    --fiber-dark-2: var(--ui-sidebar);
+    --fiber-card: var(--ui-surface);
+    --text-main: var(--ui-text);
+    --text-secondary: var(--ui-muted);
+    --text-muted: var(--ui-muted);
+    --border: var(--ui-border);
+    --radius-md: var(--ui-radius);
+    --radius-lg: var(--ui-radius);
+    --shadow-card: 0 4px 16px #020a1a33;
+}
+#fiber-app { background: var(--ui-bg); color: var(--ui-text); font-size: var(--ui-font-body); line-height: 1.55; }
+#fiber-app [hidden] { display: none !important; }
+#fiber-app :is(h1,h2,h3,h4,p,dt,dd,label,small) { overflow-wrap: anywhere; }
+#fiber-app :is(h1,h2,h3,h4) { line-height: 1.35; }
+#fiber-app :is(h1,h2,h3) { color: var(--ui-text); }
+#fiber-app :is(p,small,[class$='-note'],[class$='-subtitle'],.help-text,.table-secondary-value) { color: var(--ui-muted); }
+#fiber-app :is(small,[class$='-note'],[class$='-label'],.help-text,.table-secondary-value,.page-card-heading p,.report-section-header p) { font-size: var(--ui-font-small); line-height: 1.6; }
+#fiber-app .main-content { padding: 20px; min-width: 0; }
+#fiber-app .sidebar { width: 250px; background: var(--ui-sidebar); border-color: var(--ui-border); z-index: 40; }
+#fiber-app:not(.sidebar-collapsed) .main-content { margin-left: 250px; }
+#fiber-app .sidebar-logo { max-width: 100%; }
+#fiber-app .sidebar-logo img { max-width: 100%; object-fit: contain; }
+#fiber-app .brand-logo-img { width: 110px; height: 64px; background: transparent; border: 0; box-shadow: none; flex-shrink: 0; }
+#fiber-app .brand-logo-img img { object-fit: contain; }
+#fiber-app .detail-time-stamp { display: inline-flex; flex-direction: column; gap: 5px; }
+#fiber-app .menu-title { font-size: 12px; color: var(--ui-muted); }
+#fiber-app .menu a { font-size: 14px; min-height: 42px; padding: 9px 10px; }
+#fiber-app .menu a:is(:hover,.active) { background: var(--ui-info-bg); border-color: var(--ui-border); box-shadow: none; }
+#fiber-app .menu-icon { flex-shrink: 0; }
+#fiber-app .sidebar-tools { position: sticky; top: 0; background: var(--ui-sidebar); padding-bottom: 6px; z-index: 2; }
+#fiber-app.sidebar-collapsed #fiber-sidebar { width: 64px; }
+#fiber-app .topbar { background: var(--ui-surface); padding: 16px 20px; margin-bottom: 20px; border-color: var(--ui-border); gap: 16px; flex-wrap: wrap; }
+#fiber-app .page-heading { flex: 1 1 350px; min-width: 0; }
+#fiber-app .page-heading h1 { font-size: 24px; }
+#fiber-app .user-box { flex: 0 1 auto; min-width: 0; }
+#fiber-app .user-meta { min-width: 0; }
+#fiber-app .user-meta :is(strong,span) { overflow-wrap: anywhere; white-space: normal; }
+#fiber-app .page-layout { gap: 16px; min-width: 0; }
+#fiber-app :is(.card,.page-card,.detail-panel,.report-section,.sla-panel,.report-panel,.incident-panel,.incident-list-card,.noc-controls,.noc-list,.login-card,.error-card) {
+    background: var(--ui-surface); border-color: var(--ui-border); border-radius: var(--ui-radius); box-shadow: var(--shadow-card); min-width: 0;
+}
+#fiber-app :is(.page-card,.report-section,.sla-panel,.report-panel) { overflow: visible; }
+#fiber-app :is(.card,.page-card,.detail-panel) { margin-bottom: 0; }
+#fiber-app :is(.page-card-header,.detail-panel-header,.report-section-header,.incident-panel-header,.incident-list-header,.noc-list-heading) { padding: 16px 20px; display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; border-color: var(--ui-border); }
+#fiber-app :is(.page-card-heading,.report-section-header > div,.detail-panel-header > div) { min-width: 0; flex: 1 1 240px; }
+#fiber-app :is(.page-card-heading h3,.detail-panel-header h3,.report-section-header h3,.sla-section-title) { font-size: var(--ui-font-heading); }
+#fiber-app :is(.page-card-body,.detail-panel-body) { padding: 20px; }
+#fiber-app .page-card-body--flush { padding: 0; }
+#fiber-app :is(.btn,.btn-sm,.btn-mark-all-read,.notification-filter,.noc-filter) { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; height: auto; padding: 8px 12px; border-radius: 8px; font-size: 13px; line-height: 1.4; white-space: normal; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
+#fiber-app :is(.btn-primary,.btn-info) { color: #fff; background: var(--ui-primary); border-color: var(--ui-primary); box-shadow: none; }
+#fiber-app .btn-primary:hover { background: var(--ui-primary-hover); }
+#fiber-app .btn-secondary { color: var(--ui-text); background: var(--ui-surface-raised); border-color: var(--ui-border); box-shadow: none; }
+#fiber-app .btn-danger { color: var(--ui-danger); background: var(--ui-danger-bg); border-color: #9c4c60; box-shadow: none; }
+#fiber-app .btn-success { color: var(--ui-success); background: var(--ui-success-bg); border-color: #3b8c70; box-shadow: none; }
+#fiber-app .btn-warning { color: var(--ui-warning); background: var(--ui-warning-bg); border-color: #a47440; box-shadow: none; }
+#fiber-app :is(.page-card-actions,.form-actions,.table-actions,.search-toolbar-actions,.report-actions,.incident-actions,.noc-toolbar-actions,.sla-edit-actions) { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
+#fiber-app .table-actions { min-width: 0; }
+#fiber-app .table-actions :is(.btn,form) { flex: 0 1 auto; }
+#fiber-app :is(.btn,button,a,input,select,textarea,summary):focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 3px; }
+#fiber-app :is(input,select,textarea):not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='submit']) {
+    color: var(--ui-text); background: var(--ui-input); border: 1px solid var(--ui-border); border-radius: 8px; padding: 10px 12px; font-size: 14px; min-height: 42px; height: auto; width: 100%; min-width: 0; box-sizing: border-box;
+}
+#fiber-app textarea { line-height: 1.65; resize: vertical; }
+#fiber-app :is(input,textarea)::placeholder { color: var(--ui-muted); opacity: .85; }
+#fiber-app select option { background: var(--ui-input); color: var(--ui-text); }
+#fiber-app :is(input[type='checkbox'],input[type='radio']) { width: 18px; height: 18px; flex: 0 0 auto; accent-color: var(--ui-primary-hover); }
+#fiber-app label { font-size: 14px; line-height: 1.5; color: var(--ui-text); }
+#fiber-app :is(.form-group,.sla-edit-group,.zabbix-auto-time,.report-filter-group,.alert-filter) label { font-size: 14px; }
+#fiber-app :is(.form-group,.report-filter-group,.sla-filter-group,.alert-filter,.incident-filter-group) { min-width: 0; display: flex; flex-direction: column; gap: 7px; margin: 0; }
+#fiber-app :is(.form-grid,.sla-edit-grid,.sla-form-grid) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+#fiber-app :is(.form-section-title,.form-full-width,.form-actions,.form-checks) { grid-column: 1 / -1; }
+#fiber-app .form-section-title { padding: 12px 0; margin: 0; border-bottom: 1px solid var(--ui-border); font-size: 16px; line-height: 1.5; color: var(--ui-info); }
+#fiber-app :is(.field-error,.incident-form-error,.errorlist) { color: var(--ui-danger); font-size: 13px; line-height: 1.6; }
+#fiber-app .errorlist { padding-left: 18px; }
+#fiber-app :is(.check-item,.sla-checkbox-line) { display: flex; align-items: flex-start; gap: 10px; }
+#fiber-app :is(.zabbix-switch,.sla-edit-toggle) { position: relative; }
+#fiber-app :is(.zabbix-switch,.sla-edit-toggle) input { position: absolute; left: 0; top: 0; width: 1px; height: 1px; margin: 0; clip-path: inset(50%); }
+#fiber-app :is(.zabbix-switch,.sla-edit-toggle):focus-within { outline: 2px solid var(--ui-focus); outline-offset: 3px; }
+#fiber-app :is(.sla-edit-section,.sla-edit-time-card,.zabbix-auto-option,.zabbix-auto-time) { min-width: 0; }
+#fiber-app :is(.sla-edit-section-description,.sla-edit-time-card small,.zabbix-auto-info span) { font-size: 13px; color: var(--ui-muted); line-height: 1.6; }
+#fiber-app :is(.sla-edit-time-grid,.zabbix-auto-grid) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+#fiber-app .sla-edit-input-unit { min-width: 0; }
+#fiber-app .sla-edit-input-unit input { padding-right: 48px; }
+#fiber-app :is(.search-toolbar,.report-filters,.sla-filters,.alert-filters,.incident-filter-grid,.notifications-filters) { gap: 12px; flex-wrap: wrap; min-width: 0; }
+#fiber-app .search-toolbar-field { min-width: 0; flex: 1 1 280px; }
+#fiber-app :is(.report-filters,.sla-filters,.alert-filters) { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(210px,100%),1fr)); align-items: end; }
+#fiber-app :is(.report-filter-group input,.report-filter-group select,.alert-filter--button) { min-width: 0; }
+#fiber-app :is(.alert-filter--search,.report-filter-group) { grid-column: auto; }
+#fiber-app :is(.grid-metrics,.dashboard-kpi-grid,.report-summary,.report-summary-grid,.sla-kpi-grid,.sla-summary-grid,.notifications-summary-grid,.inventory-summary-grid) { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(200px,100%),1fr)); gap: 12px; }
+#fiber-app :is(.metric-card,.dashboard-kpi,.dashboard-kpi-card,.report-summary-card,.sla-kpi-card,.sla-summary-card,.notifications-summary-card,.inventory-summary-card,.noc-metric) { background: var(--ui-surface); border-color: var(--ui-border); border-radius: var(--ui-radius); padding: 16px; min-width: 0; }
+#fiber-app .inventory-kpi-card { background: var(--ui-surface); border-color: var(--ui-border); border-radius: var(--ui-radius); padding: 16px; min-width: 0; }
+#fiber-app .inventory-kpi-value { color: var(--ui-text); font-size: 28px; line-height: 1.3; }
+#fiber-app .inventory-kpi-label { color: var(--ui-muted); font-size: 13px; }
+#fiber-app :is(.dashboard-grid,.dashboard-secondary-grid,.dashboard-overview-grid) { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+#fiber-app :is(.dashboard-kpi-label,.report-summary-label,.sla-kpi-label,.notifications-summary-label) { font-size: 13px; color: var(--ui-muted); line-height: 1.5; letter-spacing: .2px; }
+#fiber-app :is(.dashboard-kpi-value,.report-summary-value,.sla-kpi-value,.notifications-summary-value) { font-size: 28px; line-height: 1.3; }
+#fiber-app .dashboard-kpi-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+#fiber-app .noc-metric--activas { border-top-color: var(--ui-danger); }
+#fiber-app .noc-metric--recuperadas { border-top-color: var(--ui-success); }
+#fiber-app .noc-metric--reincidentes { border-top-color: var(--ui-warning); }
+#fiber-app :is(.table-wrapper,.table-wrap,.report-table-wrapper,.sla-table-wrapper,.sla-config-table-wrapper,.incident-table-wrapper) { width: 100%; max-width: 100%; overflow-x: auto; border-radius: 10px; }
+#fiber-app :is(.table,.data-table,.report-table,.sla-table,.sla-config-table,.noc-table,.incident-table) { width: 100%; min-width: 0; table-layout: auto; border-collapse: collapse; }
+#fiber-app :is(.table,.data-table,.report-table,.sla-table,.sla-config-table,.noc-table,.incident-table) :is(thead th,tbody th) { padding: 12px; font-size: 12px; line-height: 1.5; text-align: left; white-space: normal; color: var(--ui-muted); background: var(--ui-sidebar); letter-spacing: .2px; }
+#fiber-app :is(.table,.data-table,.report-table,.sla-table,.sla-config-table,.noc-table,.incident-table) :is(tbody td,tfoot td) { padding: 12px; font-size: 14px; line-height: 1.6; color: var(--ui-text); border-color: var(--ui-border); overflow-wrap: anywhere; white-space: normal; }
+#fiber-app :is(.table,.data-table,.report-table,.sla-table,.sla-config-table,.noc-table,.incident-table) td :is(strong,span,a,small) { font-size: inherit; }
+#fiber-app :is(.table,.data-table,.report-table,.sla-table,.sla-config-table,.noc-table,.incident-table) td small { font-size: 12px; color: var(--ui-muted); }
+#fiber-app :is(.table-mono,.sla-detail-table td,.sla-detail-table th) { white-space: normal; }
+#fiber-app :is(.data-table,.report-table) th:first-child { min-width: 80px; }
+#fiber-app .sla-config-table :is(th,td):first-child { min-width: 110px; }
+#fiber-app .sla-config-table .sla-config-severity { white-space: nowrap; overflow-wrap: normal; }
+#fiber-app .sla-config-table .sla-config-time strong { font-size: 14px; color: var(--ui-text); }
+#fiber-app .noc-table { table-layout: fixed; }
+#fiber-app :is(.badge,.status-badge,.incident-badge,.noc-badge,.detail-badge,.sla-config-severity,.table-status,.detail-event-badge) { font-size: 12px; line-height: 1.5; max-width: 100%; min-width: 0; height: auto; white-space: normal; overflow-wrap: anywhere; padding: 4px 8px; }
+#fiber-app :is(.badge-danger,.incident-badge-critical,.incident-badge-high,.noc-badge--problem,.detail-event--problem,.sla-count-danger) { background: var(--ui-danger-bg); color: var(--ui-danger); }
+#fiber-app :is(.badge-success,.noc-badge--resolved,.detail-event--resolved,.sla-count-success,.incident-status-resolved) { background: var(--ui-success-bg); color: var(--ui-success); }
+#fiber-app :is(.badge-warning,.noc-badge--flapping,.detail-event--recurrence) { background: var(--ui-warning-bg); color: var(--ui-warning); }
+#fiber-app :is(.badge-info,.detail-event--assignment,.incident-status-detected) { background: var(--ui-info-bg); color: var(--ui-info); }
+#fiber-app :is(.badge-neutral,.noc-badge--unknown,.incident-status-closed) { background: var(--ui-neutral-bg); color: var(--ui-neutral); }
+#fiber-app :is(.alert,.system-message) { border-radius: 8px; padding: 12px 16px; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+#fiber-app :is(.alert-danger,.alert-error) { background: var(--ui-danger-bg); color: var(--ui-danger); }
+#fiber-app .alert-success { background: var(--ui-success-bg); color: var(--ui-success); }
+#fiber-app .alert-warning { background: var(--ui-warning-bg); color: var(--ui-warning); }
+#fiber-app .alert-info { background: var(--ui-info-bg); color: var(--ui-info); }
+#fiber-app :is(.notification-item,.notification-card,.inventory-location,.inventory-node,.detail-key-data > div) { background: var(--ui-surface); border-color: var(--ui-border); }
+#fiber-app :is(.notification-message,.notification-body,.inventory-location-name,.inventory-node-name) { white-space: normal; overflow-wrap: anywhere; line-height: 1.65; }
+#fiber-app .notification-message { font-size: 14px; }
+#fiber-app .notification-meta :is(span,strong) { font-size: 12px; }
+#fiber-app :is(.notification-meta,.notification-date,.notification-type) { font-size: 12px; color: var(--ui-muted); }
+#fiber-app .notification-main { min-width: 0; }
+#fiber-app :is(.incident-history-entry,.zabbix-event-card,.zabbix-recovery-card,.history-notifications-filter) { background: var(--ui-input); border-color: var(--ui-border); }
+#fiber-app .incident-history-description { background: var(--ui-input); color: var(--ui-text); }
+#fiber-app :is(.zabbix-event-times > div,.incident-history-transition) { background: var(--ui-surface-raised); }
+#fiber-app #noc-drawer { background: var(--ui-sidebar); }
+#fiber-app .login-page { min-height: 100dvh; padding: 24px; }
+#fiber-app .login-shell { width: min(1120px,100%); background: var(--ui-surface); border-color: var(--ui-border); }
+#fiber-app .login-hero { background: var(--ui-sidebar); padding: 36px; min-width: 0; }
+#fiber-app .login-hero h1 { font-size: clamp(26px,2.5vw,36px); line-height: 1.35; }
+#fiber-app .login-form-area { padding: 28px; background: var(--ui-surface); min-width: 0; }
+#fiber-app .login-card { padding: 24px; }
+#fiber-app .login-header { align-items: flex-start; flex-wrap: wrap; gap: 16px; }
+#fiber-app .login-header h2 { font-size: 24px; }
+#fiber-app .login-form { display: flex; flex-direction: column; gap: 18px; }
+#fiber-app .error-card { width: min(640px,100%); }
+.skip-navigation { position: fixed; left: 16px; top: -100px; z-index: 5000; padding: 12px; color: #fff; background: var(--ui-primary); }
+.skip-navigation:focus { top: 12px; }
+.ui-column-options { padding: 12px 16px; border-bottom: 1px solid var(--ui-border); }
+.ui-column-options summary { color: var(--ui-info); cursor: pointer; font-size: 13px; }
+.ui-column-options fieldset { display: flex; flex-wrap: wrap; gap: 12px 20px; border: 0; padding: 12px 0; min-width: 0; }
+.ui-column-options label { display: inline-flex; align-items: center; gap: 8px; }
+.ui-table-caption { color: var(--ui-muted); text-align: left; padding: 8px 12px; font-size: 12px; }
+@media (max-width: 1100px) {
+    #fiber-app .dashboard-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    #fiber-app :is(.dashboard-grid,.dashboard-secondary-grid,.dashboard-overview-grid) { grid-template-columns: 1fr; }
+    #fiber-app .main-content { padding: 16px; }
+}
+@media (max-width: 820px) {
+    #fiber-app:not(.sidebar-collapsed) .main-content { margin-left: 0; }
+    #fiber-app .sidebar { position: static; width: 100%; max-height: 45dvh; overflow-y: auto; }
+    #fiber-app .page-heading { flex-basis: auto; }
+    #fiber-app .topbar { align-items: flex-start; }
+    #fiber-app :is(.form-grid,.sla-edit-grid,.sla-form-grid) { grid-template-columns: 1fr; }
+    #fiber-app .login-shell { grid-template-columns: 1fr; }
+    #fiber-app .login-hero { padding: 24px; }
+}
+@media (max-width: 600px) {
+    #fiber-app .main-content { padding: 12px; }
+    #fiber-app :is(.page-card-body,.detail-panel-body,.page-card-header,.detail-panel-header) { padding: 16px; }
+    #fiber-app .login-page { padding: 12px; }
+    #fiber-app .login-form-area { padding: 12px; }
+    #fiber-app .login-hero { display: none; }
+    #fiber-app table.ui-mobile-cards,#fiber-app table.ui-mobile-cards tbody,#fiber-app table.ui-mobile-cards tr,#fiber-app table.ui-mobile-cards td { display: block; width: auto; }
+    #fiber-app table.ui-mobile-cards thead { display: none; }
+    #fiber-app table.ui-mobile-cards tr { padding: 12px; border-bottom: 1px solid var(--ui-border); }
+    #fiber-app table.ui-mobile-cards td { border: 0; padding: 8px 0; }
+    #fiber-app table.ui-mobile-cards td::before { content: attr(data-label); display: block; font-size: 12px; color: var(--ui-muted); margin-bottom: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+@media print {
+    @page { size: A4 landscape; margin: 12mm; }
+    #fiber-app .sidebar,#fiber-app .topbar,#fiber-app .skip-navigation,#fiber-app .ui-column-options,#fiber-app .system-toast-container,#fiber-app .ui-incident-report .btn { display: none !important; }
+    #fiber-app { background: #fff; color: #111; }
+    #fiber-app .main-content { margin: 0 !important; padding: 0; }
+    #fiber-app .ui-incident-report :is(.page-card,.page-card-header,.zabbix-event-card,.zabbix-recovery-card) { background: #fff; box-shadow: none; color: #111; }
+    #fiber-app .ui-incident-report :is(h2,h3,p,dd,dt,strong,span,small,time,td,th) { color: #111; background: transparent; }
+    #fiber-app .ui-incident-report tr { break-inside: avoid; }
+    #fiber-app .ui-incident-report table [hidden] { display: table-cell !important; }
+    #fiber-app .ui-incident-report .table-wrapper { overflow: visible; }
+    #fiber-app .ui-incident-report .report-summary-card { background: #fff; border-color: #777; }
+}

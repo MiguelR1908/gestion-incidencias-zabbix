@@ -1,0 +1,4 @@
+{% extends "admin/base.html" %}{% load static %}
+{% block title %}{{ title }} | Fiber Z Telecom NOC{% endblock %}
+{% block branding %}<div id="site-name"><a href="{% url 'admin:index' %}">Fiber Z Telecom · Administración NOC</a></div>{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'incidencias/css/ui_theme.css' %}?v=20261207-auditoria"><link rel="stylesheet" href="{% static 'incidencias/css/ui_admin.css' %}?v=20261207-auditoria">{% endblock %}
