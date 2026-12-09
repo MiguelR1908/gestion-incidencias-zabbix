@@ -2,12 +2,15 @@ from datetime import timedelta
 
 from django.contrib.auth.models import User
 from django.db import connection
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.test.utils import CaptureQueriesContext
 from django.utils import timezone
 from django.urls import reverse
 
-from .models import AlertaZabbix, HistorialIncidencia, Incidencia, Nodo, Ubicacion, ComponenteRed
+from .models import (
+    AlertaZabbix, AsignacionIncidencia, HistorialIncidencia, Incidencia,
+    Nodo, Ubicacion, ComponenteRed, PerfilUsuario, SLAIncidencia,
+)
 from .services.listado_noc import cargar_resumen_noc, paginar_listado_noc
 
 
@@ -64,7 +67,7 @@ class ListadoNocRendimientoTests(TestCase):
                 filas = list(pagina.object_list)
                 self.assertEqual({f.pk for f in filas}, {self.ids[i] for i in posiciones})
                 self.assertEqual({c["valor"]: c["total"] for c in contadores}, {"activas":2,"recuperadas":2,"reincidentes":2,"cerradas":1})
-                self.assertEqual(len(consultas), 4)
+                self.assertEqual(len(consultas), 5)
 
     def test_relacion_antigua_unicamente_por_alerta_original(self):
         fila = cargar_resumen_noc(Incidencia.objects.filter(pk=self.ids[0]), self.ahora)[self.ids[0]]
@@ -112,7 +115,7 @@ class ListadoNocRendimientoTests(TestCase):
         lote = list(Incidencia.objects.filter(codigo__startswith="PERF-TEST-").order_by("pk"))
         AlertaZabbix.objects.bulk_create([AlertaZabbix(componente_red=self.componente, event_id=f"lote-{i}", host_id="100", nombre_alerta="Lote", incidencia_seguimiento=ticket, fecha_evento=self.ahora) for i,ticket in enumerate(lote)])
         for limite in (35,80):
-            with self.subTest(limite=limite), self.assertNumQueries(3):
+            with self.subTest(limite=limite), self.assertNumQueries(4):
                 pagina, _ = paginar_listado_noc(Incidencia.objects.filter(pk__in=[t.pk for t in lote[:limite]]), numero_pagina=2, ahora=self.ahora)
             with self.assertNumQueries(1):
                 filas = list(pagina.object_list)
@@ -161,3 +164,179 @@ class ListadoNocRendimientoTests(TestCase):
             with self.subTest(cambio=cambio):
                 respuesta = self.client.get(url,{**parametros,**cambio})
                 self.assertEqual(respuesta.context["total_general"],0)
+
+    def ordenados(self, ids, **kwargs):
+        pagina, _ = paginar_listado_noc(Incidencia.objects.filter(pk__in=ids), ahora=self.ahora, **kwargs)
+        return [f.pk for f in pagina.object_list]
+
+    def test_prioridad_predeterminada_persistente_no_cede_ante_actividad_frecuente(self):
+        persistente, reciente = self.ids[0], self.ids[2]
+        Incidencia.objects.filter(pk=persistente).update(prioridad="ALTA")
+        Incidencia.objects.filter(pk=reciente).update(prioridad="BAJA", severidad="ALTA")
+        for minuto in range(8):
+            HistorialIncidencia.objects.create(incidencia_id=reciente, accion="REINCIDENCIA_ALERTA",
+                                               fecha_evento=self.ahora-timedelta(minutes=minuto))
+        self.assertEqual(self.ordenados([persistente, reciente]), [persistente, reciente])
+        self.assertEqual(self.ordenados([persistente, reciente], orden="actividad_desc"), [reciente, persistente])
+        self.client.force_login(self.usuario)
+        for parametros in ({}, {"ordenar":"no_existe"}):
+            respuesta = self.client.get(reverse("incidencias:incidencias"), parametros)
+            self.assertEqual(respuesta.context["orden_noc"], "prioridad_noc")
+            self.assertEqual(list(respuesta.context["incidencias"])[0].pk, persistente)
+            self.assertContains(respuesta, 'value="prioridad_noc" selected')
+
+    def test_igual_gravedad_prefiere_episodio_persistente_sin_bonus_historico(self):
+        persistente, reciente = self.ids[0], self.ids[2]
+        Incidencia.objects.filter(pk__in=[persistente, reciente]).update(prioridad="ALTA")
+        self.assertEqual(self.ordenados([persistente, reciente]), [persistente, reciente])
+        # Quitar el antecedente no modifica la prioridad.
+        HistorialIncidencia.objects.filter(incidencia_id=reciente).delete()
+        self.assertEqual(self.ordenados([persistente, reciente]), [persistente, reciente])
+
+    def test_bandejas_manual_recuperada_cerrada_y_cancelada_conservadas(self):
+        manual, activa, recuperada, cerrada, cancelada = (self.ids[i] for i in (5,0,1,4,6))
+        Incidencia.objects.filter(pk=manual).update(severidad="CRITICA", prioridad="URGENTE")
+        self.assertEqual(self.ordenados([manual,activa,recuperada,cerrada,cancelada]),
+                         [manual,activa,recuperada,cerrada,cancelada])
+        manual_noc = cargar_resumen_noc(Incidencia.objects.filter(pk=manual), self.ahora)[manual]
+        self.assertIsNone(manual_noc["tiempo_afectacion"])
+        self.assertIsNone(manual_noc["zabbix_estado"])
+        self.assertEqual(self.ordenados([manual,activa,recuperada], filtro="recuperadas"), [recuperada])
+
+    def test_sla_pendiente_pesa_antes_de_duracion_sin_escribir_cumplimiento(self):
+        primero, segundo = self.ids[0], self.ids[7]
+        sla = SLAIncidencia.objects.get(severidad="ALTA")
+        SLAIncidencia.objects.filter(pk=sla.pk).update(tiempo_max_resolucion_min=200, tiempo_max_asignacion_min=200)
+        Incidencia.objects.filter(pk__in=[primero,segundo]).update(
+            sla=sla, tecnico_asignado=self.usuario, fecha_inicio_atencion=self.ahora,
+            fecha_deteccion=self.ahora-timedelta(minutes=150), cumple_sla_resolucion=None,
+        )
+        Incidencia.objects.filter(pk=segundo).update(fecha_deteccion=self.ahora-timedelta(minutes=201))
+        resumen = cargar_resumen_noc(Incidencia.objects.filter(pk__in=[primero,segundo]), self.ahora)
+        self.assertEqual(resumen[primero]["noc_sla_estado"], "EN_PLAZO")
+        self.assertEqual(resumen[segundo]["noc_sla_estado"], "VENCIDO")
+        self.assertEqual(self.ordenados([primero,segundo]), [segundo,primero])
+        Incidencia.objects.filter(pk=segundo).update(fecha_deteccion=self.ahora-timedelta(minutes=180))
+        resumen = cargar_resumen_noc(Incidencia.objects.filter(pk=segundo), self.ahora)[segundo]
+        self.assertEqual(resumen["noc_sla_estado"], "EN_RIESGO")
+        with override_settings(NOC_SLA_RIESGO_PORCENTAJE=95):
+            resumen = cargar_resumen_noc(Incidencia.objects.filter(pk=segundo), self.ahora)[segundo]
+            self.assertEqual(resumen["noc_sla_estado"], "EN_PLAZO")
+        self.assertIsNone(Incidencia.objects.get(pk=segundo).cumple_sla_resolucion)
+
+    def test_sla_asignacion_inicio_y_resolucion_administrativa(self):
+        pk = self.ids[1]  # Zabbix RESOLVED, NOC sigue pendiente.
+        sla = SLAIncidencia.objects.get(severidad="ALTA")
+        SLAIncidencia.objects.filter(pk=sla.pk).update(
+            tiempo_max_resolucion_min=1000, tiempo_max_asignacion_min=10, tiempo_max_inicio_atencion_min=10)
+        Incidencia.objects.filter(pk=pk).update(sla=sla, tecnico_asignado=None, fecha_registro=self.ahora-timedelta(minutes=11))
+        def estado():
+            return cargar_resumen_noc(Incidencia.objects.filter(pk=pk), self.ahora)[pk]["noc_sla_estado"]
+        self.assertEqual(estado(), "VENCIDO")
+        Incidencia.objects.filter(pk=pk).update(tecnico_asignado=self.usuario, fecha_asignacion=self.ahora-timedelta(minutes=11))
+        self.assertEqual(estado(), "VENCIDO")
+        Incidencia.objects.filter(pk=pk).update(fecha_inicio_atencion=self.ahora, fecha_resolucion=self.ahora)
+        self.assertEqual(estado(), "SIN_PENDIENTES")
+
+    def test_necesidad_asignacion_y_empates_estables_sin_usar_actividad(self):
+        primero, segundo = self.ids[0], self.ids[7]
+        Incidencia.objects.filter(pk__in=[primero,segundo]).update(sla=None)
+        Incidencia.objects.filter(pk=segundo).update(tecnico_asignado=self.usuario)
+        self.assertEqual(self.ordenados([primero,segundo]), [primero,segundo])
+        Incidencia.objects.filter(pk=segundo).update(tecnico_asignado=None)
+        HistorialIncidencia.objects.create(incidencia_id=segundo, accion="COMENTARIO", fecha_evento=self.ahora)
+        self.assertEqual(self.ordenados([primero,segundo]), [primero,segundo])
+
+    def test_flapping_reciente_se_basa_en_episodios_no_comentarios_ni_historia(self):
+        pk = self.ids[0]
+        scope = Incidencia.objects.filter(pk=pk)
+        # Dos ciclos reales dentro de 30 min; no hace falta bitácora migrada.
+        for i in range(2):
+            inicio = self.ahora-timedelta(minutes=20-i*10)
+            AlertaZabbix.objects.create(componente_red=self.componente, event_id=f"flap-{i}", host_id="100",
+                nombre_alerta="Ciclo", incidencia_seguimiento_id=pk, fecha_evento=inicio,
+                estado_zabbix="RESOLVED", fecha_recuperacion=inicio+timedelta(minutes=2))
+        resumen = cargar_resumen_noc(scope, self.ahora)[pk]
+        self.assertTrue(resumen["zabbix_flapping_reciente"])
+        self.assertEqual(resumen["zabbix_cambios_recientes"], 4)
+        self.assertFalse(resumen["zabbix_reincidente"])
+        # Bitácoras repetidas no inflan la métrica.
+        for i in range(5):
+            HistorialIncidencia.objects.create(incidencia_id=pk, accion="REINCIDENCIA_ALERTA", fecha_evento=self.ahora)
+        self.assertEqual(cargar_resumen_noc(scope,self.ahora)[pk]["zabbix_cambios_recientes"],4)
+        self.client.force_login(self.usuario)
+        self.assertContains(self.client.get(reverse("incidencias:incidencias")), "Flapping reciente")
+        AlertaZabbix.objects.create(componente_red=self.componente, event_id="flap-activo", host_id="100",
+            nombre_alerta="Nuevo PROBLEM", incidencia_seguimiento_id=pk,
+            fecha_evento=self.ahora-timedelta(minutes=2))
+        # Incluso con flapping reciente real, el PROBLEM persistente gana a igual gravedad.
+        self.assertEqual(self.ordenados([pk,self.ids[7]]), [self.ids[7],pk])
+        with override_settings(NOC_FLAPPING_VENTANA_MINUTOS=5):
+            self.assertFalse(cargar_resumen_noc(scope,self.ahora)[pk]["zabbix_flapping_reciente"])
+        with override_settings(NOC_FLAPPING_MIN_CAMBIOS=6):
+            self.assertFalse(cargar_resumen_noc(scope,self.ahora)[pk]["zabbix_flapping_reciente"])
+        with override_settings(NOC_FLAPPING_VENTANA_MINUTOS=0), self.assertNumQueries(3):
+            self.assertFalse(cargar_resumen_noc(scope,self.ahora)[pk]["zabbix_flapping_reciente"])
+
+    def test_reincidencias_historicas_y_problem_sin_recuperacion_no_son_flapping(self):
+        pk = self.ids[2]
+        for i in range(5):
+            AlertaZabbix.objects.create(componente_red=self.componente, event_id=f"solo-problem-{i}", host_id="100",
+                nombre_alerta="Sin transición", incidencia_seguimiento_id=pk,
+                fecha_evento=self.ahora-timedelta(minutes=10-i))
+        resumen = cargar_resumen_noc(Incidencia.objects.filter(pk=pk),self.ahora)[pk]
+        self.assertTrue(resumen["zabbix_reincidente"])
+        self.assertFalse(resumen["zabbix_flapping_reciente"])
+        self.assertEqual(resumen["zabbix_cambios_recientes"],1)
+
+    def test_flapping_original_antigua_sin_fk_y_vinculada_se_cuenta_una_vez(self):
+        pk = self.ids[0]
+        original = Incidencia.objects.get(pk=pk).alerta_zabbix_id
+        AlertaZabbix.objects.filter(pk=original).update(
+            fecha_evento=self.ahora-timedelta(minutes=20), estado_zabbix="RESOLVED",
+            fecha_recuperacion=self.ahora-timedelta(minutes=18),
+        )
+        AlertaZabbix.objects.create(componente_red=self.componente, event_id="ciclo-legado", host_id="100",
+            nombre_alerta="Ciclo", incidencia_seguimiento_id=pk, fecha_evento=self.ahora-timedelta(minutes=10),
+            estado_zabbix="RESOLVED", fecha_recuperacion=self.ahora-timedelta(minutes=8))
+        scope = Incidencia.objects.filter(pk=pk)
+        for seguimiento in (None, pk):
+            AlertaZabbix.objects.filter(pk=original).update(incidencia_seguimiento_id=seguimiento)
+            resumen = cargar_resumen_noc(scope,self.ahora)[pk]
+            self.assertEqual(resumen["zabbix_cambios_recientes"],4)
+            self.assertTrue(resumen["zabbix_flapping_reciente"])
+
+    def test_flapping_no_cuenta_fechas_futuras_o_recuperacion_anterior_al_problem(self):
+        pk = self.ids[0]
+        for i in range(2):
+            AlertaZabbix.objects.create(componente_red=self.componente, event_id=f"futuro-{i}", host_id="100",
+                nombre_alerta="Futuro", incidencia_seguimiento_id=pk, fecha_evento=self.ahora+timedelta(minutes=10+i),
+                estado_zabbix="RESOLVED", fecha_recuperacion=self.ahora+timedelta(minutes=12+i))
+        # Simula un dato legado sin pasar por la validación actual del modelo.
+        AlertaZabbix.objects.bulk_create([AlertaZabbix(componente_red=self.componente, event_id="recuperacion-invalida", host_id="100",
+            nombre_alerta="Dato inválido", incidencia_seguimiento_id=pk, fecha_evento=self.ahora-timedelta(minutes=2),
+            estado_zabbix="RESOLVED", fecha_recuperacion=self.ahora-timedelta(minutes=4))])
+        resumen = cargar_resumen_noc(Incidencia.objects.filter(pk=pk),self.ahora)[pk]
+        self.assertEqual(resumen["zabbix_cambios_recientes"],1)
+        self.assertFalse(resumen["zabbix_flapping_reciente"])
+
+    def test_prioridad_respeta_bandejas_tecnico_historial_distinct_y_contadores(self):
+        tecnico = User.objects.create_user(username="prioridad_tecnico")
+        PerfilUsuario.objects.create(user=tecnico, rol="TECNICO")
+        Incidencia.objects.filter(pk=self.ids[0]).update(tecnico_asignado=tecnico)
+        # Participación histórica duplicada: la incidencia ya corresponde a otro técnico.
+        AsignacionIncidencia.objects.bulk_create([
+            AsignacionIncidencia(incidencia_id=self.ids[2], tecnico=tecnico, activo=False),
+            AsignacionIncidencia(incidencia_id=self.ids[2], tecnico=tecnico, activo=False),
+        ])
+        self.client.force_login(tecnico)
+        url = reverse("incidencias:incidencias")
+        for vista, esperado in (("activas",self.ids[0]),("historial",self.ids[2])):
+            respuesta = self.client.get(url,{"vista":vista})
+            self.assertEqual(respuesta.status_code,200)
+            self.assertEqual([f.pk for f in respuesta.context["incidencias"]],[esperado])
+            self.assertEqual(respuesta.context["orden_noc"],"prioridad_noc")
+            contadores = {c["valor"]:c["total"] for c in respuesta.context["contadores_noc"]}
+            self.assertEqual(contadores["activas"],1)
+            self.assertEqual(contadores["recuperadas"],0)
+            self.assertFalse(respuesta.context["puede_asignar_incidencia"])

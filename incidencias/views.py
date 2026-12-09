@@ -2108,9 +2108,9 @@ def incidencias_page(request):
     filtro_noc = request.GET.get("operativa", "")
     if filtro_noc not in dict(FILTROS_NOC):
         filtro_noc = ""
-    orden_noc = request.GET.get("ordenar", "actividad_desc")
+    orden_noc = request.GET.get("ordenar", "prioridad_noc")
     if orden_noc not in dict(ORDENES_NOC):
-        orden_noc = "actividad_desc"
+        orden_noc = "prioridad_noc"
     pagina, contadores_noc = paginar_listado_noc(
         incidencias, filtro=filtro_noc, orden=orden_noc, numero_pagina=request.GET.get("page"),
     )

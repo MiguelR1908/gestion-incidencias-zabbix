@@ -52,7 +52,7 @@
                     <label>Nodo<select name="nodo"><option value="">Todos</option>{% for nodo in nodos %}<option value="{{ nodo.pk }}"{% if nodo_seleccionado == nodo.pk|stringformat:'s' %} selected{% endif %}>{{ nodo.codigo }} — {{ nodo.nombre }}</option>{% endfor %}</select></label>
                     <label>Detección desde<input type="date" name="fecha_desde" value="{{ fecha_desde }}"></label>
                     <label>Detección hasta<input type="date" name="fecha_hasta" value="{{ fecha_hasta }}"></label>
-                    <label>Ordenar por<select name="ordenar">{% for valor, etiqueta in ordenes_noc %}<option value="{{ valor }}"{% if orden_noc == valor %} selected{% endif %}>{{ etiqueta }}</option>{% endfor %}</select></label>
+                    <label>Ordenar por<select name="ordenar" title="Prioridad NOC: trabajo pendiente, severidad y prioridad, SLA, duración y asignación. La actividad reciente no eleva la prioridad.">{% for valor, etiqueta in ordenes_noc %}<option value="{{ valor }}"{% if orden_noc == valor %} selected{% endif %}>{{ etiqueta }}</option>{% endfor %}</select></label>
                     <button class="btn btn-primary" type="submit">Aplicar</button>
                     <a class="btn btn-secondary" href="{% url 'incidencias:incidencias' %}{% if es_tecnico %}?vista={{ vista_tecnico }}{% endif %}">Limpiar filtros</a>
                 </div>

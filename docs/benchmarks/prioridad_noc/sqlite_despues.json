@@ -1,0 +1,226 @@
+{
+  "fase": "despues",
+  "indice_experimental": false,
+  "commit_base": "ee847d3",
+  "serie": "prioridad_noc",
+  "motor": "3.50.4",
+  "base_sintetica": "noc_perf_502_a504b0346525",
+  "volumen": {
+    "incidencias": 267,
+    "alertas": 52000,
+    "historial": 26000
+  },
+  "limite_select_ms": null,
+  "casos": {
+    "listado": {
+      "mediciones": [
+        {
+          "segundos": 0.312614,
+          "consultas": 10,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.221251,
+          "consultas": 10,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.212481,
+          "consultas": 10,
+          "estado_http": 200,
+          "error": null
+        }
+      ],
+      "mediana_segundos": 0.221251
+    },
+    "operativa=activas": {
+      "mediciones": [
+        {
+          "segundos": 0.199607,
+          "consultas": 10,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.231617,
+          "consultas": 10,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.209434,
+          "consultas": 10,
+          "estado_http": 200,
+          "error": null
+        }
+      ],
+      "mediana_segundos": 0.209434
+    },
+    "operativa=recuperadas": {
+      "mediciones": [
+        {
+          "segundos": 0.19614,
+          "consultas": 10,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.210187,
+          "consultas": 10,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.205216,
+          "consultas": 10,
+          "estado_http": 200,
+          "error": null
+        }
+      ],
+      "mediana_segundos": 0.205216
+    },
+    "operativa=reincidentes": {
+      "mediciones": [
+        {
+          "segundos": 0.207301,
+          "consultas": 10,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.196195,
+          "consultas": 10,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.195081,
+          "consultas": 10,
+          "estado_http": 200,
+          "error": null
+        }
+      ],
+      "mediana_segundos": 0.196195
+    },
+    "ordenar=duracion_desc": {
+      "mediciones": [
+        {
+          "segundos": 0.195159,
+          "consultas": 10,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.188779,
+          "consultas": 10,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.195788,
+          "consultas": 10,
+          "estado_http": 200,
+          "error": null
+        }
+      ],
+      "mediana_segundos": 0.195159
+    },
+    "page=2": {
+      "mediciones": [
+        {
+          "segundos": 0.19523,
+          "consultas": 10,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.207784,
+          "consultas": 10,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.190519,
+          "consultas": 10,
+          "estado_http": 200,
+          "error": null
+        }
+      ],
+      "mediana_segundos": 0.19523
+    },
+    "q=0000": {
+      "mediciones": [
+        {
+          "segundos": 0.025422,
+          "consultas": 10,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.023796,
+          "consultas": 10,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.023454,
+          "consultas": 10,
+          "estado_http": 200,
+          "error": null
+        }
+      ],
+      "mediana_segundos": 0.023796
+    },
+    "estado=CANCELADA": {
+      "mediciones": [
+        {
+          "segundos": 0.014278,
+          "consultas": 6,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.014285,
+          "consultas": 6,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.013163,
+          "consultas": 6,
+          "estado_http": 200,
+          "error": null
+        }
+      ],
+      "mediana_segundos": 0.014278
+    },
+    "ordenar=actividad_desc": {
+      "mediciones": [
+        {
+          "segundos": 0.208306,
+          "consultas": 10,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.194308,
+          "consultas": 10,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.184218,
+          "consultas": 10,
+          "estado_http": 200,
+          "error": null
+        }
+      ],
+      "mediana_segundos": 0.194308
+    }
+  },
+  "integridad_conservada": true,
+  "indices_alertas": [],
+  "indices_historial": []
+}

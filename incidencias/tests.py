@@ -109,7 +109,8 @@ class RecuperacionZabbixTests(TestCase):
         respuesta = self.client.get(reverse("incidencias:incidencias"), {"operativa": "reincidentes"})
         self.assertContains(respuesta, "noc-badge--flapping")
         self.assertContains(respuesta, "RESOLVED")
-        self.assertContains(respuesta, "Flapping")
+        self.assertContains(respuesta, "Reincidencia histórica")
+        self.assertNotContains(respuesta, "Flapping reciente")
 
     @patch("incidencias.services.sincronizacion_alertas.crear_cliente_zabbix")
     def test_noc_sincronizaciones_repetidas_no_alteran_fechas_ni_duplican(self, crear_cliente):
@@ -247,7 +248,7 @@ class RecuperacionZabbixTests(TestCase):
         self.assertContains(respuesta, 'page=2')
         self.assertContains(respuesta, 'q=Manual')
         self.assertContains(respuesta, '<th scope="col">', count=5)
-        segunda = self.client.get(url, {"q": "Manual", "page": 2})
+        segunda = self.client.get(url, {"q": "Manual", "page": 2, "ordenar": "actividad_desc"})
         self.assertEqual(len(segunda.context["incidencias"]), 5)
         primera_ids = {fila.pk for fila in respuesta.context["incidencias"]}
         self.assertFalse(primera_ids.intersection(fila.pk for fila in segunda.context["incidencias"]))
