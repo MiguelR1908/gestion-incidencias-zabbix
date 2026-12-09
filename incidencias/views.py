@@ -22,11 +22,10 @@ from django.contrib.auth.decorators import (
 )
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
-from django.core.paginator import Paginator
 from django.db import transaction
 from django.db.models import Case, Count, IntegerField, Q, Value, When
 from .services.listado_noc import (
-    FILTROS_NOC, ORDENES_NOC, anotar_estado_noc, filtrar_estado_noc, ordenar_estado_noc,
+    FILTROS_NOC, ORDENES_NOC, anotar_estado_noc, paginar_listado_noc,
 )
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -2112,12 +2111,9 @@ def incidencias_page(request):
     orden_noc = request.GET.get("ordenar", "actividad_desc")
     if orden_noc not in dict(ORDENES_NOC):
         orden_noc = "actividad_desc"
-    base_noc = anotar_estado_noc(incidencias)
-    contadores_noc = [
-        {"valor": valor, "etiqueta": etiqueta, "total": filtrar_estado_noc(base_noc, valor).count()}
-        for valor, etiqueta in FILTROS_NOC if valor in ("activas", "recuperadas", "reincidentes", "cerradas")
-    ]
-    incidencias = ordenar_estado_noc(filtrar_estado_noc(base_noc, filtro_noc), orden_noc)
+    pagina, contadores_noc = paginar_listado_noc(
+        incidencias, filtro=filtro_noc, orden=orden_noc, numero_pagina=request.GET.get("page"),
+    )
 
     # ==========================================================
     # NODOS PARA SELECT
@@ -2137,14 +2133,12 @@ def incidencias_page(request):
     # RESUMEN DEL RESULTADO FILTRADO
     # ==========================================================
 
-    paginador = Paginator(incidencias, 25)
-    total_general = paginador.count
+    total_general = pagina.paginator.count
 
     # ==========================================================
     # CONTEXTO
     # ==========================================================
 
-    pagina = paginador.get_page(request.GET.get("page"))
     context = {
         "puede_crear_incidencia": es_operacion_noc(request.user),
         "puede_asignar_incidencia": es_operacion_noc(request.user),

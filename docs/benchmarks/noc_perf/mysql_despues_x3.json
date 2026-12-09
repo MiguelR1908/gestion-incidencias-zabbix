@@ -1,0 +1,499 @@
+{
+  "fase": "despues",
+  "indice_experimental": false,
+  "commit_base": "721df0d",
+  "motor": "8.0.46",
+  "base_sintetica": "noc_perf_502_45ab084110cb",
+  "volumen": {
+    "incidencias": 801,
+    "alertas": 156000,
+    "historial": 78000
+  },
+  "limite_select_ms": 5000,
+  "casos": {
+    "listado": {
+      "mediciones": [
+        {
+          "segundos": 1.198292,
+          "consultas": 13,
+          "estado_http": 200,
+          "error": null
+        }
+      ],
+      "mediana_segundos": 1.198292
+    },
+    "operativa=activas": {
+      "mediciones": [
+        {
+          "segundos": 1.025677,
+          "consultas": 13,
+          "estado_http": 200,
+          "error": null
+        }
+      ],
+      "mediana_segundos": 1.025677
+    },
+    "operativa=recuperadas": {
+      "mediciones": [
+        {
+          "segundos": 1.055097,
+          "consultas": 13,
+          "estado_http": 200,
+          "error": null
+        }
+      ],
+      "mediana_segundos": 1.055097
+    },
+    "operativa=reincidentes": {
+      "mediciones": [
+        {
+          "segundos": 0.972696,
+          "consultas": 13,
+          "estado_http": 200,
+          "error": null
+        }
+      ],
+      "mediana_segundos": 0.972696
+    },
+    "ordenar=duracion_desc": {
+      "mediciones": [
+        {
+          "segundos": 1.04235,
+          "consultas": 13,
+          "estado_http": 200,
+          "error": null
+        }
+      ],
+      "mediana_segundos": 1.04235
+    },
+    "page=2": {
+      "mediciones": [
+        {
+          "segundos": 1.018537,
+          "consultas": 13,
+          "estado_http": 200,
+          "error": null
+        }
+      ],
+      "mediana_segundos": 1.018537
+    },
+    "q=0000": {
+      "mediciones": [
+        {
+          "segundos": 0.039559,
+          "consultas": 9,
+          "estado_http": 200,
+          "error": null
+        }
+      ],
+      "mediana_segundos": 0.039559
+    },
+    "estado=CANCELADA": {
+      "mediciones": [
+        {
+          "segundos": 0.024818,
+          "consultas": 6,
+          "estado_http": 200,
+          "error": null
+        }
+      ],
+      "mediana_segundos": 0.024818
+    }
+  },
+  "integridad_conservada": true,
+  "indices_alertas": [
+    [
+      "incidencias_alertazabbix",
+      0,
+      "PRIMARY",
+      1,
+      "id",
+      "A",
+      0,
+      null,
+      null,
+      "",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      null
+    ],
+    [
+      "incidencias_alertazabbix",
+      0,
+      "event_id",
+      1,
+      "event_id",
+      "A",
+      0,
+      null,
+      null,
+      "",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      null
+    ],
+    [
+      "incidencias_alertazabbix",
+      1,
+      "incidencias_event_i_e706dd_idx",
+      1,
+      "event_id",
+      "A",
+      0,
+      null,
+      null,
+      "",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      null
+    ],
+    [
+      "incidencias_alertazabbix",
+      1,
+      "incidencias_trigger_c7e377_idx",
+      1,
+      "trigger_id",
+      "A",
+      0,
+      null,
+      null,
+      "YES",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      null
+    ],
+    [
+      "incidencias_alertazabbix",
+      1,
+      "incidencias_problem_f71ebc_idx",
+      1,
+      "problem_id",
+      "A",
+      0,
+      null,
+      null,
+      "YES",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      null
+    ],
+    [
+      "incidencias_alertazabbix",
+      1,
+      "incidencias_host_id_bfea11_idx",
+      1,
+      "host_id",
+      "A",
+      0,
+      null,
+      null,
+      "",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      null
+    ],
+    [
+      "incidencias_alertazabbix",
+      1,
+      "incidencias_estado__6d930f_idx",
+      1,
+      "estado_zabbix",
+      "A",
+      0,
+      null,
+      null,
+      "",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      null
+    ],
+    [
+      "incidencias_alertazabbix",
+      1,
+      "incidencias_severid_3d29f2_idx",
+      1,
+      "severidad",
+      "A",
+      0,
+      null,
+      null,
+      "",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      null
+    ],
+    [
+      "incidencias_alertazabbix",
+      1,
+      "incidencias_fecha_e_13eb8f_idx",
+      1,
+      "fecha_evento",
+      "A",
+      0,
+      null,
+      null,
+      "",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      null
+    ],
+    [
+      "incidencias_alertazabbix",
+      1,
+      "incidencias_procesa_07d646_idx",
+      1,
+      "procesada",
+      "A",
+      0,
+      null,
+      null,
+      "",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      null
+    ],
+    [
+      "incidencias_alertazabbix",
+      1,
+      "incidencias_alertaza_actualizado_por_id_d37b30a3_fk_auth_user",
+      1,
+      "actualizado_por_id",
+      "A",
+      0,
+      null,
+      null,
+      "YES",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      null
+    ],
+    [
+      "incidencias_alertazabbix",
+      1,
+      "incidencias_alertazabbix_creado_por_id_25943a4a_fk_auth_user_id",
+      1,
+      "creado_por_id",
+      "A",
+      0,
+      null,
+      null,
+      "YES",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      null
+    ],
+    [
+      "incidencias_alertazabbix",
+      1,
+      "incidencias_alertaza_componente_red_id_e5997ad6_fk_incidenci",
+      1,
+      "componente_red_id",
+      "A",
+      0,
+      null,
+      null,
+      "",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      null
+    ],
+    [
+      "incidencias_alertazabbix",
+      1,
+      "incidencias_alertaza_incidencia_seguimien_e5ebbcd1_fk_incidenci",
+      1,
+      "incidencia_seguimiento_id",
+      "A",
+      0,
+      null,
+      null,
+      "YES",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      null
+    ]
+  ],
+  "indices_historial": [
+    [
+      "incidencias_historialincidencia",
+      0,
+      "PRIMARY",
+      1,
+      "id",
+      "A",
+      0,
+      null,
+      null,
+      "",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      null
+    ],
+    [
+      "incidencias_historialincidencia",
+      1,
+      "incidencias_accion_69c1e6_idx",
+      1,
+      "accion",
+      "A",
+      0,
+      null,
+      null,
+      "",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      null
+    ],
+    [
+      "incidencias_historialincidencia",
+      1,
+      "incidencias_estado__f144fd_idx",
+      1,
+      "estado_anterior",
+      "A",
+      0,
+      null,
+      null,
+      "YES",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      null
+    ],
+    [
+      "incidencias_historialincidencia",
+      1,
+      "incidencias_estado__776879_idx",
+      1,
+      "estado_nuevo",
+      "A",
+      0,
+      null,
+      null,
+      "YES",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      null
+    ],
+    [
+      "incidencias_historialincidencia",
+      1,
+      "incidencias_fecha_e_611a37_idx",
+      1,
+      "fecha_evento",
+      "A",
+      0,
+      null,
+      null,
+      "",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      null
+    ],
+    [
+      "incidencias_historialincidencia",
+      1,
+      "incidencias_historia_actualizado_por_id_43a11534_fk_auth_user",
+      1,
+      "actualizado_por_id",
+      "A",
+      0,
+      null,
+      null,
+      "YES",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      null
+    ],
+    [
+      "incidencias_historialincidencia",
+      1,
+      "incidencias_historia_creado_por_id_e2105e59_fk_auth_user",
+      1,
+      "creado_por_id",
+      "A",
+      0,
+      null,
+      null,
+      "YES",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      null
+    ],
+    [
+      "incidencias_historialincidencia",
+      1,
+      "incidencias_historia_usuario_id_b1ff1578_fk_auth_user",
+      1,
+      "usuario_id",
+      "A",
+      0,
+      null,
+      null,
+      "YES",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      null
+    ],
+    [
+      "incidencias_historialincidencia",
+      1,
+      "incidencias_historia_incidencia_id_529271d5_fk_incidenci",
+      1,
+      "incidencia_id",
+      "A",
+      0,
+      null,
+      null,
+      "",
+      "BTREE",
+      "",
+      "",
+      "YES",
+      null
+    ]
+  ]
+}

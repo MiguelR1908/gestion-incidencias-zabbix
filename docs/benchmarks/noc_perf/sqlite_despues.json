@@ -1,0 +1,202 @@
+{
+  "fase": "despues",
+  "indice_experimental": false,
+  "commit_base": "721df0d",
+  "motor": "3.50.4",
+  "base_sintetica": "noc_perf_502_9bfdc8b60cb9",
+  "volumen": {
+    "incidencias": 267,
+    "alertas": 52000,
+    "historial": 26000
+  },
+  "limite_select_ms": null,
+  "casos": {
+    "listado": {
+      "mediciones": [
+        {
+          "segundos": 0.405071,
+          "consultas": 9,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.265922,
+          "consultas": 9,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.259446,
+          "consultas": 9,
+          "estado_http": 200,
+          "error": null
+        }
+      ],
+      "mediana_segundos": 0.265922
+    },
+    "operativa=activas": {
+      "mediciones": [
+        {
+          "segundos": 0.260505,
+          "consultas": 9,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.272679,
+          "consultas": 9,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.256162,
+          "consultas": 9,
+          "estado_http": 200,
+          "error": null
+        }
+      ],
+      "mediana_segundos": 0.260505
+    },
+    "operativa=recuperadas": {
+      "mediciones": [
+        {
+          "segundos": 0.275408,
+          "consultas": 9,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.264126,
+          "consultas": 9,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.249466,
+          "consultas": 9,
+          "estado_http": 200,
+          "error": null
+        }
+      ],
+      "mediana_segundos": 0.264126
+    },
+    "operativa=reincidentes": {
+      "mediciones": [
+        {
+          "segundos": 0.241569,
+          "consultas": 9,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.219911,
+          "consultas": 9,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.2569,
+          "consultas": 9,
+          "estado_http": 200,
+          "error": null
+        }
+      ],
+      "mediana_segundos": 0.241569
+    },
+    "ordenar=duracion_desc": {
+      "mediciones": [
+        {
+          "segundos": 0.309404,
+          "consultas": 9,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.232696,
+          "consultas": 9,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.244759,
+          "consultas": 9,
+          "estado_http": 200,
+          "error": null
+        }
+      ],
+      "mediana_segundos": 0.244759
+    },
+    "page=2": {
+      "mediciones": [
+        {
+          "segundos": 0.259269,
+          "consultas": 9,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.246195,
+          "consultas": 9,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.257306,
+          "consultas": 9,
+          "estado_http": 200,
+          "error": null
+        }
+      ],
+      "mediana_segundos": 0.257306
+    },
+    "q=0000": {
+      "mediciones": [
+        {
+          "segundos": 0.034791,
+          "consultas": 9,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.031937,
+          "consultas": 9,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.033057,
+          "consultas": 9,
+          "estado_http": 200,
+          "error": null
+        }
+      ],
+      "mediana_segundos": 0.033057
+    },
+    "estado=CANCELADA": {
+      "mediciones": [
+        {
+          "segundos": 0.020396,
+          "consultas": 6,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.020072,
+          "consultas": 6,
+          "estado_http": 200,
+          "error": null
+        },
+        {
+          "segundos": 0.019901,
+          "consultas": 6,
+          "estado_http": 200,
+          "error": null
+        }
+      ],
+      "mediana_segundos": 0.020072
+    }
+  },
+  "integridad_conservada": true,
+  "indices_alertas": [],
+  "indices_historial": []
+}
