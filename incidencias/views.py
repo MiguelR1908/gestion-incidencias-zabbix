@@ -1492,187 +1492,43 @@ def zabbix_hosts_lista(request):
 @login_required
 @user_passes_test(es_administrador, login_url="incidencias:acceso_denegado")
 def zabbix_alertas_activas(request):
-    """
-    Consulta alertas/problemas activos desde Zabbix.
-    PBI-027.
-    """
-
+    """Monitor de problemas activos: lecturas API/SQL sin sincronizar ni escribir."""
     from .zabbix_api import ZabbixClient, ZabbixAPIError
+    from .services.monitor_zabbix import preparar_monitor, hosts_evento, texto, cargar_componentes
 
-    configuracion = ConfiguracionZabbix.objects.filter(
-        activo=True,
-        conexion_exitosa=True
-    ).first()
-
-    problemas = []
-    error = None
-
-    fecha_inicio_log = timezone.now()
-
+    configuracion = ConfiguracionZabbix.objects.filter(activo=True, conexion_exitosa=True).first()
+    problemas, interfaces = [], []
+    componentes = {}
+    error = advertencia = None
     if not configuracion:
         error = "No existe una configuración Zabbix activa y validada."
-
-        LogIntegracionZabbix.objects.create(
-            proceso="CONSULTA_ALERTAS",
-            estado="ERROR",
-            mensaje=error,
-            total_alertas=0,
-            total_procesadas=0,
-            total_errores=1,
-            fecha_inicio=fecha_inicio_log,
-            fecha_fin=timezone.now()
-        )
-
     else:
         try:
             cliente = ZabbixClient(
-                url_api=configuracion.url_api,
-                usuario=configuracion.usuario,
-                password=configuracion.password,
-                token_api=configuracion.token_api,
+                url_api=configuracion.url_api, usuario=configuracion.usuario,
+                password=configuracion.password, token_api=configuracion.token_api,
                 usar_token=configuracion.usar_token,
             )
-
             problemas = cliente.obtener_problemas_activos()
-            for problema in problemas:
-                clock = problema.get("clock")
-
-                if clock:
-                    fecha_evento = datetime.fromtimestamp(
-                        int(clock),
-                        tz=timezone.get_current_timezone(),
-                    )
-
-                    problema["fecha_evento_local"] = fecha_evento
-
-                    segundos_activa = max(
-                        int((timezone.now() - fecha_evento).total_seconds()),
-                        0,
-                    )
-
-                    dias, resto = divmod(segundos_activa, 86400)
-                    horas, resto = divmod(resto, 3600)
-                    minutos, segundos = divmod(resto, 60)
-
-                    partes = []
-
-                    if dias:
-                        partes.append(f"{dias} d")
-
-                    if horas or dias:
-                        partes.append(f"{horas} h")
-
-                    partes.append(f"{minutos} min")
-
-                    problema["duracion_texto"] = " ".join(partes)
-
-                else:
-                    problema["fecha_evento_local"] = None
-                    problema["duracion_texto"] = "-"
-
-                hosts = problema.get("hosts") or []
-                host_id = None
-
-                if hosts:
-                    host_id = str(
-                        hosts[0].get("hostid") or ""
-                    ).strip()
-
-                problema["host_id_local"] = host_id
-
-                componente = None
-                incidencia = None
-
-                if host_id:
-                    componente = (
-                        ComponenteRed.objects
-                        .select_related("nodo")
-                        .filter(
-                            host_id_zabbix=host_id,
-                        )
-                        .first()
-                    )
-
-                if componente:
-                    problema["componente_codigo"] = componente.codigo
-                    problema["componente_nombre"] = componente.nombre
-                    problema["nodo_codigo"] = componente.nodo.codigo
-                    problema["ip_gestion"] = componente.ip_gestion
-
-                    alerta_local = (
-                        AlertaZabbix.objects
-                        .filter(
-                            event_id=str(
-                                problema.get("eventid") or ""
-                            )
-                        )
-                        .select_related("incidencia")
-                        .first()
-                    )
-
-                    if alerta_local:
-                        incidencia = getattr(
-                            alerta_local,
-                            "incidencia",
-                            None,
-                        )
-
-                if incidencia:
-                    problema["incidencia_codigo"] = incidencia.codigo
-                    problema["incidencia_estado"] = (
-                        incidencia.get_estado_display()
-                    )
-                else:
-                    problema["incidencia_codigo"] = None
-                    problema["incidencia_estado"] = None
-
-            LogIntegracionZabbix.objects.create(
-                proceso="CONSULTA_ALERTAS",
-                estado="EXITOSO",
-                mensaje="Consulta de alertas activas ejecutada correctamente.",
-                total_alertas=len(problemas),
-                total_procesadas=len(problemas),
-                total_errores=0,
-                fecha_inicio=fecha_inicio_log,
-                fecha_fin=timezone.now(),
-                detalle_json={
-                    "total_problemas": len(problemas)
-                }
-            )
-
-        except ZabbixAPIError as e:
-            error = str(e)
-
-            LogIntegracionZabbix.objects.create(
-                proceso="CONSULTA_ALERTAS",
-                estado="ERROR",
-                mensaje=error,
-                total_alertas=0,
-                total_procesadas=0,
-                total_errores=1,
-                fecha_inicio=fecha_inicio_log,
-                fecha_fin=timezone.now()
-            )
-
-        except Exception as e:
-            error = str(e)
-
-            LogIntegracionZabbix.objects.create(
-                proceso="CONSULTA_ALERTAS",
-                estado="ERROR",
-                mensaje=error,
-                total_alertas=0,
-                total_procesadas=0,
-                total_errores=1,
-                fecha_inicio=fecha_inicio_log,
-                fecha_fin=timezone.now()
-            )
-
-    return render(request, "incidencias/zabbix/alertas_activas.html", {
-        "configuracion": configuracion,
-        "problemas": problemas,
-        "error": error,
-    })
+            if not isinstance(problemas, list):
+                raise ZabbixAPIError("Zabbix no devolvió una lista válida de problemas.")
+            ids = {texto(h.get("hostid")) for p in problemas if isinstance(p, dict)
+                   for h in hosts_evento(p)} - {""}
+            componentes = cargar_componentes(ids)
+            faltantes = {h for h in ids if h not in componentes or not componentes[h].ip_gestion}
+            if faltantes:
+                try:
+                    interfaces = cliente.obtener_interfaces_hosts(faltantes)
+                except ZabbixAPIError:
+                    advertencia = "No se pudieron consultar las interfaces de Zabbix. Se muestra la IP del inventario cuando existe."
+        except ZabbixAPIError as exc:
+            error = str(exc)
+            problemas = []
+    # Un problema que nace durante las llamadas API ya debe tener edad válida.
+    ahora = timezone.now()
+    contexto = preparar_monitor(problemas, interfaces, request.GET, ahora, componentes)
+    contexto.update(configuracion=configuracion, error=error, advertencia=advertencia)
+    return render(request, "incidencias/zabbix/alertas_activas.html", contexto)
 
 
 @login_required

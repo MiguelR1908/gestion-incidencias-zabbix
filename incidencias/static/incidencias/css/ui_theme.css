@@ -45,6 +45,7 @@
     --radius-lg: var(--ui-radius);
     --shadow-card: 0 4px 16px #020a1a33;
 }
+
 #fiber-app { background: var(--ui-bg); color: var(--ui-text); font-size: var(--ui-font-body); line-height: 1.55; }
 #fiber-app [hidden] { display: none !important; }
 #fiber-app :is(h1,h2,h3,h4,p,dt,dd,label,small) { overflow-wrap: anywhere; }
@@ -226,3 +227,35 @@
     #fiber-app .ui-incident-report .table-wrapper { overflow: visible; }
     #fiber-app .ui-incident-report .report-summary-card { background: #fff; border-color: #777; }
 }
+
+/* Monitor de problemas activos: seis columnas permanentes, sin selector que
+   oculte la identidad del equipo. Reutiliza paleta y componentes comunes. */
+#fiber-app .zabbix-monitor .monitor-table { table-layout: fixed; }
+#fiber-app .zabbix-monitor .monitor-table td { vertical-align: top; }
+.monitor-col-main { width: 34%; } .monitor-col-severity { width: 10%; }
+.monitor-col-time { width: 12%; } .monitor-col-node { width: 16%; }
+.monitor-col-state { width: 15%; } .monitor-col-ticket { width: 13%; }
+#fiber-app .monitor-kpis { grid-template-columns: repeat(5,minmax(0,1fr)); margin: 0; }
+.monitor-kpis .page-card { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.monitor-kpis strong { font-size: 26px; line-height: 1.2; }
+.monitor-kpis span,.monitor-caption { color: var(--ui-muted); font-size: 13px; }
+.monitor-caption { margin: 0 0 10px; }
+#fiber-app .zabbix-monitor .monitor-host { display: block; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.monitor-equipment,.monitor-ticket { margin-bottom: 10px; min-width: 0; }
+#fiber-app .zabbix-monitor .monitor-secondary { display: block; color: var(--ui-muted); font-size: 12px; line-height: 1.6; }
+.monitor-problem { margin: 8px 0; padding-top: 8px; border-top: 1px solid var(--ui-border); line-height: 1.6; }
+.monitor-address { display: block; overflow-wrap: anywhere; }
+.monitor-tech summary,.monitor-advanced summary,.monitor-sync summary { color: var(--ui-info); cursor: pointer; font-size: 13px; }
+.monitor-tech dl { margin: 8px 0; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 4px 10px; font-size: 12px; }
+.monitor-tech dd { margin: 0; overflow-wrap: anywhere; }
+.monitor-advanced { margin-top: 16px; }
+.monitor-advanced[open] > .alert-filters { margin-top: 12px; }
+.monitor-sync form { margin-top: 12px; }
+.monitor-filter-actions,.monitor-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+.monitor-filter-actions > span { color: var(--ui-muted); font-size: 13px; }
+.monitor-pagination { margin: 0; padding: 16px; justify-content: flex-end; }
+.zabbix-monitor .noc-badge { display: inline-block; margin: 2px 0 6px; }
+.zabbix-monitor .noc-badge--problem { color: var(--ui-danger); background: var(--ui-danger-bg); }
+.zabbix-monitor .noc-badge--flapping { color: var(--ui-warning); background: var(--ui-warning-bg); }
+@media (max-width: 1100px) { #fiber-app .monitor-kpis { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 820px) { #fiber-app .monitor-kpis { grid-template-columns: repeat(2,minmax(0,1fr)); } }

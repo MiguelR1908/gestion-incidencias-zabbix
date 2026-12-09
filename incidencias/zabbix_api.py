@@ -14,7 +14,7 @@ class ZabbixClient:
         self.usar_token = usar_token
         self.auth_token = token_api if usar_token else None
 
-    def _request(self, method, params=None, auth=True):
+    def _request(self, method, params=None, auth=True, timeout=10):
         payload = {
             "jsonrpc": "2.0",
             "method": method,
@@ -33,7 +33,7 @@ class ZabbixClient:
             response = requests.post(
                 self.url_api,
                 json=payload,
-                timeout=10,
+                timeout=timeout,
                 headers=headers,
             )
             response.raise_for_status()
@@ -128,6 +128,25 @@ class ZabbixClient:
             },
             auth=True,
         )
+
+    def obtener_interfaces_hosts(self, host_ids):
+        """Lectura adicional para el monitor, sin cambiar la sincronización.
+
+        Reutiliza la sesión de obtener_problemas_activos y solicita únicamente
+        los hosts presentes en esa respuesta, en lotes de 200.
+        """
+        ids = sorted({str(h).strip() for h in host_ids if h is not None and str(h).strip()})
+        if not ids:
+            return []
+        if not self.auth_token:
+            self.login()
+        hosts = []
+        for inicio in range(0, len(ids), 200):
+            hosts.extend(self._request("host.get", {
+                "output": ["hostid"], "hostids": ids[inicio:inicio + 200],
+                "selectInterfaces": ["interfaceid", "main", "useip", "ip", "dns", "type"],
+            }, timeout=2) or [])
+        return hosts
 
     def obtener_recuperaciones(self, event_ids):
         """Confirma recuperaciones por ID, sin inferirlas de problemas ausentes."""

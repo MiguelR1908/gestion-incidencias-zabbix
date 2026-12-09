@@ -75,7 +75,7 @@ class PantallasUITests(TestCase):
         ])
         host = {"hostid": "101", "host": "ROUTER-DEMO", "name": self.componente.nombre, "status": "0", "interfaces": [{"ip": "192.0.2.10"}]}
         problema = {"eventid": "1099", "objectid": "2002", "name": self.componente.nombre + ": Sin respuesta ICMP", "severity": "4", "clock": str(int(timezone.now().timestamp())), "hosts": [host], "acknowledged": "0", "tags": []}
-        with patch("incidencias.zabbix_api.ZabbixClient.obtener_hosts", return_value=[host]), patch("incidencias.zabbix_api.ZabbixClient.obtener_problemas_activos", return_value=[problema]), patch("requests.post", side_effect=AssertionError("La auditoría no debe conectarse a servicios reales")):
+        with patch("incidencias.zabbix_api.ZabbixClient.obtener_hosts", return_value=[host]), patch("incidencias.zabbix_api.ZabbixClient.obtener_problemas_activos", return_value=[problema]), patch("incidencias.zabbix_api.ZabbixClient.obtener_interfaces_hosts", return_value=[host]), patch("requests.post", side_effect=AssertionError("La auditoría no debe conectarse a servicios reales")):
             for nombre, args in pantallas:
                 with self.subTest(pantalla=nombre):
                     try:

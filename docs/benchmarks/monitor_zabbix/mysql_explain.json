@@ -1,0 +1,436 @@
+[
+  {
+    "sql": "SELECT `incidencias_configuracionzabbix`.`id`, `incidencias_configuracionzabbix`.`creado_en`, `incidencias_configuracionzabbix`.`actualizado_en`, `incidencias_configuracionzabbix`.`creado_por_id`, `incidencias_configuracionzabbix`.`actualizado_por_id`, `incidencias_configuracionzabbix`.`activo`, `incidencias_configuracionzabbix`.`nombre`, `incidencias_configuracionzabbix`.`url_api`, `incidencias_configuracionzabbix`.`usuario`, `incidencias_configuracionzabbix`.`password`, `incidencias_configuracionzabbix`.`token_api`, `incidencias_configuracionzabbix`.`usar_token`, `incidencias_configuracionzabbix`.`ultima_prueba_conexion`, `incidencias_configuracionzabbix`.`conexion_exitosa`, `incidencias_configuracionzabbix`.`mensaje_ultima_prueba` FROM `incidencias_configuracionzabbix` WHERE (`incidencias_configuracionzabbix`.`activo` = 1 AND `incidencias_configuracionzabbix`.`conexion_exitosa` = 1) ORDER BY `incidencias_configuracionzabbix`.`nombre` ASC LIMIT 1",
+    "explain": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "incidencias_configuracionzabbix",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "incidencias_activo_d5f421_idx,incidencias_conexio_102773_idx",
+        "key": "incidencias_activo_d5f421_idx",
+        "key_len": "1",
+        "ref": "const",
+        "rows": 1,
+        "filtered": 100.0,
+        "Extra": "Using where; Using filesort"
+      }
+    ]
+  },
+  {
+    "sql": "SELECT `incidencias_componentered`.`id`, `incidencias_componentered`.`nodo_id`, `incidencias_componentered`.`codigo`, `incidencias_componentered`.`nombre`, `incidencias_componentered`.`ip_gestion`, `incidencias_componentered`.`host_id_zabbix`, `incidencias_componentered`.`estado_operativo`, `incidencias_nodo`.`id`, `incidencias_nodo`.`ubicacion_id`, `incidencias_nodo`.`codigo`, `incidencias_nodo`.`nombre`, `incidencias_ubicacion`.`id`, `incidencias_ubicacion`.`nombre` FROM `incidencias_componentered` INNER JOIN `incidencias_nodo` ON (`incidencias_componentered`.`nodo_id` = `incidencias_nodo`.`id`) INNER JOIN `incidencias_ubicacion` ON (`incidencias_nodo`.`ubicacion_id` = `incidencias_ubicacion`.`id`) WHERE `incidencias_componentered`.`host_id_zabbix` IN ('10000', '10001', '10002', '10003', '10004', '10005', '10006', '10007', '10008', '10009', '10010', '10011', '10012', '10013', '10014', '10015', '10016', '10017', '10018', '10019', '10020', '10021', '10022', '10023', '10024', '10025', '10026', '10027', '10028', '10029', '10030', '10031', '10032', '10033', '10034', '10035', '10036', '10037', '10038', '10039', '10040', '10041', '10042', '10043', '10044', '10045', '10046', '10047', '10048', '10049', '10050', '10051', '10052', '10053', '10054', '10055', '10056', '10057', '10058', '10059', '10060', '10061', '10062', '10063', '10064', '10065', '10066', '10067', '10068', '10069', '10070', '10071', '10072', '10073', '10074', '10075', '10076', '10077', '10078', '10079', '10080', '10081', '10082', '10083', '10084', '10085', '10086', '10087', '10088', '10089', '10090', '10091', '10092', '10093', '10094', '10095', '10096', '10097', '10098', '10099', '10100', '10101', '10102', '10103', '10104', '10105', '10106', '10107', '10108', '10109', '10110', '10111', '10112', '10113', '10114', '10115', '10116', '10117', '10118', '10119', '10120', '10121', '10122', '10123', '10124', '10125', '10126', '10127', '10128', '10129', '10130', '10131', '10132', '10133', '10134', '10135', '10136', '10137', '10138', '10139', '10140', '10141', '10142', '10143', '10144', '10145', '10146', '10147', '10148', '10149', '10150', '10151', '10152', '10153', '10154', '10155', '10156', '10157', '10158', '10159', '10160', '10161', '10162', '10163', '10164', '10165', '10166', '10167', '10168', '10169', '10170', '10171', '10172', '10173', '10174', '10175', '10176', '10177', '10178', '10179', '10180', '10181', '10182', '10183', '10184', '10185', '10186', '10187', '10188', '10189', '10190', '10191', '10192', '10193', '10194', '10195', '10196', '10197', '10198', '10199', '10200', '10201', '10202', '10203', '10204', '10205', '10206', '10207', '10208', '10209', '10210', '10211', '10212', '10213', '10214', '10215', '10216', '10217', '10218', '10219', '10220', '10221', '10222', '10223', '10224', '10225', '10226', '10227', '10228', '10229', '10230', '10231', '10232', '10233', '10234', '10235', '10236', '10237', '10238', '10239', '10240', '10241', '10242', '10243', '10244', '10245', '10246', '10247', '10248', '10249', '10250', '10251', '10252', '10253', '10254', '10255', '10256', '10257', '10258', '10259', '10260', '10261', '10262', '10263', '10264', '10265', '10266', '10267', '10268', '10269', '10270', '10271', '10272', '10273', '10274', '10275', '10276', '10277', '10278', '10279', '10280', '10281', '10282', '10283', '10284', '10285', '10286', '10287', '10288', '10289', '10290', '10291', '10292', '10293', '10294', '10295', '10296', '10297', '10298', '10299', '10300', '10301', '10302', '10303', '10304', '10305', '10306', '10307', '10308', '10309', '10310', '10311', '10312', '10313', '10314', '10315', '10316', '10317', '10318', '10319', '10320', '10321', '10322', '10323', '10324', '10325', '10326', '10327', '10328', '10329', '10330', '10331', '10332', '10333', '10334', '10335', '10336', '10337', '10338', '10339', '10340', '10341', '10342', '10343', '10344', '10345', '10346', '10347', '10348', '10349', '10350', '10351', '10352', '10353', '10354', '10355', '10356', '10357', '10358', '10359', '10360', '10361', '10362', '10363', '10364', '10365', '10366', '10367', '10368', '10369', '10370', '10371', '10372', '10373', '10374', '10375', '10376', '10377', '10378', '10379', '10380', '10381', '10382', '10383', '10384', '10385', '10386', '10387', '10388', '10389', '10390', '10391', '10392', '10393', '10394', '10395', '10396', '10397', '10398', '10399')",
+    "explain": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "incidencias_nodo",
+        "partitions": null,
+        "type": "ALL",
+        "possible_keys": "PRIMARY,incidencias_nodo_ubicacion_id_9d9e4343_fk_incidenci",
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": 12,
+        "filtered": 100.0,
+        "Extra": null
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "incidencias_ubicacion",
+        "partitions": null,
+        "type": "eq_ref",
+        "possible_keys": "PRIMARY",
+        "key": "PRIMARY",
+        "key_len": "8",
+        "ref": "noc_perf_tests_2c7f0b24c889.incidencias_nodo.ubicacion_id",
+        "rows": 1,
+        "filtered": 100.0,
+        "Extra": null
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "incidencias_componentered",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "unique_componente_red_por_nodo,host_id_zabbix,incidencias_host_id_a21861_idx",
+        "key": "unique_componente_red_por_nodo",
+        "key_len": "8",
+        "ref": "noc_perf_tests_2c7f0b24c889.incidencias_nodo.id",
+        "rows": 27,
+        "filtered": 75.61,
+        "Extra": "Using where"
+      }
+    ]
+  },
+  {
+    "sql": "SELECT `incidencias_componentered`.`id`, `incidencias_componentered`.`nodo_id`, `incidencias_componentered`.`codigo`, `incidencias_componentered`.`nombre`, `incidencias_componentered`.`ip_gestion`, `incidencias_componentered`.`host_id_zabbix`, `incidencias_componentered`.`estado_operativo`, `incidencias_nodo`.`id`, `incidencias_nodo`.`ubicacion_id`, `incidencias_nodo`.`codigo`, `incidencias_nodo`.`nombre`, `incidencias_ubicacion`.`id`, `incidencias_ubicacion`.`nombre` FROM `incidencias_componentered` INNER JOIN `incidencias_nodo` ON (`incidencias_componentered`.`nodo_id` = `incidencias_nodo`.`id`) INNER JOIN `incidencias_ubicacion` ON (`incidencias_nodo`.`ubicacion_id` = `incidencias_ubicacion`.`id`) WHERE `incidencias_componentered`.`host_id_zabbix` IN ('10400', '10401', '10402', '10403', '10404', '10405', '10406', '10407', '10408', '10409', '10410', '10411', '10412', '10413', '10414', '10415', '10416', '10417', '10418', '10419', '10420', '10421', '10422', '10423', '10424', '10425', '10426', '10427', '10428', '10429', '10430', '10431', '10432', '10433', '10434', '10435', '10436', '10437', '10438', '10439', '10440', '10441', '10442', '10443', '10444', '10445', '10446', '10447', '10448', '10449', '10450', '10451', '10452', '10453', '10454', '10455', '10456', '10457', '10458', '10459', '10460', '10461', '10462', '10463', '10464', '10465', '10466', '10467', '10468', '10469', '10470', '10471', '10472', '10473', '10474', '10475', '10476', '10477', '10478', '10479', '10480', '10481', '10482', '10483', '10484', '10485', '10486', '10487', '10488', '10489', '10490', '10491', '10492', '10493', '10494', '10495', '10496', '10497', '10498', '10499')",
+    "explain": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "incidencias_nodo",
+        "partitions": null,
+        "type": "ALL",
+        "possible_keys": "PRIMARY,incidencias_nodo_ubicacion_id_9d9e4343_fk_incidenci",
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": 12,
+        "filtered": 100.0,
+        "Extra": null
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "incidencias_ubicacion",
+        "partitions": null,
+        "type": "eq_ref",
+        "possible_keys": "PRIMARY",
+        "key": "PRIMARY",
+        "key_len": "8",
+        "ref": "noc_perf_tests_2c7f0b24c889.incidencias_nodo.ubicacion_id",
+        "rows": 1,
+        "filtered": 100.0,
+        "Extra": null
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "incidencias_componentered",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "unique_componente_red_por_nodo,host_id_zabbix,incidencias_host_id_a21861_idx",
+        "key": "unique_componente_red_por_nodo",
+        "key_len": "8",
+        "ref": "noc_perf_tests_2c7f0b24c889.incidencias_nodo.id",
+        "rows": 27,
+        "filtered": 18.9,
+        "Extra": "Using where"
+      }
+    ]
+  },
+  {
+    "sql": "SELECT `incidencias_alertazabbix`.`id`, `incidencias_alertazabbix`.`incidencia_seguimiento_id`, `incidencias_alertazabbix`.`event_id`, `incidencias_incidencia`.`id`, `incidencias_incidencia`.`codigo`, `incidencias_incidencia`.`estado`, T3.`id`, T3.`codigo`, T3.`estado` FROM `incidencias_alertazabbix` LEFT OUTER JOIN `incidencias_incidencia` ON (`incidencias_alertazabbix`.`incidencia_seguimiento_id` = `incidencias_incidencia`.`id`) LEFT OUTER JOIN `incidencias_incidencia` T3 ON (`incidencias_alertazabbix`.`id` = T3.`alerta_zabbix_id`) WHERE `incidencias_alertazabbix`.`event_id` IN ('10000', '10001', '10002', '10003', '10004', '10005', '10006', '10007', '10008', '10009', '10010', '10011', '10012', '10013', '10014', '10015', '10016', '10017', '10018', '10019', '10020', '10021', '10022', '10023', '10024', '10025', '10026', '10027', '10028', '10029', '10030', '10031', '10032', '10033', '10034', '10035', '10036', '10037', '10038', '10039', '10040', '10041', '10042', '10043', '10044', '10045', '10046', '10047', '10048', '10049', '10050', '10051', '10052', '10053', '10054', '10055', '10056', '10057', '10058', '10059', '10060', '10061', '10062', '10063', '10064', '10065', '10066', '10067', '10068', '10069', '10070', '10071', '10072', '10073', '10074', '10075', '10076', '10077', '10078', '10079', '10080', '10081', '10082', '10083', '10084', '10085', '10086', '10087', '10088', '10089', '10090', '10091', '10092', '10093', '10094', '10095', '10096', '10097', '10098', '10099', '10100', '10101', '10102', '10103', '10104', '10105', '10106', '10107', '10108', '10109', '10110', '10111', '10112', '10113', '10114', '10115', '10116', '10117', '10118', '10119', '10120', '10121', '10122', '10123', '10124', '10125', '10126', '10127', '10128', '10129', '10130', '10131', '10132', '10133', '10134', '10135', '10136', '10137', '10138', '10139', '10140', '10141', '10142', '10143', '10144', '10145', '10146', '10147', '10148', '10149', '10150', '10151', '10152', '10153', '10154', '10155', '10156', '10157', '10158', '10159', '10160', '10161', '10162', '10163', '10164', '10165', '10166', '10167', '10168', '10169', '10170', '10171', '10172', '10173', '10174', '10175', '10176', '10177', '10178', '10179', '10180', '10181', '10182', '10183', '10184', '10185', '10186', '10187', '10188', '10189', '10190', '10191', '10192', '10193', '10194', '10195', '10196', '10197', '10198', '10199', '10200', '10201', '10202', '10203', '10204', '10205', '10206', '10207', '10208', '10209', '10210', '10211', '10212', '10213', '10214', '10215', '10216', '10217', '10218', '10219', '10220', '10221', '10222', '10223', '10224', '10225', '10226', '10227', '10228', '10229', '10230', '10231', '10232', '10233', '10234', '10235', '10236', '10237', '10238', '10239', '10240', '10241', '10242', '10243', '10244', '10245', '10246', '10247', '10248', '10249', '10250', '10251', '10252', '10253', '10254', '10255', '10256', '10257', '10258', '10259', '10260', '10261', '10262', '10263', '10264', '10265', '10266', '10267', '10268', '10269', '10270', '10271', '10272', '10273', '10274', '10275', '10276', '10277', '10278', '10279', '10280', '10281', '10282', '10283', '10284', '10285', '10286', '10287', '10288', '10289', '10290', '10291', '10292', '10293', '10294', '10295', '10296', '10297', '10298', '10299', '10300', '10301', '10302', '10303', '10304', '10305', '10306', '10307', '10308', '10309', '10310', '10311', '10312', '10313', '10314', '10315', '10316', '10317', '10318', '10319', '10320', '10321', '10322', '10323', '10324', '10325', '10326', '10327', '10328', '10329', '10330', '10331', '10332', '10333', '10334', '10335', '10336', '10337', '10338', '10339', '10340', '10341', '10342', '10343', '10344', '10345', '10346', '10347', '10348', '10349', '10350', '10351', '10352', '10353', '10354', '10355', '10356', '10357', '10358', '10359', '10360', '10361', '10362', '10363', '10364', '10365', '10366', '10367', '10368', '10369', '10370', '10371', '10372', '10373', '10374', '10375', '10376', '10377', '10378', '10379', '10380', '10381', '10382', '10383', '10384', '10385', '10386', '10387', '10388', '10389', '10390', '10391', '10392', '10393', '10394', '10395', '10396', '10397', '10398', '10399')",
+    "explain": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "incidencias_alertazabbix",
+        "partitions": null,
+        "type": "ALL",
+        "possible_keys": "event_id,incidencias_event_i_e706dd_idx",
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": 636,
+        "filtered": 62.89,
+        "Extra": "Using where"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "incidencias_incidencia",
+        "partitions": null,
+        "type": "eq_ref",
+        "possible_keys": "PRIMARY",
+        "key": "PRIMARY",
+        "key_len": "8",
+        "ref": "noc_perf_tests_2c7f0b24c889.incidencias_alertazabbix.incidencia_seguimiento_id",
+        "rows": 1,
+        "filtered": 100.0,
+        "Extra": null
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "T3",
+        "partitions": null,
+        "type": "eq_ref",
+        "possible_keys": "alerta_zabbix_id",
+        "key": "alerta_zabbix_id",
+        "key_len": "9",
+        "ref": "noc_perf_tests_2c7f0b24c889.incidencias_alertazabbix.id",
+        "rows": 1,
+        "filtered": 100.0,
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "sql": "SELECT `incidencias_alertazabbix`.`id`, `incidencias_alertazabbix`.`incidencia_seguimiento_id`, `incidencias_alertazabbix`.`event_id`, `incidencias_incidencia`.`id`, `incidencias_incidencia`.`codigo`, `incidencias_incidencia`.`estado`, T3.`id`, T3.`codigo`, T3.`estado` FROM `incidencias_alertazabbix` LEFT OUTER JOIN `incidencias_incidencia` ON (`incidencias_alertazabbix`.`incidencia_seguimiento_id` = `incidencias_incidencia`.`id`) LEFT OUTER JOIN `incidencias_incidencia` T3 ON (`incidencias_alertazabbix`.`id` = T3.`alerta_zabbix_id`) WHERE `incidencias_alertazabbix`.`event_id` IN ('10400', '10401', '10402', '10403', '10404', '10405', '10406', '10407', '10408', '10409', '10410', '10411', '10412', '10413', '10414', '10415', '10416', '10417', '10418', '10419', '10420', '10421', '10422', '10423', '10424', '10425', '10426', '10427', '10428', '10429', '10430', '10431', '10432', '10433', '10434', '10435', '10436', '10437', '10438', '10439', '10440', '10441', '10442', '10443', '10444', '10445', '10446', '10447', '10448', '10449', '10450', '10451', '10452', '10453', '10454', '10455', '10456', '10457', '10458', '10459', '10460', '10461', '10462', '10463', '10464', '10465', '10466', '10467', '10468', '10469', '10470', '10471', '10472', '10473', '10474', '10475', '10476', '10477', '10478', '10479', '10480', '10481', '10482', '10483', '10484', '10485', '10486', '10487', '10488', '10489', '10490', '10491', '10492', '10493', '10494', '10495', '10496', '10497', '10498', '10499')",
+    "explain": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "incidencias_alertazabbix",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "event_id,incidencias_event_i_e706dd_idx",
+        "key": "event_id",
+        "key_len": "402",
+        "ref": null,
+        "rows": 100,
+        "filtered": 100.0,
+        "Extra": "Using index condition"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "incidencias_incidencia",
+        "partitions": null,
+        "type": "eq_ref",
+        "possible_keys": "PRIMARY",
+        "key": "PRIMARY",
+        "key_len": "8",
+        "ref": "noc_perf_tests_2c7f0b24c889.incidencias_alertazabbix.incidencia_seguimiento_id",
+        "rows": 1,
+        "filtered": 100.0,
+        "Extra": null
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "T3",
+        "partitions": null,
+        "type": "eq_ref",
+        "possible_keys": "alerta_zabbix_id",
+        "key": "alerta_zabbix_id",
+        "key_len": "9",
+        "ref": "noc_perf_tests_2c7f0b24c889.incidencias_alertazabbix.id",
+        "rows": 1,
+        "filtered": 100.0,
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "sql": "SELECT `incidencias_incidencia`.`id` AS `pk`, `incidencias_incidencia`.`estado` AS `estado`, `incidencias_incidencia`.`origen` AS `origen`, `incidencias_incidencia`.`tecnico_asignado_id` AS `tecnico_asignado_id`, `incidencias_incidencia`.`fecha_cierre` AS `fecha_cierre`, `incidencias_incidencia`.`fecha_deteccion` AS `fecha_deteccion`, `incidencias_incidencia`.`severidad` AS `severidad`, `incidencias_incidencia`.`prioridad` AS `prioridad`, `incidencias_incidencia`.`fecha_registro` AS `fecha_registro`, `incidencias_incidencia`.`fecha_asignacion` AS `fecha_asignacion`, `incidencias_incidencia`.`fecha_inicio_atencion` AS `fecha_inicio_atencion`, `incidencias_incidencia`.`fecha_resolucion` AS `fecha_resolucion`, `incidencias_incidencia`.`sla_id` AS `sla_id`, `incidencias_slaincidencia`.`tiempo_max_asignacion_min` AS `sla__tiempo_max_asignacion_min`, `incidencias_slaincidencia`.`tiempo_max_inicio_atencion_min` AS `sla__tiempo_max_inicio_atencion_min`, `incidencias_slaincidencia`.`tiempo_max_resolucion_min` AS `sla__tiempo_max_resolucion_min`, `incidencias_incidencia`.`alerta_zabbix_id` AS `alerta_zabbix_id`, `incidencias_alertazabbix`.`event_id` AS `alerta_zabbix__event_id`, `incidencias_alertazabbix`.`estado_zabbix` AS `alerta_zabbix__estado_zabbix`, `incidencias_alertazabbix`.`fecha_evento` AS `alerta_zabbix__fecha_evento`, `incidencias_alertazabbix`.`fecha_recuperacion` AS `alerta_zabbix__fecha_recuperacion` FROM `incidencias_incidencia` LEFT OUTER JOIN `incidencias_slaincidencia` ON (`incidencias_incidencia`.`sla_id` = `incidencias_slaincidencia`.`id`) LEFT OUTER JOIN `incidencias_alertazabbix` ON (`incidencias_incidencia`.`alerta_zabbix_id` = `incidencias_alertazabbix`.`id`) WHERE `incidencias_incidencia`.`id` IN (155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540, 541, 542, 543, 544, 545, 546, 547, 548, 549, 550, 551, 552, 553, 554, 555, 556, 557, 558, 559, 560, 561, 562, 563, 564, 565, 566, 567, 568, 569, 570, 571, 572, 573, 574, 575, 576, 577, 578, 579, 580, 581, 582, 583, 584, 585, 586, 587, 588, 589, 590, 591, 592, 593, 594, 595, 596, 597, 598, 599, 600, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615, 616, 617, 618, 619, 620, 621, 622, 623, 624, 625, 626, 627, 628, 629, 630, 631, 632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648, 649, 650, 651, 652, 653, 654)",
+    "explain": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "incidencias_incidencia",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "PRIMARY",
+        "key": "PRIMARY",
+        "key_len": "8",
+        "ref": null,
+        "rows": 500,
+        "filtered": 100.0,
+        "Extra": "Using where"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "incidencias_slaincidencia",
+        "partitions": null,
+        "type": "eq_ref",
+        "possible_keys": "PRIMARY",
+        "key": "PRIMARY",
+        "key_len": "8",
+        "ref": "noc_perf_tests_2c7f0b24c889.incidencias_incidencia.sla_id",
+        "rows": 1,
+        "filtered": 100.0,
+        "Extra": null
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "incidencias_alertazabbix",
+        "partitions": null,
+        "type": "eq_ref",
+        "possible_keys": "PRIMARY",
+        "key": "PRIMARY",
+        "key_len": "8",
+        "ref": "noc_perf_tests_2c7f0b24c889.incidencias_incidencia.alerta_zabbix_id",
+        "rows": 1,
+        "filtered": 100.0,
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "sql": "SELECT `pk`, `incidencia_seguimiento_id`, `event_id`, `estado_zabbix`, `fecha_evento`, `fecha_recuperacion` FROM ( SELECT * FROM ( SELECT `incidencias_alertazabbix`.`id` AS `pk`, `incidencias_alertazabbix`.`incidencia_seguimiento_id` AS `incidencia_seguimiento_id`, `incidencias_alertazabbix`.`event_id` AS `event_id`, `incidencias_alertazabbix`.`estado_zabbix` AS `estado_zabbix`, `incidencias_alertazabbix`.`fecha_evento` AS `fecha_evento`, `incidencias_alertazabbix`.`fecha_recuperacion` AS `fecha_recuperacion`, ROW_NUMBER() OVER (PARTITION BY `incidencias_alertazabbix`.`incidencia_seguimiento_id` ORDER BY `incidencias_alertazabbix`.`fecha_evento` DESC, `incidencias_alertazabbix`.`id` DESC) AS `qual0` FROM `incidencias_alertazabbix` WHERE `incidencias_alertazabbix`.`incidencia_seguimiento_id` IN (155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540, 541, 542, 543, 544, 545, 546, 547, 548, 549, 550, 551, 552, 553, 554) ) `qualify` WHERE `qual0` = 1 ) `qualify_mask`",
+    "explain": [
+      {
+        "id": 1,
+        "select_type": "PRIMARY",
+        "table": "<derived3>",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "<auto_key0>",
+        "key": "<auto_key0>",
+        "key_len": "8",
+        "ref": "const",
+        "rows": 10,
+        "filtered": 100.0,
+        "Extra": null
+      },
+      {
+        "id": 3,
+        "select_type": "DERIVED",
+        "table": "incidencias_alertazabbix",
+        "partitions": null,
+        "type": "ALL",
+        "possible_keys": "incidencias_alertaza_incidencia_seguimien_e5ebbcd1_fk_incidenci",
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": 636,
+        "filtered": 100.0,
+        "Extra": "Using where; Using filesort"
+      }
+    ]
+  },
+  {
+    "sql": "SELECT `pk`, `incidencia_seguimiento_id`, `event_id`, `estado_zabbix`, `fecha_evento`, `fecha_recuperacion` FROM ( SELECT * FROM ( SELECT `incidencias_alertazabbix`.`id` AS `pk`, `incidencias_alertazabbix`.`incidencia_seguimiento_id` AS `incidencia_seguimiento_id`, `incidencias_alertazabbix`.`event_id` AS `event_id`, `incidencias_alertazabbix`.`estado_zabbix` AS `estado_zabbix`, `incidencias_alertazabbix`.`fecha_evento` AS `fecha_evento`, `incidencias_alertazabbix`.`fecha_recuperacion` AS `fecha_recuperacion`, ROW_NUMBER() OVER (PARTITION BY `incidencias_alertazabbix`.`incidencia_seguimiento_id` ORDER BY `incidencias_alertazabbix`.`fecha_evento` DESC, `incidencias_alertazabbix`.`id` DESC) AS `qual0` FROM `incidencias_alertazabbix` WHERE `incidencias_alertazabbix`.`incidencia_seguimiento_id` IN (555, 556, 557, 558, 559, 560, 561, 562, 563, 564, 565, 566, 567, 568, 569, 570, 571, 572, 573, 574, 575, 576, 577, 578, 579, 580, 581, 582, 583, 584, 585, 586, 587, 588, 589, 590, 591, 592, 593, 594, 595, 596, 597, 598, 599, 600, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615, 616, 617, 618, 619, 620, 621, 622, 623, 624, 625, 626, 627, 628, 629, 630, 631, 632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648, 649, 650, 651, 652, 653, 654) ) `qualify` WHERE `qual0` = 1 ) `qualify_mask`",
+    "explain": [
+      {
+        "id": 1,
+        "select_type": "PRIMARY",
+        "table": "<derived3>",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "<auto_key0>",
+        "key": "<auto_key0>",
+        "key_len": "8",
+        "ref": "const",
+        "rows": 10,
+        "filtered": 100.0,
+        "Extra": null
+      },
+      {
+        "id": 3,
+        "select_type": "DERIVED",
+        "table": "incidencias_alertazabbix",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "incidencias_alertaza_incidencia_seguimien_e5ebbcd1_fk_incidenci",
+        "key": "incidencias_alertaza_incidencia_seguimien_e5ebbcd1_fk_incidenci",
+        "key_len": "9",
+        "ref": null,
+        "rows": 100,
+        "filtered": 100.0,
+        "Extra": "Using index condition; Using filesort"
+      }
+    ]
+  },
+  {
+    "sql": "SELECT `incidencias_historialincidencia`.`incidencia_id` AS `incidencia_id`, MAX(CASE WHEN (NOT (`incidencias_historialincidencia`.`accion` = 'NOTIFICACION') AND (NOT (`incidencias_historialincidencia`.`accion` = 'CREACION') OR `incidencias_historialincidencia`.`incidencia_id` IN (155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540, 541, 542, 543, 544, 545, 546, 547, 548, 549, 550, 551, 552, 553, 554))) THEN `incidencias_historialincidencia`.`fecha_evento` ELSE NULL END) AS `ultima`, MAX(CASE WHEN `incidencias_historialincidencia`.`accion` = 'REINCIDENCIA_ALERTA' THEN 1 ELSE 0 END) AS `reincidente` FROM `incidencias_historialincidencia` WHERE `incidencias_historialincidencia`.`incidencia_id` IN (155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540, 541, 542, 543, 544, 545, 546, 547, 548, 549, 550, 551, 552, 553, 554) GROUP BY 1 ORDER BY NULL",
+    "explain": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "incidencias_historialincidencia",
+        "partitions": null,
+        "type": "index",
+        "possible_keys": "incidencias_historia_incidencia_id_529271d5_fk_incidenci",
+        "key": "incidencias_historia_incidencia_id_529271d5_fk_incidenci",
+        "key_len": "8",
+        "ref": null,
+        "rows": 92,
+        "filtered": 100.0,
+        "Extra": "Using where"
+      }
+    ]
+  },
+  {
+    "sql": "SELECT `incidencias_historialincidencia`.`incidencia_id` AS `incidencia_id`, MAX(CASE WHEN (NOT (`incidencias_historialincidencia`.`accion` = 'NOTIFICACION') AND (NOT (`incidencias_historialincidencia`.`accion` = 'CREACION') OR `incidencias_historialincidencia`.`incidencia_id` IN (555, 556, 557, 558, 559, 560, 561, 562, 563, 564, 565, 566, 567, 568, 569, 570, 571, 572, 573, 574, 575, 576, 577, 578, 579, 580, 581, 582, 583, 584, 585, 586, 587, 588, 589, 590, 591, 592, 593, 594, 595, 596, 597, 598, 599, 600, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615, 616, 617, 618, 619, 620, 621, 622, 623, 624, 625, 626, 627, 628, 629, 630, 631, 632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648, 649, 650, 651, 652, 653, 654))) THEN `incidencias_historialincidencia`.`fecha_evento` ELSE NULL END) AS `ultima`, MAX(CASE WHEN `incidencias_historialincidencia`.`accion` = 'REINCIDENCIA_ALERTA' THEN 1 ELSE 0 END) AS `reincidente` FROM `incidencias_historialincidencia` WHERE `incidencias_historialincidencia`.`incidencia_id` IN (555, 556, 557, 558, 559, 560, 561, 562, 563, 564, 565, 566, 567, 568, 569, 570, 571, 572, 573, 574, 575, 576, 577, 578, 579, 580, 581, 582, 583, 584, 585, 586, 587, 588, 589, 590, 591, 592, 593, 594, 595, 596, 597, 598, 599, 600, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615, 616, 617, 618, 619, 620, 621, 622, 623, 624, 625, 626, 627, 628, 629, 630, 631, 632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648, 649, 650, 651, 652, 653, 654) GROUP BY 1 ORDER BY NULL",
+    "explain": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "incidencias_historialincidencia",
+        "partitions": null,
+        "type": "index",
+        "possible_keys": "incidencias_historia_incidencia_id_529271d5_fk_incidenci",
+        "key": "incidencias_historia_incidencia_id_529271d5_fk_incidenci",
+        "key_len": "8",
+        "ref": null,
+        "rows": 92,
+        "filtered": 100.0,
+        "Extra": "Using where"
+      }
+    ]
+  },
+  {
+    "sql": "SELECT `incidencias_alertazabbix`.`id` AS `pk`, `incidencias_alertazabbix`.`incidencia_seguimiento_id` AS `incidencia_seguimiento_id`, `incidencias_alertazabbix`.`event_id` AS `event_id`, `incidencias_alertazabbix`.`estado_zabbix` AS `estado_zabbix`, `incidencias_alertazabbix`.`fecha_evento` AS `fecha_evento`, `incidencias_alertazabbix`.`fecha_recuperacion` AS `fecha_recuperacion` FROM `incidencias_alertazabbix` WHERE (`incidencias_alertazabbix`.`incidencia_seguimiento_id` IN (155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540, 541, 542, 543, 544, 545, 546, 547, 548, 549, 550, 551, 552, 553, 554) AND (`incidencias_alertazabbix`.`fecha_evento` BETWEEN '2026-12-09 19:04:06.379211' AND '2026-12-09 19:34:06.379211' OR `incidencias_alertazabbix`.`fecha_recuperacion` BETWEEN '2026-12-09 19:04:06.379211' AND '2026-12-09 19:34:06.379211'))",
+    "explain": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "incidencias_alertazabbix",
+        "partitions": null,
+        "type": "ALL",
+        "possible_keys": "incidencias_fecha_e_13eb8f_idx,incidencias_alertaza_incidencia_seguimien_e5ebbcd1_fk_incidenci",
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": 636,
+        "filtered": 20.99,
+        "Extra": "Using where"
+      }
+    ]
+  },
+  {
+    "sql": "SELECT `incidencias_alertazabbix`.`id` AS `pk`, `incidencias_alertazabbix`.`incidencia_seguimiento_id` AS `incidencia_seguimiento_id`, `incidencias_alertazabbix`.`event_id` AS `event_id`, `incidencias_alertazabbix`.`estado_zabbix` AS `estado_zabbix`, `incidencias_alertazabbix`.`fecha_evento` AS `fecha_evento`, `incidencias_alertazabbix`.`fecha_recuperacion` AS `fecha_recuperacion` FROM `incidencias_alertazabbix` WHERE (`incidencias_alertazabbix`.`incidencia_seguimiento_id` IN (555, 556, 557, 558, 559, 560, 561, 562, 563, 564, 565, 566, 567, 568, 569, 570, 571, 572, 573, 574, 575, 576, 577, 578, 579, 580, 581, 582, 583, 584, 585, 586, 587, 588, 589, 590, 591, 592, 593, 594, 595, 596, 597, 598, 599, 600, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615, 616, 617, 618, 619, 620, 621, 622, 623, 624, 625, 626, 627, 628, 629, 630, 631, 632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648, 649, 650, 651, 652, 653, 654) AND (`incidencias_alertazabbix`.`fecha_evento` BETWEEN '2026-12-09 19:04:06.379211' AND '2026-12-09 19:34:06.379211' OR `incidencias_alertazabbix`.`fecha_recuperacion` BETWEEN '2026-12-09 19:04:06.379211' AND '2026-12-09 19:34:06.379211'))",
+    "explain": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "incidencias_alertazabbix",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "incidencias_fecha_e_13eb8f_idx,incidencias_alertaza_incidencia_seguimien_e5ebbcd1_fk_incidenci",
+        "key": "incidencias_alertaza_incidencia_seguimien_e5ebbcd1_fk_incidenci",
+        "key_len": "9",
+        "ref": null,
+        "rows": 100,
+        "filtered": 20.99,
+        "Extra": "Using index condition; Using where"
+      }
+    ]
+  },
+  {
+    "sql": "SELECT `incidencias_perfilusuario`.`id`, `incidencias_perfilusuario`.`creado_en`, `incidencias_perfilusuario`.`actualizado_en`, `incidencias_perfilusuario`.`creado_por_id`, `incidencias_perfilusuario`.`actualizado_por_id`, `incidencias_perfilusuario`.`activo`, `incidencias_perfilusuario`.`user_id`, `incidencias_perfilusuario`.`rol`, `incidencias_perfilusuario`.`telefono`, `incidencias_perfilusuario`.`cargo`, `incidencias_perfilusuario`.`area`, `incidencias_perfilusuario`.`disponible` FROM `incidencias_perfilusuario` WHERE `incidencias_perfilusuario`.`user_id` = 47 LIMIT 21",
+    "explain": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": null,
+        "partitions": null,
+        "type": null,
+        "possible_keys": null,
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": null,
+        "filtered": null,
+        "Extra": "no matching row in const table"
+      }
+    ]
+  },
+  {
+    "sql": "SELECT COUNT(*) AS `__count` FROM `incidencias_notificacionincidencia` WHERE (`incidencias_notificacionincidencia`.`medio` = 'SISTEMA' AND (`incidencias_notificacionincidencia`.`usuario_destino_id` = 47 OR `incidencias_notificacionincidencia`.`usuario_destino_id` IS NULL) AND `incidencias_notificacionincidencia`.`leida` = 0)",
+    "explain": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "incidencias_notificacionincidencia",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "incidencias_medio_845064_idx,incidencias_notifica_usuario_destino_id_cac883f5_fk_auth_user",
+        "key": "incidencias_medio_845064_idx",
+        "key_len": "122",
+        "ref": "const",
+        "rows": 1,
+        "filtered": 5.0,
+        "Extra": "Using where"
+      }
+    ]
+  }
+]

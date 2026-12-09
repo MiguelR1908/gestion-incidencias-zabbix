@@ -133,8 +133,11 @@ LOGOUT_REDIRECT_URL = 'incidencias:login'
 NOC_SLA_RIESGO_PORCENTAJE = config("NOC_SLA_RIESGO_PORCENTAJE", default=80, cast=int)
 NOC_FLAPPING_VENTANA_MINUTOS = config("NOC_FLAPPING_VENTANA_MINUTOS", default=30, cast=int)
 NOC_FLAPPING_MIN_CAMBIOS = config("NOC_FLAPPING_MIN_CAMBIOS", default=4, cast=int)
+NOC_ZABBIX_LARGA_DURACION_MINUTOS = config("NOC_ZABBIX_LARGA_DURACION_MINUTOS", default=240, cast=int)
 if not 1 <= NOC_SLA_RIESGO_PORCENTAJE <= 100:
     raise ValueError("NOC_SLA_RIESGO_PORCENTAJE debe estar entre 1 y 100")
 if NOC_FLAPPING_VENTANA_MINUTOS < 0 or NOC_FLAPPING_MIN_CAMBIOS < 3:
     raise ValueError("Ventana de flapping >= 0 y mínimo de cambios >= 3 requeridos")
+if NOC_ZABBIX_LARGA_DURACION_MINUTOS <= 0:
+    raise ValueError("NOC_ZABBIX_LARGA_DURACION_MINUTOS debe ser mayor que cero")
 

@@ -1,0 +1,322 @@
+[
+  {
+    "ancho": 1348,
+    "alto": 672,
+    "anchoDocumento": 1333,
+    "desbordes": [],
+    "tablas": [
+      {
+        "clase": "table data-table ui-mobile-cards monitor-table",
+        "ancho": 1041,
+        "contenedor": 1041
+      }
+    ],
+    "textosPequenos": 0,
+    "detalleTextosPequenos": [],
+    "accionesOcultas": 0,
+    "selectorColumnasCorrecto": true,
+    "pantalla": "zabbix_alertas_activas",
+    "resolucion": "1366x768",
+    "captura": true
+  },
+  {
+    "ancho": 1422,
+    "alto": 804,
+    "anchoDocumento": 1407,
+    "desbordes": [],
+    "tablas": [
+      {
+        "clase": "table data-table ui-mobile-cards monitor-table",
+        "ancho": 1115,
+        "contenedor": 1115
+      }
+    ],
+    "textosPequenos": 0,
+    "detalleTextosPequenos": [],
+    "accionesOcultas": 0,
+    "selectorColumnasCorrecto": true,
+    "pantalla": "zabbix_alertas_activas",
+    "resolucion": "1440x900",
+    "captura": true
+  },
+  {
+    "ancho": 1902,
+    "alto": 984,
+    "anchoDocumento": 1902,
+    "desbordes": [],
+    "tablas": [
+      {
+        "clase": "table data-table ui-mobile-cards monitor-table",
+        "ancho": 1610,
+        "contenedor": 1610
+      }
+    ],
+    "textosPequenos": 0,
+    "detalleTextosPequenos": [],
+    "accionesOcultas": 0,
+    "selectorColumnasCorrecto": true,
+    "pantalla": "zabbix_alertas_activas",
+    "resolucion": "1920x1080",
+    "captura": true
+  },
+  {
+    "ancho": 500,
+    "alto": 748,
+    "anchoDocumento": 485,
+    "desbordes": [],
+    "tablas": [
+      {
+        "clase": "table data-table ui-mobile-cards monitor-table",
+        "ancho": 363,
+        "contenedor": 363
+      }
+    ],
+    "textosPequenos": 0,
+    "detalleTextosPequenos": [],
+    "accionesOcultas": 0,
+    "selectorColumnasCorrecto": true,
+    "pantalla": "zabbix_alertas_activas",
+    "resolucion": "390x844",
+    "captura": true
+  },
+  {
+    "ancho": 1348,
+    "alto": 672,
+    "anchoDocumento": 1333,
+    "desbordes": [],
+    "tablas": [
+      {
+        "clase": "table data-table ui-mobile-cards monitor-table",
+        "ancho": 1041,
+        "contenedor": 1041
+      }
+    ],
+    "textosPequenos": 0,
+    "detalleTextosPequenos": [],
+    "accionesOcultas": 0,
+    "selectorColumnasCorrecto": true,
+    "pantalla": "zabbix_monitor_500",
+    "resolucion": "1366x768",
+    "captura": true
+  },
+  {
+    "ancho": 1422,
+    "alto": 804,
+    "anchoDocumento": 1407,
+    "desbordes": [],
+    "tablas": [
+      {
+        "clase": "table data-table ui-mobile-cards monitor-table",
+        "ancho": 1115,
+        "contenedor": 1115
+      }
+    ],
+    "textosPequenos": 0,
+    "detalleTextosPequenos": [],
+    "accionesOcultas": 0,
+    "selectorColumnasCorrecto": true,
+    "pantalla": "zabbix_monitor_500",
+    "resolucion": "1440x900",
+    "captura": true
+  },
+  {
+    "ancho": 1902,
+    "alto": 984,
+    "anchoDocumento": 1887,
+    "desbordes": [],
+    "tablas": [
+      {
+        "clase": "table data-table ui-mobile-cards monitor-table",
+        "ancho": 1595,
+        "contenedor": 1595
+      }
+    ],
+    "textosPequenos": 0,
+    "detalleTextosPequenos": [],
+    "accionesOcultas": 0,
+    "selectorColumnasCorrecto": true,
+    "pantalla": "zabbix_monitor_500",
+    "resolucion": "1920x1080",
+    "captura": true
+  },
+  {
+    "ancho": 500,
+    "alto": 748,
+    "anchoDocumento": 485,
+    "desbordes": [],
+    "tablas": [
+      {
+        "clase": "table data-table ui-mobile-cards monitor-table",
+        "ancho": 363,
+        "contenedor": 363
+      }
+    ],
+    "textosPequenos": 0,
+    "detalleTextosPequenos": [],
+    "accionesOcultas": 0,
+    "selectorColumnasCorrecto": true,
+    "pantalla": "zabbix_monitor_500",
+    "resolucion": "390x844",
+    "captura": true
+  },
+  {
+    "ancho": 1348,
+    "alto": 672,
+    "anchoDocumento": 1333,
+    "desbordes": [],
+    "tablas": [
+      {
+        "clase": "table data-table ui-mobile-cards monitor-table",
+        "ancho": 1041,
+        "contenedor": 1041
+      }
+    ],
+    "textosPequenos": 0,
+    "detalleTextosPequenos": [],
+    "accionesOcultas": 0,
+    "selectorColumnasCorrecto": true,
+    "pantalla": "zabbix_monitor_multihost",
+    "resolucion": "1366x768",
+    "captura": true
+  },
+  {
+    "ancho": 1422,
+    "alto": 804,
+    "anchoDocumento": 1407,
+    "desbordes": [],
+    "tablas": [
+      {
+        "clase": "table data-table ui-mobile-cards monitor-table",
+        "ancho": 1115,
+        "contenedor": 1115
+      }
+    ],
+    "textosPequenos": 0,
+    "detalleTextosPequenos": [],
+    "accionesOcultas": 0,
+    "selectorColumnasCorrecto": true,
+    "pantalla": "zabbix_monitor_multihost",
+    "resolucion": "1440x900",
+    "captura": true
+  },
+  {
+    "ancho": 1902,
+    "alto": 984,
+    "anchoDocumento": 1887,
+    "desbordes": [],
+    "tablas": [
+      {
+        "clase": "table data-table ui-mobile-cards monitor-table",
+        "ancho": 1595,
+        "contenedor": 1595
+      }
+    ],
+    "textosPequenos": 0,
+    "detalleTextosPequenos": [],
+    "accionesOcultas": 0,
+    "selectorColumnasCorrecto": true,
+    "pantalla": "zabbix_monitor_multihost",
+    "resolucion": "1920x1080",
+    "captura": true
+  },
+  {
+    "ancho": 500,
+    "alto": 748,
+    "anchoDocumento": 485,
+    "desbordes": [],
+    "tablas": [
+      {
+        "clase": "table data-table ui-mobile-cards monitor-table",
+        "ancho": 363,
+        "contenedor": 363
+      }
+    ],
+    "textosPequenos": 0,
+    "detalleTextosPequenos": [],
+    "accionesOcultas": 0,
+    "selectorColumnasCorrecto": true,
+    "pantalla": "zabbix_monitor_multihost",
+    "resolucion": "390x844",
+    "captura": true
+  },
+  {
+    "ancho": 1348,
+    "alto": 672,
+    "anchoDocumento": 1333,
+    "desbordes": [],
+    "tablas": [
+      {
+        "clase": "table data-table ui-mobile-cards monitor-table",
+        "ancho": 1041,
+        "contenedor": 1041
+      }
+    ],
+    "textosPequenos": 0,
+    "detalleTextosPequenos": [],
+    "accionesOcultas": 0,
+    "selectorColumnasCorrecto": true,
+    "pantalla": "zabbix_monitor_tabla",
+    "resolucion": "1366x768",
+    "captura": true
+  },
+  {
+    "ancho": 1422,
+    "alto": 804,
+    "anchoDocumento": 1407,
+    "desbordes": [],
+    "tablas": [
+      {
+        "clase": "table data-table ui-mobile-cards monitor-table",
+        "ancho": 1115,
+        "contenedor": 1115
+      }
+    ],
+    "textosPequenos": 0,
+    "detalleTextosPequenos": [],
+    "accionesOcultas": 0,
+    "selectorColumnasCorrecto": true,
+    "pantalla": "zabbix_monitor_tabla",
+    "resolucion": "1440x900",
+    "captura": true
+  },
+  {
+    "ancho": 1902,
+    "alto": 984,
+    "anchoDocumento": 1887,
+    "desbordes": [],
+    "tablas": [
+      {
+        "clase": "table data-table ui-mobile-cards monitor-table",
+        "ancho": 1595,
+        "contenedor": 1595
+      }
+    ],
+    "textosPequenos": 0,
+    "detalleTextosPequenos": [],
+    "accionesOcultas": 0,
+    "selectorColumnasCorrecto": true,
+    "pantalla": "zabbix_monitor_tabla",
+    "resolucion": "1920x1080",
+    "captura": true
+  },
+  {
+    "ancho": 500,
+    "alto": 748,
+    "anchoDocumento": 485,
+    "desbordes": [],
+    "tablas": [
+      {
+        "clase": "table data-table ui-mobile-cards monitor-table",
+        "ancho": 363,
+        "contenedor": 363
+      }
+    ],
+    "textosPequenos": 0,
+    "detalleTextosPequenos": [],
+    "accionesOcultas": 0,
+    "selectorColumnasCorrecto": true,
+    "pantalla": "zabbix_monitor_tabla",
+    "resolucion": "390x844",
+    "captura": true
+  }
+]

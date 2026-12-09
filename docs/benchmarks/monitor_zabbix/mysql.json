@@ -1,0 +1,27 @@
+{
+  "motor": "mysql",
+  "alertas_api": 500,
+  "filas_por_pagina": 25,
+  "mediciones": [
+    {
+      "segundos": 0.282928,
+      "consultas": 16,
+      "http": 200
+    },
+    {
+      "segundos": 0.256921,
+      "consultas": 16,
+      "http": 200
+    },
+    {
+      "segundos": 0.252121,
+      "consultas": 16,
+      "http": 200
+    }
+  ],
+  "mediana_segundos": 0.256921,
+  "hosts": 500,
+  "tickets": 500,
+  "sql_resumen": 11,
+  "api_simulada": true
+}
