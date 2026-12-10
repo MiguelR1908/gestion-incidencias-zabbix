@@ -1,5 +1,7 @@
 # Optimización de lecturas NOC en MariaDB
 
+Continuación del 10 de diciembre con el resumen de índices productivos y una carga de 49 mil alertas/53 mil historiales: [VALIDACION_NOC_49K_53K.md](VALIDACION_NOC_49K_53K.md). Las cifras siguientes corresponden al ensayo anterior de 52 mil/26 mil.
+
 9 de diciembre de 2026. Trabajo local en `develop`, conservando el Monitor Zabbix de `2c65c4d`. No se accedió a producción, no se sincronizó Zabbix, no se cambiaron credenciales ni timeouts y no se ejecutaron migraciones en servidores reales.
 
 ## Diagnóstico y alcance de la evidencia
