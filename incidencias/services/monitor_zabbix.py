@@ -7,7 +7,7 @@ from django.core.paginator import Paginator
 from django.utils import timezone
 
 from ..models import AlertaZabbix, ComponenteRed, Incidencia
-from .listado_noc import TAMANO_LOTE, cargar_resumen_noc, formatear_duracion
+from .listado_noc import TAMANO_LOTE, cargar_clasificacion_noc, formatear_duracion
 
 
 SEVERIDADES = (("5", "Crítica / Desastre"), ("4", "Alta"), ("3", "Promedio"),
@@ -138,7 +138,7 @@ def preparar_monitor(problemas, interfaces=None, parametros=None, ahora=None, co
                 tickets[ticket.pk] = ticket
                 ids_tickets.add(ticket.pk)
         relaciones[event_id] = list(tickets.values())
-    resumen_noc = cargar_resumen_noc(Incidencia.objects.filter(pk__in=ids_tickets), ahora) if ids_tickets else {}
+    resumen_noc = cargar_clasificacion_noc(Incidencia.objects.filter(pk__in=ids_tickets), ahora) if ids_tickets else {}
     mapa_interfaces = {texto(h.get("hostid")): h.get("interfaces") or []
                        for h in (interfaces or []) if isinstance(h, dict) and texto(h.get("hostid"))}
     filas, opciones_hosts, opciones_nodos = [], {}, {}

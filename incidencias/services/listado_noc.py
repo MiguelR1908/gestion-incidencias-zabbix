@@ -6,9 +6,9 @@ from django.core.paginator import Paginator
 from django.db import connections
 from django.db.models import (
     BooleanField, Case, CharField, DateTimeField, DurationField, F,
-    IntegerField, Max, Q, Value, When, Window,
+    IntegerField, Max, Q, Value, When,
 )
-from django.db.models.functions import Cast, RowNumber
+from django.db.models.functions import Cast
 from django.utils import timezone
 
 from ..models import AccionHistorial, AlertaZabbix, HistorialIncidencia
@@ -119,15 +119,120 @@ def _lotes(valores):
         yield valores[inicio:inicio + TAMANO_LOTE]
 
 
+def _leer_alertas(filas, db, ahora, incluir_ultimo=True):
+    """Máximo (fecha, PK) por rangos de índice; nunca MAX(PK) sin fecha.
+
+    Dos agregados estrechos seleccionan IDs. Los episodios recientes se leen
+    por inicio y recuperación por separado, sin OR entre esas fechas. Sus
+    datos se reutilizan para el ganador; solo se hidratan PK que aún faltan.
+    """
+    episodios, recientes = {}, {}
+    desde = ahora - timedelta(minutes=settings.NOC_FLAPPING_VENTANA_MINUTOS)
+    for lote in _lotes(f["pk"] for f in filas):
+        alertas = AlertaZabbix.objects.using(db)
+        seguimiento = alertas.filter(incidencia_seguimiento_id__in=lote).order_by()
+        fechas = list(seguimiento.values("incidencia_seguimiento_id").annotate(ultima=Max("fecha_evento"))) if incluir_ultimo else []
+        ganadores = {}
+        if fechas:
+            pares = Q(pk__in=[])
+            for fila in fechas:
+                pares |= Q(incidencia_seguimiento_id=fila["incidencia_seguimiento_id"], fecha_evento=fila["ultima"])
+            # No añadir otro IN aquí: cada par ya contiene el ID. Un lote usa
+            # como máximo 800 parámetros, también en SQLite.
+            ganadores = dict(alertas.filter(pares).order_by().values("incidencia_seguimiento_id").annotate(
+                ultima_pk=Max("pk"),
+            ).values_list("incidencia_seguimiento_id", "ultima_pk"))
+        datos = {}
+        if settings.NOC_FLAPPING_VENTANA_MINUTOS > 0:
+            for fecha in ("fecha_evento", "fecha_recuperacion"):
+                for alerta in seguimiento.filter(**{fecha + "__range": (desde, ahora)}).values(
+                    "pk", "incidencia_seguimiento_id", *CAMPOS_ALERTA,
+                ):
+                    datos[alerta["pk"]] = alerta
+                    recientes.setdefault(alerta["incidencia_seguimiento_id"], {})[alerta["pk"]] = alerta
+        # Un mismo episodio iniciado y recuperado en la ventana solo ocupa una
+        # entrada. Los ganadores recientes no se consultan otra vez por PK.
+        for pks in _lotes(sorted(set(ganadores.values()) - datos.keys())):
+            datos.update((a["pk"], a) for a in alertas.filter(pk__in=pks).order_by().values(
+                "pk", "incidencia_seguimiento_id", *CAMPOS_ALERTA,
+            ))
+        for incidencia_id, pk in ganadores.items():
+            alerta = datos.get(pk)
+            if alerta and alerta["incidencia_seguimiento_id"] == incidencia_id:
+                episodios[incidencia_id] = alerta
+    return episodios, recientes
+
+
+def _leer_historial(filas, db, solo_clasificacion=False):
+    """Agregados cubiertos por (incidencia, acción, fecha), sin textos.
+
+    Las exclusiones se aplican en SQL para respetar también la colación del
+    servidor. MAX(fecha) por (incidencia, acción) permite saltar grupos del
+    índice; la reincidencia se obtiene por existencia, no contando bitácoras.
+    """
+    historial = {}
+    manuales = {f["pk"] for f in filas if f["origen"] != "ZABBIX"}
+    for lote in _lotes(f["pk"] for f in filas):
+        consulta = HistorialIncidencia.objects.using(db).filter(incidencia_id__in=lote).order_by()
+        pks = consulta.filter(accion=AccionHistorial.REINCIDENCIA_ALERTA).values_list("incidencia_id", flat=True).distinct()
+        for pk in pks:
+            historial[pk] = {"ultima": None, "reincidente": True}
+        if solo_clasificacion:
+            continue
+        actividad = ~Q(accion=AccionHistorial.NOTIFICACION) & (
+            ~Q(accion=AccionHistorial.CREACION) | Q(incidencia_id__in=manuales.intersection(lote))
+        )
+        grupos = consulta.filter(actividad).values("incidencia_id", "accion").annotate(ultima=Max("fecha_evento"))
+        for grupo in grupos:
+            dato = historial.setdefault(grupo["incidencia_id"], {"ultima": None, "reincidente": False})
+            fecha = grupo["ultima"]
+            if fecha is not None and (dato["ultima"] is None or fecha > dato["ultima"]):
+                dato["ultima"] = fecha
+    return historial
+
+
+def _campos_flapping(original, eventos, ahora):
+    if settings.NOC_FLAPPING_VENTANA_MINUTOS <= 0:
+        return {"zabbix_cambios_recientes": 0, "zabbix_flapping_reciente": False}
+    eventos = dict(eventos)
+    if original["pk"]:
+        eventos[original["pk"]] = original
+    desde = ahora - timedelta(minutes=settings.NOC_FLAPPING_VENTANA_MINUTOS)
+    cambios, varios = _cambios_recientes(eventos, desde, ahora)
+    return {"zabbix_cambios_recientes": cambios,
+            "zabbix_flapping_reciente": varios and cambios >= settings.NOC_FLAPPING_MIN_CAMBIOS}
+
+
+def cargar_clasificacion_noc(queryset, ahora=None):
+    """Monitor Zabbix: comparte flags sin calcular episodios ganadores o SLA."""
+    ahora = ahora or timezone.now()
+    filas = list(queryset.order_by().values(
+        "pk", "origen", "alerta_zabbix_id", *("alerta_zabbix__" + c for c in CAMPOS_ALERTA),
+    ))
+    if not filas:
+        return {}
+    _, recientes = _leer_alertas(filas, queryset.db, ahora, incluir_ultimo=False)
+    historial = _leer_historial(filas, queryset.db, solo_clasificacion=True)
+    resultado = {}
+    for fila in filas:
+        original = {c: fila["alerta_zabbix__" + c] for c in CAMPOS_ALERTA}
+        original["pk"] = fila["alerta_zabbix_id"]
+        resultado[fila["pk"]] = {
+            "zabbix_reincidente": bool(historial.get(fila["pk"], {}).get("reincidente")),
+            **_campos_flapping(original, recientes.get(fila["pk"], {}), ahora),
+        }
+    return resultado
+
+
 def cargar_resumen_noc(queryset, ahora=None):
     """Lee resúmenes y metadatos de episodios dentro de una ventana acotada.
 
-    ROW_NUMBER obtiene en bloque el episodio más reciente por seguimiento.
+    Dos máximos indexados obtienen el episodio más reciente por seguimiento.
     La alerta original se lee por JOIN PK (compatibilidad anterior a 0006), sin
     OR entre índices. Se comparan ambos episodios por (fecha_evento, pk).
     El historial se reduce en SQL por grupos; contadores y orden usan este mismo
-    resumen. Para flapping se leen adicionalmente las fechas de episodios
-    recientes, sin payloads ni bitácoras, en una consulta extra por lote.
+    resumen. Para flapping se leen episodios recientes por dos rangos de fecha,
+    sin materializar todas las alertas ni cargar textos del historial.
     """
     ahora = ahora or timezone.now()
     filas = list(queryset.order_by().values(
@@ -139,55 +244,14 @@ def cargar_resumen_noc(queryset, ahora=None):
     ))
     if not filas:
         return {}
-    episodios = {}
-    for lote in _lotes(f["pk"] for f in filas):
-        ultimos = AlertaZabbix.objects.using(queryset.db).filter(
-            incidencia_seguimiento_id__in=lote,
-        ).annotate(
-            posicion_noc=Window(
-                expression=RowNumber(), partition_by=[F("incidencia_seguimiento_id")],
-                order_by=[F("fecha_evento").desc(), F("pk").desc()],
-            ),
-        ).filter(posicion_noc=1).order_by().values("pk", "incidencia_seguimiento_id", *CAMPOS_ALERTA)
-        for alerta in ultimos:
-            episodios[alerta["incidencia_seguimiento_id"]] = alerta
-    historial = {}
-    manuales = {f["pk"] for f in filas if f["origen"] != "ZABBIX"}
-    for lote in _lotes(f["pk"] for f in filas):
-        actividad = ~Q(accion=AccionHistorial.NOTIFICACION) & (
-            ~Q(accion=AccionHistorial.CREACION) | Q(incidencia_id__in=manuales.intersection(lote))
-        )
-        grupos = HistorialIncidencia.objects.using(queryset.db).filter(
-            incidencia_id__in=lote,
-        ).order_by().values("incidencia_id").annotate(
-            ultima=Max("fecha_evento", filter=actividad),
-            reincidente=Max(Case(
-                When(accion=AccionHistorial.REINCIDENCIA_ALERTA, then=Value(1)),
-                default=Value(0), output_field=IntegerField(),
-            )),
-        )
-        historial.update((g["incidencia_id"], g) for g in grupos)
-    recientes = {}
-    desde = ahora - timedelta(minutes=settings.NOC_FLAPPING_VENTANA_MINUTOS)
-    if settings.NOC_FLAPPING_VENTANA_MINUTOS > 0:
-        for lote in _lotes(f["pk"] for f in filas):
-            candidatos_recientes = AlertaZabbix.objects.using(queryset.db).filter(
-                incidencia_seguimiento_id__in=lote,
-            ).filter(
-                Q(fecha_evento__range=(desde, ahora)) | Q(fecha_recuperacion__range=(desde, ahora)),
-            ).order_by().values("pk", "incidencia_seguimiento_id", *CAMPOS_ALERTA)
-            for alerta in candidatos_recientes:
-                recientes.setdefault(alerta["incidencia_seguimiento_id"], {})[alerta["pk"]] = alerta
+    episodios, recientes = _leer_alertas(filas, queryset.db, ahora)
+    historial = _leer_historial(filas, queryset.db)
     resumen = {}
     for fila in filas:
         original = {campo: fila["alerta_zabbix__" + campo] for campo in CAMPOS_ALERTA}
         original["pk"] = fila["alerta_zabbix_id"]
         candidatos = [a for a in (original, episodios.get(fila["pk"])) if a and a["pk"]]
         alerta = max(candidatos, key=lambda a: (a["fecha_evento"], a["pk"])) if candidatos else {}
-        eventos_recientes = recientes.get(fila["pk"], {})
-        if original["pk"]:
-            eventos_recientes[original["pk"]] = original
-        cambios, varios_episodios = _cambios_recientes(eventos_recientes, desde, ahora)
         grupo = historial.get(fila["pk"], {})
         estado = alerta.get("estado_zabbix")
         inicio, recuperacion = alerta.get("fecha_evento"), alerta.get("fecha_recuperacion")
@@ -206,11 +270,7 @@ def cargar_resumen_noc(queryset, ahora=None):
             ),
             tiempo_afectacion=duracion,
             noc_sla_estado=_sla_pendiente(fila, ahora),
-            zabbix_cambios_recientes=cambios if settings.NOC_FLAPPING_VENTANA_MINUTOS > 0 else 0,
-            zabbix_flapping_reciente=(
-                settings.NOC_FLAPPING_VENTANA_MINUTOS > 0 and varios_episodios
-                and cambios >= settings.NOC_FLAPPING_MIN_CAMBIOS
-            ),
+            **_campos_flapping(original, recientes.get(fila["pk"], {}), ahora),
         )
         resumen[fila["pk"]] = fila
     return resumen

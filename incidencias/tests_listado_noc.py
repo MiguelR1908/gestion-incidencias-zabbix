@@ -11,7 +11,7 @@ from .models import (
     AlertaZabbix, AsignacionIncidencia, HistorialIncidencia, Incidencia,
     Nodo, Ubicacion, ComponenteRed, PerfilUsuario, SLAIncidencia,
 )
-from .services.listado_noc import cargar_resumen_noc, paginar_listado_noc
+from .services.listado_noc import cargar_clasificacion_noc, cargar_resumen_noc, paginar_listado_noc
 
 
 class ListadoNocRendimientoTests(TestCase):
@@ -67,7 +67,7 @@ class ListadoNocRendimientoTests(TestCase):
                 filas = list(pagina.object_list)
                 self.assertEqual({f.pk for f in filas}, {self.ids[i] for i in posiciones})
                 self.assertEqual({c["valor"]: c["total"] for c in contadores}, {"activas":2,"recuperadas":2,"reincidentes":2,"cerradas":1})
-                self.assertEqual(len(consultas), 5)
+                self.assertEqual(len(consultas), 9)
 
     def test_relacion_antigua_unicamente_por_alerta_original(self):
         fila = cargar_resumen_noc(Incidencia.objects.filter(pk=self.ids[0]), self.ahora)[self.ids[0]]
@@ -115,7 +115,7 @@ class ListadoNocRendimientoTests(TestCase):
         lote = list(Incidencia.objects.filter(codigo__startswith="PERF-TEST-").order_by("pk"))
         AlertaZabbix.objects.bulk_create([AlertaZabbix(componente_red=self.componente, event_id=f"lote-{i}", host_id="100", nombre_alerta="Lote", incidencia_seguimiento=ticket, fecha_evento=self.ahora) for i,ticket in enumerate(lote)])
         for limite in (35,80):
-            with self.subTest(limite=limite), self.assertNumQueries(4):
+            with self.subTest(limite=limite), self.assertNumQueries(7):
                 pagina, _ = paginar_listado_noc(Incidencia.objects.filter(pk__in=[t.pk for t in lote[:limite]]), numero_pagina=2, ahora=self.ahora)
             with self.assertNumQueries(1):
                 filas = list(pagina.object_list)
@@ -130,7 +130,8 @@ class ListadoNocRendimientoTests(TestCase):
             pagina, _ = paginar_listado_noc(self.scope(), ahora=self.ahora)
             list(pagina.object_list)
         sqls = [q["sql"].upper() for q in consultas]
-        self.assertIn("ROW_NUMBER() OVER", sqls[1])
+        self.assertIn("MAX(", sqls[1])
+        self.assertNotIn("ROW_NUMBER", " ".join(sqls))
         self.assertNotIn(" OR ", sqls[1])
         self.assertNotIn("OUTERREF", " ".join(sqls))
         self.assertEqual(sqls[0].count("SELECT"),1)
@@ -275,7 +276,7 @@ class ListadoNocRendimientoTests(TestCase):
             self.assertFalse(cargar_resumen_noc(scope,self.ahora)[pk]["zabbix_flapping_reciente"])
         with override_settings(NOC_FLAPPING_MIN_CAMBIOS=6):
             self.assertFalse(cargar_resumen_noc(scope,self.ahora)[pk]["zabbix_flapping_reciente"])
-        with override_settings(NOC_FLAPPING_VENTANA_MINUTOS=0), self.assertNumQueries(3):
+        with override_settings(NOC_FLAPPING_VENTANA_MINUTOS=0), self.assertNumQueries(6):
             self.assertFalse(cargar_resumen_noc(scope,self.ahora)[pk]["zabbix_flapping_reciente"])
 
     def test_reincidencias_historicas_y_problem_sin_recuperacion_no_son_flapping(self):
@@ -340,3 +341,87 @@ class ListadoNocRendimientoTests(TestCase):
             self.assertEqual(contadores["activas"],1)
             self.assertEqual(contadores["recuperadas"],0)
             self.assertFalse(respuesta.context["puede_asignar_incidencia"])
+
+    def test_maximo_fecha_y_pk_no_confunde_backfill_con_ultimo_episodio(self):
+        pk = self.ids[0]
+        AlertaZabbix.objects.bulk_create([
+            AlertaZabbix(event_id="reg-nuevo", componente_red=self.componente, host_id="100", nombre_alerta="Reciente",
+                         incidencia_seguimiento_id=pk, fecha_evento=self.ahora-timedelta(minutes=40)),
+            AlertaZabbix(event_id="reg-backfill", componente_red=self.componente, host_id="100", nombre_alerta="Importado después",
+                         incidencia_seguimiento_id=pk, fecha_evento=self.ahora-timedelta(hours=8)),
+        ])
+        datos = cargar_resumen_noc(Incidencia.objects.filter(pk=pk), self.ahora)[pk]
+        self.assertEqual(datos["zabbix_event_id"], "reg-nuevo")
+        self.assertEqual(datos["tiempo_afectacion"], timedelta(minutes=40))
+
+    def test_muchos_empates_no_cargan_todos_los_episodios_ni_sus_payloads(self):
+        pk = self.ids[0]
+        AlertaZabbix.objects.bulk_create([AlertaZabbix(event_id=f"reg-empate-{i}", componente_red=self.componente,
+            host_id="100", nombre_alerta="Empate", incidencia_seguimiento_id=pk,
+            fecha_evento=self.ahora-timedelta(hours=1), datos_json={"texto":"x"*2048}) for i in range(450)])
+        with CaptureQueriesContext(connection) as sql:
+            datos = cargar_resumen_noc(Incidencia.objects.filter(pk=pk), self.ahora)[pk]
+        self.assertEqual(datos["zabbix_event_id"], "reg-empate-449")
+        self.assertEqual(len(sql),8)
+        sentencias = [q["sql"].upper() for q in sql]
+        self.assertFalse(any("DATOS_JSON" in s or "DESCRIPCION" in s for s in sentencias))
+        lecturas_payload = [s for s in sentencias if ' AS "EVENT_ID"' in s or ' AS `EVENT_ID`' in s]
+        self.assertEqual(len(lecturas_payload),3) # Dos rangos vacíos y una hidratación por PK.
+
+    def test_monitor_comparte_clasificacion_exacta_sin_consultar_ultimo_o_sla(self):
+        for ventana in (0,30):
+            with self.subTest(ventana=ventana), override_settings(NOC_FLAPPING_VENTANA_MINUTOS=ventana):
+                completo = cargar_resumen_noc(self.scope(), self.ahora)
+                with CaptureQueriesContext(connection) as sql:
+                    clasificacion = cargar_clasificacion_noc(self.scope(), self.ahora)
+                for pk, campos in clasificacion.items():
+                    self.assertEqual(campos, {c:completo[pk][c] for c in campos})
+                texto = " ".join(q["sql"].upper() for q in sql)
+                self.assertNotIn("ROW_NUMBER",texto)
+                self.assertNotIn("SLAINCIDENCIA",texto)
+                self.assertNotIn("MAX(",texto)
+
+    def test_recuperacion_dentro_de_ventana_de_episodio_iniciado_antes(self):
+        pk = self.ids[0]
+        for event, inicio, fin in (("reg-rango-1",180,30),("reg-rango-2",20,18),("reg-rango-3",10,None)):
+            AlertaZabbix.objects.create(event_id=event, componente_red=self.componente, host_id="100", nombre_alerta="Ventana",
+                incidencia_seguimiento_id=pk, fecha_evento=self.ahora-timedelta(minutes=inicio),
+                estado_zabbix="PROBLEM" if fin is None else "RESOLVED",
+                fecha_recuperacion=None if fin is None else self.ahora-timedelta(minutes=fin))
+        datos = cargar_resumen_noc(Incidencia.objects.filter(pk=pk),self.ahora)[pk]
+        self.assertEqual(datos["zabbix_cambios_recientes"],4)
+        self.assertTrue(datos["zabbix_flapping_reciente"])
+        self.assertEqual(datos["tiempo_afectacion"],timedelta(minutes=10))
+
+    def test_historial_respeta_comparaciones_de_la_base_incluso_en_datos_legados(self):
+        pk = self.ids[5] # Manual sin Zabbix.
+        HistorialIncidencia.objects.bulk_create([
+            HistorialIncidencia(incidencia_id=pk,accion="notificacion",fecha_evento=self.ahora+timedelta(hours=1)),
+            HistorialIncidencia(incidencia_id=pk,accion="reincidencia_alerta",fecha_evento=self.ahora-timedelta(minutes=3)),
+            HistorialIncidencia(incidencia_id=pk,accion="SEGUIMIENTO",fecha_evento=self.ahora-timedelta(minutes=1)),
+        ])
+        # MariaDB/MySQL pueden usar colación CI; SQLite mantiene comparación binaria.
+        ignora = HistorialIncidencia.objects.filter(incidencia_id=pk,accion="NOTIFICACION").exists()
+        reincidente = HistorialIncidencia.objects.filter(incidencia_id=pk,accion="REINCIDENCIA_ALERTA").exists()
+        datos = cargar_resumen_noc(Incidencia.objects.filter(pk=pk),self.ahora)[pk]
+        self.assertEqual(datos["actividad_historial"],self.ahora-timedelta(minutes=1) if ignora else self.ahora+timedelta(hours=1))
+        self.assertEqual(datos["zabbix_reincidente"],reincidente)
+
+    def test_lotes_de_400_admiten_401_incidencias_sin_n_mas_uno(self):
+        Incidencia.objects.bulk_create([Incidencia(codigo=f"REG-BATCH-{i:04}",titulo="Lote",descripcion="Prueba",
+            origen="MANUAL",nodo_afectado=self.nodo,fecha_deteccion=self.ahora) for i in range(401)])
+        lote=list(Incidencia.objects.filter(codigo__startswith="REG-BATCH-").order_by("pk"))
+        AlertaZabbix.objects.bulk_create([AlertaZabbix(event_id=f"reg-batch-{i}",componente_red=self.componente,host_id="100",
+            nombre_alerta="Lote",incidencia_seguimiento=t,fecha_evento=self.ahora-timedelta(minutes=2)) for i,t in enumerate(lote)])
+        parametros=[]
+        def registrar(execute,sql,params,many,context):
+            parametros.append(len(params or ()))
+            return execute(sql,params,many,context)
+        with connection.execute_wrapper(registrar), self.assertNumQueries(14):
+            pagina,_=paginar_listado_noc(Incidencia.objects.filter(pk__in=[t.pk for t in lote]),ahora=self.ahora)
+            filas=list(pagina.object_list)
+            for fila in filas: self.assertEqual(fila.nodo_afectado.codigo,self.nodo.codigo)
+        self.assertEqual(len(filas),25)
+        self.assertEqual(pagina.paginator.count,401)
+        # La página conserva además el filtro original por los 401 PK.
+        self.assertLessEqual(max(parametros),999)

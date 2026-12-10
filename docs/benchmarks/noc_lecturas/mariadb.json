@@ -1,0 +1,1512 @@
+{
+  "motor": "10.6.24-MariaDB",
+  "volumen": {
+    "incidencias": 273,
+    "alertas": 52000,
+    "historial": 26000
+  },
+  "payload_bytes": 2048,
+  "reloj_fijo_utc": "2026-12-10T01:04:06+00:00",
+  "notas": [
+    "Datos sintéticos locales; no son mediciones de producción.",
+    "Tres repeticiones; segundos incluyendo evaluación ORM y Python.",
+    "Las pruebas iniciales de índices se ejecutaron durante el desarrollo: se conservan solo variantes SQL y servicio original.",
+    "historial_accion es una microvariante descartada: el servicio final mantiene comparaciones nativas SQL para respetar colaciones.",
+    "Sin parámetros ni consultas HTTP de sesiones/autenticación en este archivo; EXPLAIN conserva las estimaciones originales."
+  ],
+  "experimentos_indices": {
+    "indices_originales": {
+      "ultimo_window_full": {
+        "mediana": 9.197329200105742,
+        "muestras": [
+          {
+            "segundos": 9.197329200105742,
+            "consultas": 1
+          },
+          {
+            "segundos": 10.957330500008538,
+            "consultas": 1
+          },
+          {
+            "segundos": 6.3830156999174505,
+            "consultas": 1
+          }
+        ],
+        "sql": [
+          {
+            "sql": "SELECT `pk`, `incidencia_seguimiento_id`, `event_id`, `estado_zabbix`, `fecha_evento`, `fecha_recuperacion` FROM ( SELECT * FROM ( SELECT `incidencias_alertazabbix`.`id` AS `pk`, `incidencias_alertazabbix`.`incidencia_seguimiento_id` AS `incidencia_seguimiento_id`, `incidencias_alertazabbix`.`event_id` AS `event_id`, `incidencias_alertazabbix`.`estado_zabbix` AS `estado_zabbix`, `incidencias_alertazabbix`.`fecha_evento` AS `fecha_evento`, `incidencias_alertazabbix`.`fecha_recuperacion` AS `fecha_recuperacion`, ROW_NUMBER() OVER (PARTITION BY `incidencias_alertazabbix`.`incidencia_seguimiento_id` ORDER BY `incidencias_alertazabbix`.`fecha_evento` DESC, `incidencias_alertazabbix`.`id` DESC) AS `qual0` FROM `incidencias_alertazabbix` WHERE `incidencias_alertazabbix`.`incidencia_seguimiento_id` IN (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) ) `qualify` WHERE `qual0` = %s ) `qualify_mask`",
+            "explain": [
+              {
+                "id": 1,
+                "select_type": "PRIMARY",
+                "table": "<derived3>",
+                "type": "ALL",
+                "possible_keys": null,
+                "key": null,
+                "key_len": null,
+                "ref": null,
+                "rows": "26753",
+                "Extra": "Using where"
+              },
+              {
+                "id": 3,
+                "select_type": "DERIVED",
+                "table": "incidencias_alertazabbix",
+                "type": "ALL",
+                "possible_keys": "incidencias_alertaza_incidencia_seguimien_e5ebbcd1_fk_incidenci",
+                "key": null,
+                "key_len": null,
+                "ref": null,
+                "rows": "43340",
+                "Extra": "Using where; Using temporary"
+              }
+            ]
+          }
+        ]
+      },
+      "ultimo_window_ids": {
+        "mediana": 3.944646299816668,
+        "muestras": [
+          {
+            "segundos": 3.9938368999864906,
+            "consultas": 2
+          },
+          {
+            "segundos": 3.944646299816668,
+            "consultas": 2
+          },
+          {
+            "segundos": 3.9227746999822557,
+            "consultas": 2
+          }
+        ]
+      },
+      "ultimo_max_pares": {
+        "mediana": 5.732889299979433,
+        "muestras": [
+          {
+            "segundos": 7.48071869998239,
+            "consultas": 3
+          },
+          {
+            "segundos": 5.732889299979433,
+            "consultas": 3
+          },
+          {
+            "segundos": 0.3239763001911342,
+            "consultas": 3
+          }
+        ]
+      },
+      "historial_case": {
+        "mediana": 1.6338698000181466,
+        "muestras": [
+          {
+            "segundos": 18.94524299982004,
+            "consultas": 1
+          },
+          {
+            "segundos": 1.6338698000181466,
+            "consultas": 1
+          },
+          {
+            "segundos": 0.22846640017814934,
+            "consultas": 1
+          }
+        ],
+        "sql": [
+          {
+            "sql": "SELECT `incidencias_historialincidencia`.`incidencia_id` AS `incidencia_id`, MAX(CASE WHEN (NOT (`incidencias_historialincidencia`.`accion` = %s) AND (NOT (`incidencias_historialincidencia`.`accion` = %s) OR `incidencias_historialincidencia`.`incidencia_id` IN (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s))) THEN `incidencias_historialincidencia`.`fecha_evento` ELSE NULL END) AS `ultima`, MAX(CASE WHEN `incidencias_historialincidencia`.`accion` = %s THEN %s ELSE %s END) AS `reincidente` FROM `incidencias_historialincidencia` WHERE `incidencias_historialincidencia`.`incidencia_id` IN (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) GROUP BY 1 ORDER BY NULL",
+            "explain": [
+              {
+                "id": 1,
+                "select_type": "SIMPLE",
+                "table": "incidencias_historialincidencia",
+                "type": "range",
+                "possible_keys": "incidencias_historia_incidencia_id_529271d5_fk_incidenci",
+                "key": "incidencias_historia_incidencia_id_529271d5_fk_incidenci",
+                "key_len": "8",
+                "ref": null,
+                "rows": "11466",
+                "Extra": "Using where"
+              }
+            ]
+          }
+        ]
+      },
+      "historial_accion": {
+        "mediana": 0.13927559996955097,
+        "muestras": [
+          {
+            "segundos": 0.13927559996955097,
+            "consultas": 1
+          },
+          {
+            "segundos": 0.14794859988614917,
+            "consultas": 1
+          },
+          {
+            "segundos": 0.1304349999409169,
+            "consultas": 1
+          }
+        ]
+      },
+      "recientes_or_full": {
+        "mediana": 3.1218628000933677,
+        "muestras": [
+          {
+            "segundos": 11.270070899976417,
+            "consultas": 1
+          },
+          {
+            "segundos": 3.1218628000933677,
+            "consultas": 1
+          },
+          {
+            "segundos": 1.9458832000382245,
+            "consultas": 1
+          }
+        ],
+        "sql": [
+          {
+            "sql": "SELECT `incidencias_alertazabbix`.`id` AS `pk`, `incidencias_alertazabbix`.`incidencia_seguimiento_id` AS `incidencia_seguimiento_id`, `incidencias_alertazabbix`.`event_id` AS `event_id`, `incidencias_alertazabbix`.`estado_zabbix` AS `estado_zabbix`, `incidencias_alertazabbix`.`fecha_evento` AS `fecha_evento`, `incidencias_alertazabbix`.`fecha_recuperacion` AS `fecha_recuperacion` FROM `incidencias_alertazabbix` WHERE (`incidencias_alertazabbix`.`incidencia_seguimiento_id` IN (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) AND (`incidencias_alertazabbix`.`fecha_evento` BETWEEN %s AND %s OR `incidencias_alertazabbix`.`fecha_recuperacion` BETWEEN %s AND %s))",
+            "explain": [
+              {
+                "id": 1,
+                "select_type": "SIMPLE",
+                "table": "incidencias_alertazabbix",
+                "type": "ALL",
+                "possible_keys": "incidencias_fecha_e_13eb8f_idx,incidencias_alertaza_incidencia_seguimien_e5ebbcd1_fk_incidenci",
+                "key": null,
+                "key_len": null,
+                "ref": null,
+                "rows": "43340",
+                "Extra": "Using where"
+              }
+            ]
+          }
+        ]
+      },
+      "recientes_or_ids": {
+        "mediana": 1.854388799984008,
+        "muestras": [
+          {
+            "segundos": 1.854388799984008,
+            "consultas": 2
+          },
+          {
+            "segundos": 1.8387576998211443,
+            "consultas": 2
+          },
+          {
+            "segundos": 1.9274152000434697,
+            "consultas": 2
+          }
+        ]
+      },
+      "recientes_split": {
+        "mediana": 1.8907159001100808,
+        "muestras": [
+          {
+            "segundos": 1.8907159001100808,
+            "consultas": 2
+          },
+          {
+            "segundos": 1.8688596000429243,
+            "consultas": 2
+          },
+          {
+            "segundos": 1.9101132999639958,
+            "consultas": 2
+          }
+        ]
+      },
+      "resumen_antes": {
+        "mediana": 27.10129930009134,
+        "muestras": [
+          {
+            "segundos": 25.578773899935186,
+            "consultas": 4
+          },
+          {
+            "segundos": 27.10129930009134,
+            "consultas": 4
+          },
+          {
+            "segundos": 27.70443719998002,
+            "consultas": 4
+          }
+        ]
+      }
+    },
+    "sql_exp_alerta3": {
+      "ultimo_window_full": {
+        "mediana": 4.580894500017166,
+        "muestras": [
+          {
+            "segundos": 4.855027900077403,
+            "consultas": 1
+          },
+          {
+            "segundos": 4.580894500017166,
+            "consultas": 1
+          },
+          {
+            "segundos": 3.8992273998446763,
+            "consultas": 1
+          }
+        ]
+      },
+      "ultimo_window_ids": {
+        "mediana": 0.1552271000109613,
+        "muestras": [
+          {
+            "segundos": 0.22138630016706884,
+            "consultas": 2
+          },
+          {
+            "segundos": 0.11594570009037852,
+            "consultas": 2
+          },
+          {
+            "segundos": 0.1552271000109613,
+            "consultas": 2
+          }
+        ]
+      },
+      "ultimo_max_pares": {
+        "mediana": 0.19628240005113184,
+        "muestras": [
+          {
+            "segundos": 0.21935700019821525,
+            "consultas": 3
+          },
+          {
+            "segundos": 0.19628240005113184,
+            "consultas": 3
+          },
+          {
+            "segundos": 0.1748824999667704,
+            "consultas": 3
+          }
+        ],
+        "sql": [
+          {
+            "sql": "SELECT `incidencias_alertazabbix`.`incidencia_seguimiento_id` AS `incidencia_seguimiento_id`, MAX(`incidencias_alertazabbix`.`fecha_evento`) AS `fecha` FROM `incidencias_alertazabbix` WHERE `incidencias_alertazabbix`.`incidencia_seguimiento_id` IN (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) GROUP BY 1 ORDER BY NULL",
+            "explain": [
+              {
+                "id": 1,
+                "select_type": "SIMPLE",
+                "table": "incidencias_alertazabbix",
+                "type": "range",
+                "possible_keys": "sql_exp_alerta3",
+                "key": "sql_exp_alerta3",
+                "key_len": "9",
+                "ref": null,
+                "rows": "274",
+                "Extra": "Using where; Using index for group-by"
+              }
+            ]
+          },
+          {
+            "sql": "SELECT MAX(`incidencias_alertazabbix`.`id`) AS `pk_max` FROM `incidencias_alertazabbix` WHERE ((`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s)) GROUP BY `incidencias_alertazabbix`.`incidencia_seguimiento_id` ORDER BY NULL",
+            "explain": [
+              {
+                "id": 1,
+                "select_type": "SIMPLE",
+                "table": "incidencias_alertazabbix",
+                "type": "range",
+                "possible_keys": "incidencias_fecha_e_13eb8f_idx,sql_exp_alerta3",
+                "key": "sql_exp_alerta3",
+                "key_len": "17",
+                "ref": null,
+                "rows": "3",
+                "Extra": "Using where; Using index for group-by"
+              }
+            ]
+          },
+          {
+            "sql": "SELECT `incidencias_alertazabbix`.`id` AS `pk`, `incidencias_alertazabbix`.`incidencia_seguimiento_id` AS `incidencia_seguimiento_id`, `incidencias_alertazabbix`.`event_id` AS `event_id`, `incidencias_alertazabbix`.`estado_zabbix` AS `estado_zabbix`, `incidencias_alertazabbix`.`fecha_evento` AS `fecha_evento`, `incidencias_alertazabbix`.`fecha_recuperacion` AS `fecha_recuperacion` FROM `incidencias_alertazabbix` WHERE `incidencias_alertazabbix`.`id` IN (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
+            "explain": [
+              {
+                "id": 1,
+                "select_type": "SIMPLE",
+                "table": "incidencias_alertazabbix",
+                "type": "range",
+                "possible_keys": "PRIMARY",
+                "key": "PRIMARY",
+                "key_len": "8",
+                "ref": null,
+                "rows": "233",
+                "Extra": "Using where"
+              }
+            ]
+          }
+        ]
+      },
+      "historial_case": {
+        "mediana": 1.620919100008905,
+        "muestras": [
+          {
+            "segundos": 18.720274300081655,
+            "consultas": 1
+          },
+          {
+            "segundos": 1.620919100008905,
+            "consultas": 1
+          },
+          {
+            "segundos": 0.36506420001387596,
+            "consultas": 1
+          }
+        ]
+      },
+      "historial_accion": {
+        "mediana": 0.23995660012587905,
+        "muestras": [
+          {
+            "segundos": 0.22739539993926883,
+            "consultas": 1
+          },
+          {
+            "segundos": 0.24121610005386174,
+            "consultas": 1
+          },
+          {
+            "segundos": 0.23995660012587905,
+            "consultas": 1
+          }
+        ]
+      },
+      "recientes_or_full": {
+        "mediana": 4.267930000089109,
+        "muestras": [
+          {
+            "segundos": 4.906429700087756,
+            "consultas": 1
+          },
+          {
+            "segundos": 4.267930000089109,
+            "consultas": 1
+          },
+          {
+            "segundos": 3.5343890998046845,
+            "consultas": 1
+          }
+        ]
+      },
+      "recientes_or_ids": {
+        "mediana": 6.209725999971852,
+        "muestras": [
+          {
+            "segundos": 4.645746399881318,
+            "consultas": 2
+          },
+          {
+            "segundos": 6.209725999971852,
+            "consultas": 2
+          },
+          {
+            "segundos": 6.4120234998408705,
+            "consultas": 2
+          }
+        ]
+      },
+      "recientes_split": {
+        "mediana": 6.644873300101608,
+        "muestras": [
+          {
+            "segundos": 6.088422300061211,
+            "consultas": 2
+          },
+          {
+            "segundos": 7.800022799987346,
+            "consultas": 2
+          },
+          {
+            "segundos": 6.644873300101608,
+            "consultas": 2
+          }
+        ]
+      },
+      "resumen_antes": {
+        "mediana": 33.9896826997865,
+        "muestras": [
+          {
+            "segundos": 33.9896826997865,
+            "consultas": 4
+          },
+          {
+            "segundos": 34.90188289992511,
+            "consultas": 4
+          },
+          {
+            "segundos": 27.94614789984189,
+            "consultas": 4
+          }
+        ]
+      }
+    }
+  },
+  "final_con_indices_oficiales": {
+    "resumen_antes": {
+      "mediana": 2.5902017999906093,
+      "muestras": [
+        {
+          "segundos": 3.4782195000443608,
+          "consultas": 4
+        },
+        {
+          "segundos": 2.5902017999906093,
+          "consultas": 4
+        },
+        {
+          "segundos": 2.338114299811423,
+          "consultas": 4
+        }
+      ],
+      "sql": [
+        {
+          "sql": "SELECT `incidencias_incidencia`.`id` AS `pk`, `incidencias_incidencia`.`estado` AS `estado`, `incidencias_incidencia`.`origen` AS `origen`, `incidencias_incidencia`.`tecnico_asignado_id` AS `tecnico_asignado_id`, `incidencias_incidencia`.`fecha_cierre` AS `fecha_cierre`, `incidencias_incidencia`.`fecha_deteccion` AS `fecha_deteccion`, `incidencias_incidencia`.`severidad` AS `severidad`, `incidencias_incidencia`.`prioridad` AS `prioridad`, `incidencias_incidencia`.`fecha_registro` AS `fecha_registro`, `incidencias_incidencia`.`fecha_asignacion` AS `fecha_asignacion`, `incidencias_incidencia`.`fecha_inicio_atencion` AS `fecha_inicio_atencion`, `incidencias_incidencia`.`fecha_resolucion` AS `fecha_resolucion`, `incidencias_incidencia`.`sla_id` AS `sla_id`, `incidencias_slaincidencia`.`tiempo_max_asignacion_min` AS `sla__tiempo_max_asignacion_min`, `incidencias_slaincidencia`.`tiempo_max_inicio_atencion_min` AS `sla__tiempo_max_inicio_atencion_min`, `incidencias_slaincidencia`.`tiempo_max_resolucion_min` AS `sla__tiempo_max_resolucion_min`, `incidencias_incidencia`.`alerta_zabbix_id` AS `alerta_zabbix_id`, `incidencias_alertazabbix`.`event_id` AS `alerta_zabbix__event_id`, `incidencias_alertazabbix`.`estado_zabbix` AS `alerta_zabbix__estado_zabbix`, `incidencias_alertazabbix`.`fecha_evento` AS `alerta_zabbix__fecha_evento`, `incidencias_alertazabbix`.`fecha_recuperacion` AS `alerta_zabbix__fecha_recuperacion` FROM `incidencias_incidencia` LEFT OUTER JOIN `incidencias_slaincidencia` ON (`incidencias_incidencia`.`sla_id` = `incidencias_slaincidencia`.`id`) LEFT OUTER JOIN `incidencias_alertazabbix` ON (`incidencias_incidencia`.`alerta_zabbix_id` = `incidencias_alertazabbix`.`id`)",
+          "explain": [
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "incidencias_incidencia",
+              "type": "ALL",
+              "possible_keys": null,
+              "key": null,
+              "key_len": null,
+              "ref": null,
+              "rows": "273",
+              "Extra": ""
+            },
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "incidencias_slaincidencia",
+              "type": "eq_ref",
+              "possible_keys": "PRIMARY",
+              "key": "PRIMARY",
+              "key_len": "8",
+              "ref": "noc_sql_1770bdc940ce.incidencias_incidencia.sla_id",
+              "rows": "1",
+              "Extra": "Using where"
+            },
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "incidencias_alertazabbix",
+              "type": "eq_ref",
+              "possible_keys": "PRIMARY",
+              "key": "PRIMARY",
+              "key_len": "8",
+              "ref": "noc_sql_1770bdc940ce.incidencias_incidencia.alerta_zabbix_id",
+              "rows": "1",
+              "Extra": "Using where"
+            }
+          ]
+        },
+        {
+          "sql": "SELECT `pk`, `incidencia_seguimiento_id`, `event_id`, `estado_zabbix`, `fecha_evento`, `fecha_recuperacion` FROM ( SELECT * FROM ( SELECT `incidencias_alertazabbix`.`id` AS `pk`, `incidencias_alertazabbix`.`incidencia_seguimiento_id` AS `incidencia_seguimiento_id`, `incidencias_alertazabbix`.`event_id` AS `event_id`, `incidencias_alertazabbix`.`estado_zabbix` AS `estado_zabbix`, `incidencias_alertazabbix`.`fecha_evento` AS `fecha_evento`, `incidencias_alertazabbix`.`fecha_recuperacion` AS `fecha_recuperacion`, ROW_NUMBER() OVER (PARTITION BY `incidencias_alertazabbix`.`incidencia_seguimiento_id` ORDER BY `incidencias_alertazabbix`.`fecha_evento` DESC, `incidencias_alertazabbix`.`id` DESC) AS `qual0` FROM `incidencias_alertazabbix` WHERE `incidencias_alertazabbix`.`incidencia_seguimiento_id` IN (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) ) `qualify` WHERE `qual0` = %s ) `qualify_mask`",
+          "explain": [
+            {
+              "id": 1,
+              "select_type": "PRIMARY",
+              "table": "<derived3>",
+              "type": "ALL",
+              "possible_keys": null,
+              "key": null,
+              "key_len": null,
+              "ref": null,
+              "rows": "24843",
+              "Extra": "Using where"
+            },
+            {
+              "id": 3,
+              "select_type": "DERIVED",
+              "table": "incidencias_alertazabbix",
+              "type": "ALL",
+              "possible_keys": "zbx_noc_ultimo_idx,zbx_noc_recuperacion_idx",
+              "key": null,
+              "key_len": null,
+              "ref": null,
+              "rows": "43340",
+              "Extra": "Using where; Using temporary"
+            }
+          ]
+        },
+        {
+          "sql": "SELECT `incidencias_historialincidencia`.`incidencia_id` AS `incidencia_id`, MAX(CASE WHEN (NOT (`incidencias_historialincidencia`.`accion` = %s) AND (NOT (`incidencias_historialincidencia`.`accion` = %s) OR `incidencias_historialincidencia`.`incidencia_id` IN (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s))) THEN `incidencias_historialincidencia`.`fecha_evento` ELSE NULL END) AS `ultima`, MAX(CASE WHEN `incidencias_historialincidencia`.`accion` = %s THEN %s ELSE %s END) AS `reincidente` FROM `incidencias_historialincidencia` WHERE `incidencias_historialincidencia`.`incidencia_id` IN (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) GROUP BY 1 ORDER BY NULL",
+          "explain": [
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "incidencias_historialincidencia",
+              "type": "range",
+              "possible_keys": "hist_noc_accion_fecha_idx",
+              "key": "hist_noc_accion_fecha_idx",
+              "key_len": "8",
+              "ref": null,
+              "rows": "10920",
+              "Extra": "Using where; Using index"
+            }
+          ]
+        },
+        {
+          "sql": "SELECT `incidencias_alertazabbix`.`id` AS `pk`, `incidencias_alertazabbix`.`incidencia_seguimiento_id` AS `incidencia_seguimiento_id`, `incidencias_alertazabbix`.`event_id` AS `event_id`, `incidencias_alertazabbix`.`estado_zabbix` AS `estado_zabbix`, `incidencias_alertazabbix`.`fecha_evento` AS `fecha_evento`, `incidencias_alertazabbix`.`fecha_recuperacion` AS `fecha_recuperacion` FROM `incidencias_alertazabbix` WHERE (`incidencias_alertazabbix`.`incidencia_seguimiento_id` IN (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) AND (`incidencias_alertazabbix`.`fecha_evento` BETWEEN %s AND %s OR `incidencias_alertazabbix`.`fecha_recuperacion` BETWEEN %s AND %s))",
+          "explain": [
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "incidencias_alertazabbix",
+              "type": "index_merge",
+              "possible_keys": "incidencias_fecha_e_13eb8f_idx,zbx_noc_ultimo_idx,zbx_noc_recuperacion_idx",
+              "key": "incidencias_fecha_e_13eb8f_idx,zbx_noc_recuperacion_idx",
+              "key_len": "8,18",
+              "ref": null,
+              "rows": "1384",
+              "Extra": "Using sort_union(incidencias_fecha_e_13eb8f_idx,zbx_noc_recuperacion_idx); Using where"
+            }
+          ]
+        }
+      ]
+    },
+    "resumen_despues": {
+      "mediana": 0.8222744998056442,
+      "muestras": [
+        {
+          "segundos": 0.8222744998056442,
+          "consultas": 7
+        },
+        {
+          "segundos": 0.6706368001177907,
+          "consultas": 7
+        },
+        {
+          "segundos": 0.8790784999728203,
+          "consultas": 7
+        }
+      ],
+      "sql": [
+        {
+          "sql": "SELECT `incidencias_incidencia`.`id` AS `pk`, `incidencias_incidencia`.`estado` AS `estado`, `incidencias_incidencia`.`origen` AS `origen`, `incidencias_incidencia`.`tecnico_asignado_id` AS `tecnico_asignado_id`, `incidencias_incidencia`.`fecha_cierre` AS `fecha_cierre`, `incidencias_incidencia`.`fecha_deteccion` AS `fecha_deteccion`, `incidencias_incidencia`.`severidad` AS `severidad`, `incidencias_incidencia`.`prioridad` AS `prioridad`, `incidencias_incidencia`.`fecha_registro` AS `fecha_registro`, `incidencias_incidencia`.`fecha_asignacion` AS `fecha_asignacion`, `incidencias_incidencia`.`fecha_inicio_atencion` AS `fecha_inicio_atencion`, `incidencias_incidencia`.`fecha_resolucion` AS `fecha_resolucion`, `incidencias_incidencia`.`sla_id` AS `sla_id`, `incidencias_slaincidencia`.`tiempo_max_asignacion_min` AS `sla__tiempo_max_asignacion_min`, `incidencias_slaincidencia`.`tiempo_max_inicio_atencion_min` AS `sla__tiempo_max_inicio_atencion_min`, `incidencias_slaincidencia`.`tiempo_max_resolucion_min` AS `sla__tiempo_max_resolucion_min`, `incidencias_incidencia`.`alerta_zabbix_id` AS `alerta_zabbix_id`, `incidencias_alertazabbix`.`event_id` AS `alerta_zabbix__event_id`, `incidencias_alertazabbix`.`estado_zabbix` AS `alerta_zabbix__estado_zabbix`, `incidencias_alertazabbix`.`fecha_evento` AS `alerta_zabbix__fecha_evento`, `incidencias_alertazabbix`.`fecha_recuperacion` AS `alerta_zabbix__fecha_recuperacion` FROM `incidencias_incidencia` LEFT OUTER JOIN `incidencias_slaincidencia` ON (`incidencias_incidencia`.`sla_id` = `incidencias_slaincidencia`.`id`) LEFT OUTER JOIN `incidencias_alertazabbix` ON (`incidencias_incidencia`.`alerta_zabbix_id` = `incidencias_alertazabbix`.`id`)",
+          "explain": [
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "incidencias_incidencia",
+              "type": "ALL",
+              "possible_keys": null,
+              "key": null,
+              "key_len": null,
+              "ref": null,
+              "rows": "273",
+              "Extra": ""
+            },
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "incidencias_slaincidencia",
+              "type": "eq_ref",
+              "possible_keys": "PRIMARY",
+              "key": "PRIMARY",
+              "key_len": "8",
+              "ref": "noc_sql_1770bdc940ce.incidencias_incidencia.sla_id",
+              "rows": "1",
+              "Extra": "Using where"
+            },
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "incidencias_alertazabbix",
+              "type": "eq_ref",
+              "possible_keys": "PRIMARY",
+              "key": "PRIMARY",
+              "key_len": "8",
+              "ref": "noc_sql_1770bdc940ce.incidencias_incidencia.alerta_zabbix_id",
+              "rows": "1",
+              "Extra": "Using where"
+            }
+          ]
+        },
+        {
+          "sql": "SELECT `incidencias_alertazabbix`.`incidencia_seguimiento_id` AS `incidencia_seguimiento_id`, MAX(`incidencias_alertazabbix`.`fecha_evento`) AS `ultima` FROM `incidencias_alertazabbix` WHERE `incidencias_alertazabbix`.`incidencia_seguimiento_id` IN (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) GROUP BY 1 ORDER BY NULL",
+          "explain": [
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "incidencias_alertazabbix",
+              "type": "range",
+              "possible_keys": "zbx_noc_ultimo_idx,zbx_noc_recuperacion_idx",
+              "key": "zbx_noc_ultimo_idx",
+              "key_len": "9",
+              "ref": null,
+              "rows": "273",
+              "Extra": "Using where; Using index for group-by"
+            }
+          ]
+        },
+        {
+          "sql": "SELECT `incidencias_alertazabbix`.`incidencia_seguimiento_id` AS `incidencia_seguimiento_id`, MAX(`incidencias_alertazabbix`.`id`) AS `ultima_pk` FROM `incidencias_alertazabbix` WHERE ((`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s)) GROUP BY 1 ORDER BY NULL",
+          "explain": [
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "incidencias_alertazabbix",
+              "type": "range",
+              "possible_keys": "incidencias_fecha_e_13eb8f_idx,zbx_noc_ultimo_idx,zbx_noc_recuperacion_idx",
+              "key": "zbx_noc_ultimo_idx",
+              "key_len": "17",
+              "ref": null,
+              "rows": "1",
+              "Extra": "Using where; Using index for group-by"
+            }
+          ]
+        },
+        {
+          "sql": "SELECT `incidencias_alertazabbix`.`id` AS `pk`, `incidencias_alertazabbix`.`incidencia_seguimiento_id` AS `incidencia_seguimiento_id`, `incidencias_alertazabbix`.`event_id` AS `event_id`, `incidencias_alertazabbix`.`estado_zabbix` AS `estado_zabbix`, `incidencias_alertazabbix`.`fecha_evento` AS `fecha_evento`, `incidencias_alertazabbix`.`fecha_recuperacion` AS `fecha_recuperacion` FROM `incidencias_alertazabbix` WHERE (`incidencias_alertazabbix`.`incidencia_seguimiento_id` IN (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) AND `incidencias_alertazabbix`.`fecha_evento` BETWEEN %s AND %s)",
+          "explain": [
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "incidencias_alertazabbix",
+              "type": "range",
+              "possible_keys": "incidencias_fecha_e_13eb8f_idx,zbx_noc_ultimo_idx,zbx_noc_recuperacion_idx",
+              "key": "zbx_noc_ultimo_idx",
+              "key_len": "17",
+              "ref": null,
+              "rows": "739",
+              "Extra": "Using index condition"
+            }
+          ]
+        },
+        {
+          "sql": "SELECT `incidencias_alertazabbix`.`id` AS `pk`, `incidencias_alertazabbix`.`incidencia_seguimiento_id` AS `incidencia_seguimiento_id`, `incidencias_alertazabbix`.`event_id` AS `event_id`, `incidencias_alertazabbix`.`estado_zabbix` AS `estado_zabbix`, `incidencias_alertazabbix`.`fecha_evento` AS `fecha_evento`, `incidencias_alertazabbix`.`fecha_recuperacion` AS `fecha_recuperacion` FROM `incidencias_alertazabbix` WHERE (`incidencias_alertazabbix`.`incidencia_seguimiento_id` IN (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) AND `incidencias_alertazabbix`.`fecha_recuperacion` BETWEEN %s AND %s)",
+          "explain": [
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "incidencias_alertazabbix",
+              "type": "range",
+              "possible_keys": "zbx_noc_ultimo_idx,zbx_noc_recuperacion_idx",
+              "key": "zbx_noc_recuperacion_idx",
+              "key_len": "18",
+              "ref": null,
+              "rows": "565",
+              "Extra": "Using index condition"
+            }
+          ]
+        },
+        {
+          "sql": "SELECT DISTINCT `incidencias_historialincidencia`.`incidencia_id` AS `incidencia_id` FROM `incidencias_historialincidencia` WHERE (`incidencias_historialincidencia`.`incidencia_id` IN (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) AND `incidencias_historialincidencia`.`accion` = %s)",
+          "explain": [
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "incidencias_historialincidencia",
+              "type": "range",
+              "possible_keys": "incidencias_accion_69c1e6_idx,hist_noc_accion_fecha_idx",
+              "key": "hist_noc_accion_fecha_idx",
+              "key_len": "410",
+              "ref": null,
+              "rows": "68",
+              "Extra": "Using where; Using index for group-by"
+            }
+          ]
+        },
+        {
+          "sql": "SELECT `incidencias_historialincidencia`.`incidencia_id` AS `incidencia_id`, `incidencias_historialincidencia`.`accion` AS `accion`, MAX(`incidencias_historialincidencia`.`fecha_evento`) AS `ultima` FROM `incidencias_historialincidencia` WHERE (`incidencias_historialincidencia`.`incidencia_id` IN (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) AND NOT (`incidencias_historialincidencia`.`accion` = %s) AND (NOT (`incidencias_historialincidencia`.`accion` = %s) OR `incidencias_historialincidencia`.`incidencia_id` IN (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s))) GROUP BY 1, 2 ORDER BY NULL",
+          "explain": [
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "incidencias_historialincidencia",
+              "type": "range",
+              "possible_keys": "incidencias_accion_69c1e6_idx,hist_noc_accion_fecha_idx",
+              "key": "hist_noc_accion_fecha_idx",
+              "key_len": "410",
+              "ref": null,
+              "rows": "112",
+              "Extra": "Using where; Using index for group-by"
+            }
+          ]
+        }
+      ]
+    },
+    "paginar_antes": {
+      "mediana": 2.90691509982571,
+      "muestras": [
+        {
+          "segundos": 2.90691509982571,
+          "consultas": 5
+        },
+        {
+          "segundos": 3.491583399940282,
+          "consultas": 5
+        },
+        {
+          "segundos": 2.6905347001738846,
+          "consultas": 5
+        }
+      ]
+    },
+    "paginar_despues": {
+      "mediana": 1.185784799978137,
+      "muestras": [
+        {
+          "segundos": 0.9057699998375028,
+          "consultas": 8
+        },
+        {
+          "segundos": 1.185784799978137,
+          "consultas": 8
+        },
+        {
+          "segundos": 1.2158522999379784,
+          "consultas": 8
+        }
+      ],
+      "sql": [
+        {
+          "sql": "SELECT `incidencias_incidencia`.`id` AS `pk`, `incidencias_incidencia`.`estado` AS `estado`, `incidencias_incidencia`.`origen` AS `origen`, `incidencias_incidencia`.`tecnico_asignado_id` AS `tecnico_asignado_id`, `incidencias_incidencia`.`fecha_cierre` AS `fecha_cierre`, `incidencias_incidencia`.`fecha_deteccion` AS `fecha_deteccion`, `incidencias_incidencia`.`severidad` AS `severidad`, `incidencias_incidencia`.`prioridad` AS `prioridad`, `incidencias_incidencia`.`fecha_registro` AS `fecha_registro`, `incidencias_incidencia`.`fecha_asignacion` AS `fecha_asignacion`, `incidencias_incidencia`.`fecha_inicio_atencion` AS `fecha_inicio_atencion`, `incidencias_incidencia`.`fecha_resolucion` AS `fecha_resolucion`, `incidencias_incidencia`.`sla_id` AS `sla_id`, `incidencias_slaincidencia`.`tiempo_max_asignacion_min` AS `sla__tiempo_max_asignacion_min`, `incidencias_slaincidencia`.`tiempo_max_inicio_atencion_min` AS `sla__tiempo_max_inicio_atencion_min`, `incidencias_slaincidencia`.`tiempo_max_resolucion_min` AS `sla__tiempo_max_resolucion_min`, `incidencias_incidencia`.`alerta_zabbix_id` AS `alerta_zabbix_id`, `incidencias_alertazabbix`.`event_id` AS `alerta_zabbix__event_id`, `incidencias_alertazabbix`.`estado_zabbix` AS `alerta_zabbix__estado_zabbix`, `incidencias_alertazabbix`.`fecha_evento` AS `alerta_zabbix__fecha_evento`, `incidencias_alertazabbix`.`fecha_recuperacion` AS `alerta_zabbix__fecha_recuperacion` FROM `incidencias_incidencia` LEFT OUTER JOIN `incidencias_slaincidencia` ON (`incidencias_incidencia`.`sla_id` = `incidencias_slaincidencia`.`id`) LEFT OUTER JOIN `incidencias_alertazabbix` ON (`incidencias_incidencia`.`alerta_zabbix_id` = `incidencias_alertazabbix`.`id`)",
+          "explain": [
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "incidencias_incidencia",
+              "type": "ALL",
+              "possible_keys": null,
+              "key": null,
+              "key_len": null,
+              "ref": null,
+              "rows": "273",
+              "Extra": ""
+            },
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "incidencias_slaincidencia",
+              "type": "eq_ref",
+              "possible_keys": "PRIMARY",
+              "key": "PRIMARY",
+              "key_len": "8",
+              "ref": "noc_sql_1770bdc940ce.incidencias_incidencia.sla_id",
+              "rows": "1",
+              "Extra": "Using where"
+            },
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "incidencias_alertazabbix",
+              "type": "eq_ref",
+              "possible_keys": "PRIMARY",
+              "key": "PRIMARY",
+              "key_len": "8",
+              "ref": "noc_sql_1770bdc940ce.incidencias_incidencia.alerta_zabbix_id",
+              "rows": "1",
+              "Extra": "Using where"
+            }
+          ]
+        },
+        {
+          "sql": "SELECT `incidencias_alertazabbix`.`incidencia_seguimiento_id` AS `incidencia_seguimiento_id`, MAX(`incidencias_alertazabbix`.`fecha_evento`) AS `ultima` FROM `incidencias_alertazabbix` WHERE `incidencias_alertazabbix`.`incidencia_seguimiento_id` IN (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) GROUP BY 1 ORDER BY NULL",
+          "explain": [
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "incidencias_alertazabbix",
+              "type": "range",
+              "possible_keys": "zbx_noc_ultimo_idx,zbx_noc_recuperacion_idx",
+              "key": "zbx_noc_ultimo_idx",
+              "key_len": "9",
+              "ref": null,
+              "rows": "273",
+              "Extra": "Using where; Using index for group-by"
+            }
+          ]
+        },
+        {
+          "sql": "SELECT `incidencias_alertazabbix`.`incidencia_seguimiento_id` AS `incidencia_seguimiento_id`, MAX(`incidencias_alertazabbix`.`id`) AS `ultima_pk` FROM `incidencias_alertazabbix` WHERE ((`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s) OR (`incidencias_alertazabbix`.`fecha_evento` = %s AND `incidencias_alertazabbix`.`incidencia_seguimiento_id` = %s)) GROUP BY 1 ORDER BY NULL",
+          "explain": [
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "incidencias_alertazabbix",
+              "type": "range",
+              "possible_keys": "incidencias_fecha_e_13eb8f_idx,zbx_noc_ultimo_idx,zbx_noc_recuperacion_idx",
+              "key": "zbx_noc_ultimo_idx",
+              "key_len": "17",
+              "ref": null,
+              "rows": "1",
+              "Extra": "Using where; Using index for group-by"
+            }
+          ]
+        },
+        {
+          "sql": "SELECT `incidencias_alertazabbix`.`id` AS `pk`, `incidencias_alertazabbix`.`incidencia_seguimiento_id` AS `incidencia_seguimiento_id`, `incidencias_alertazabbix`.`event_id` AS `event_id`, `incidencias_alertazabbix`.`estado_zabbix` AS `estado_zabbix`, `incidencias_alertazabbix`.`fecha_evento` AS `fecha_evento`, `incidencias_alertazabbix`.`fecha_recuperacion` AS `fecha_recuperacion` FROM `incidencias_alertazabbix` WHERE (`incidencias_alertazabbix`.`incidencia_seguimiento_id` IN (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) AND `incidencias_alertazabbix`.`fecha_evento` BETWEEN %s AND %s)",
+          "explain": [
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "incidencias_alertazabbix",
+              "type": "range",
+              "possible_keys": "incidencias_fecha_e_13eb8f_idx,zbx_noc_ultimo_idx,zbx_noc_recuperacion_idx",
+              "key": "zbx_noc_ultimo_idx",
+              "key_len": "17",
+              "ref": null,
+              "rows": "739",
+              "Extra": "Using index condition"
+            }
+          ]
+        },
+        {
+          "sql": "SELECT `incidencias_alertazabbix`.`id` AS `pk`, `incidencias_alertazabbix`.`incidencia_seguimiento_id` AS `incidencia_seguimiento_id`, `incidencias_alertazabbix`.`event_id` AS `event_id`, `incidencias_alertazabbix`.`estado_zabbix` AS `estado_zabbix`, `incidencias_alertazabbix`.`fecha_evento` AS `fecha_evento`, `incidencias_alertazabbix`.`fecha_recuperacion` AS `fecha_recuperacion` FROM `incidencias_alertazabbix` WHERE (`incidencias_alertazabbix`.`incidencia_seguimiento_id` IN (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) AND `incidencias_alertazabbix`.`fecha_recuperacion` BETWEEN %s AND %s)",
+          "explain": [
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "incidencias_alertazabbix",
+              "type": "range",
+              "possible_keys": "zbx_noc_ultimo_idx,zbx_noc_recuperacion_idx",
+              "key": "zbx_noc_recuperacion_idx",
+              "key_len": "18",
+              "ref": null,
+              "rows": "565",
+              "Extra": "Using index condition"
+            }
+          ]
+        },
+        {
+          "sql": "SELECT DISTINCT `incidencias_historialincidencia`.`incidencia_id` AS `incidencia_id` FROM `incidencias_historialincidencia` WHERE (`incidencias_historialincidencia`.`incidencia_id` IN (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) AND `incidencias_historialincidencia`.`accion` = %s)",
+          "explain": [
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "incidencias_historialincidencia",
+              "type": "range",
+              "possible_keys": "incidencias_accion_69c1e6_idx,hist_noc_accion_fecha_idx",
+              "key": "hist_noc_accion_fecha_idx",
+              "key_len": "410",
+              "ref": null,
+              "rows": "68",
+              "Extra": "Using where; Using index for group-by"
+            }
+          ]
+        },
+        {
+          "sql": "SELECT `incidencias_historialincidencia`.`incidencia_id` AS `incidencia_id`, `incidencias_historialincidencia`.`accion` AS `accion`, MAX(`incidencias_historialincidencia`.`fecha_evento`) AS `ultima` FROM `incidencias_historialincidencia` WHERE (`incidencias_historialincidencia`.`incidencia_id` IN (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) AND NOT (`incidencias_historialincidencia`.`accion` = %s) AND (NOT (`incidencias_historialincidencia`.`accion` = %s) OR `incidencias_historialincidencia`.`incidencia_id` IN (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s))) GROUP BY 1, 2 ORDER BY NULL",
+          "explain": [
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "incidencias_historialincidencia",
+              "type": "range",
+              "possible_keys": "incidencias_accion_69c1e6_idx,hist_noc_accion_fecha_idx",
+              "key": "hist_noc_accion_fecha_idx",
+              "key_len": "410",
+              "ref": null,
+              "rows": "112",
+              "Extra": "Using where; Using index for group-by"
+            }
+          ]
+        },
+        {
+          "sql": "SELECT `incidencias_incidencia`.`id`, `incidencias_incidencia`.`creado_en`, `incidencias_incidencia`.`actualizado_en`, `incidencias_incidencia`.`creado_por_id`, `incidencias_incidencia`.`actualizado_por_id`, `incidencias_incidencia`.`alerta_zabbix_id`, `incidencias_incidencia`.`nodo_afectado_id`, `incidencias_incidencia`.`componente_principal_id`, `incidencias_incidencia`.`categoria_id`, `incidencias_incidencia`.`sla_id`, `incidencias_incidencia`.`tecnico_asignado_id`, `incidencias_incidencia`.`registrado_por_id`, `incidencias_incidencia`.`codigo`, `incidencias_incidencia`.`ticket_externo`, `incidencias_incidencia`.`titulo`, `incidencias_incidencia`.`descripcion`, `incidencias_incidencia`.`origen`, `incidencias_incidencia`.`tipo_afectacion`, `incidencias_incidencia`.`severidad`, `incidencias_incidencia`.`prioridad`, `incidencias_incidencia`.`estado`, `incidencias_incidencia`.`clientes_afectados_estimados`, `incidencias_incidencia`.`fecha_deteccion`, `incidencias_incidencia`.`fecha_registro`, `incidencias_incidencia`.`fecha_asignacion`, `incidencias_incidencia`.`fecha_inicio_atencion`, `incidencias_incidencia`.`fecha_resolucion`, `incidencias_incidencia`.`fecha_cierre`, `incidencias_incidencia`.`solucion`, `incidencias_incidencia`.`causa_raiz`, `incidencias_incidencia`.`observaciones`, `incidencias_incidencia`.`cumple_sla_registro`, `incidencias_incidencia`.`cumple_sla_asignacion`, `incidencias_incidencia`.`cumple_sla_inicio_atencion`, `incidencias_incidencia`.`cumple_sla_resolucion`, CASE WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s ELSE NULL END AS `zabbix_event_id`, CASE WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s ELSE NULL END AS `zabbix_estado`, CAST(CASE WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s ELSE NULL END AS datetime(6)) AS `zabbix_inicio`, CAST(CASE WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL ELSE NULL END AS datetime(6)) AS `zabbix_recuperacion`, CASE WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s ELSE %s END AS `zabbix_reincidente`, CAST(CASE WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s ELSE NULL END AS datetime(6)) AS `actividad_historial`, CAST(CASE WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s ELSE NULL END AS datetime(6)) AS `ultima_actividad`, CASE WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN NULL WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s ELSE NULL END AS `tiempo_afectacion`, CASE WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s ELSE NULL END AS `noc_sla_estado`, CASE WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s ELSE %s END AS `zabbix_flapping_reciente`, CASE WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s ELSE NULL END AS `zabbix_cambios_recientes`, `incidencias_nodo`.`id`, `incidencias_nodo`.`creado_en`, `incidencias_nodo`.`actualizado_en`, `incidencias_nodo`.`creado_por_id`, `incidencias_nodo`.`actualizado_por_id`, `incidencias_nodo`.`activo`, `incidencias_nodo`.`ubicacion_id`, `incidencias_nodo`.`codigo`, `incidencias_nodo`.`nombre`, `incidencias_nodo`.`descripcion`, `incidencias_nodo`.`direccion_referencia`, `incidencias_nodo`.`latitud`, `incidencias_nodo`.`longitud`, `incidencias_nodo`.`estado`, `incidencias_nodo`.`criticidad`, `incidencias_nodo`.`clientes_estimados`, `auth_user`.`id`, `auth_user`.`password`, `auth_user`.`last_login`, `auth_user`.`is_superuser`, `auth_user`.`username`, `auth_user`.`first_name`, `auth_user`.`last_name`, `auth_user`.`email`, `auth_user`.`is_staff`, `auth_user`.`is_active`, `auth_user`.`date_joined` FROM `incidencias_incidencia` INNER JOIN `incidencias_nodo` ON (`incidencias_incidencia`.`nodo_afectado_id` = `incidencias_nodo`.`id`) LEFT OUTER JOIN `auth_user` ON (`incidencias_incidencia`.`tecnico_asignado_id` = `auth_user`.`id`) WHERE `incidencias_incidencia`.`id` IN (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) ORDER BY CASE WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s WHEN `incidencias_incidencia`.`id` = %s THEN %s ELSE %s END ASC",
+          "explain": [
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "incidencias_nodo",
+              "type": "ALL",
+              "possible_keys": "PRIMARY",
+              "key": null,
+              "key_len": null,
+              "ref": null,
+              "rows": "1",
+              "Extra": "Using temporary; Using filesort"
+            },
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "incidencias_incidencia",
+              "type": "ref",
+              "possible_keys": "PRIMARY,incidencias_incidenc_nodo_afectado_id_d39f7b14_fk_incidenci",
+              "key": "incidencias_incidenc_nodo_afectado_id_d39f7b14_fk_incidenci",
+              "key_len": "8",
+              "ref": "noc_sql_1770bdc940ce.incidencias_nodo.id",
+              "rows": "1",
+              "Extra": "Using index condition"
+            },
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "auth_user",
+              "type": "eq_ref",
+              "possible_keys": "PRIMARY",
+              "key": "PRIMARY",
+              "key_len": "4",
+              "ref": "noc_sql_1770bdc940ce.incidencias_incidencia.tecnico_asignado_id",
+              "rows": "1",
+              "Extra": "Using where"
+            }
+          ]
+        }
+      ]
+    },
+    "http_antes": {
+      "mediana": 3.011414899956435,
+      "muestras": [
+        {
+          "segundos": 3.6830925000831485,
+          "consultas": 10
+        },
+        {
+          "segundos": 2.7801379000302404,
+          "consultas": 10
+        },
+        {
+          "segundos": 3.011414899956435,
+          "consultas": 10
+        }
+      ]
+    },
+    "http_despues": {
+      "mediana": 1.0164123000577092,
+      "muestras": [
+        {
+          "segundos": 1.0005796002224088,
+          "consultas": 13
+        },
+        {
+          "segundos": 1.0164123000577092,
+          "consultas": 13
+        },
+        {
+          "segundos": 1.033951399847865,
+          "consultas": 13
+        }
+      ]
+    }
+  },
+  "integridad_conservada": true,
+  "migracion_reversible": true,
+  "show_index_final": {
+    "incidencias_alertazabbix": [
+      {
+        "Table": "incidencias_alertazabbix",
+        "Non_unique": 0,
+        "Key_name": "PRIMARY",
+        "Seq_in_index": 1,
+        "Column_name": "id",
+        "Collation": "A",
+        "Cardinality": 43340,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_alertazabbix",
+        "Non_unique": 0,
+        "Key_name": "event_id",
+        "Seq_in_index": 1,
+        "Column_name": "event_id",
+        "Collation": "A",
+        "Cardinality": 43340,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_alertazabbix",
+        "Non_unique": 1,
+        "Key_name": "incidencias_event_i_e706dd_idx",
+        "Seq_in_index": 1,
+        "Column_name": "event_id",
+        "Collation": "A",
+        "Cardinality": 43340,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_alertazabbix",
+        "Non_unique": 1,
+        "Key_name": "incidencias_trigger_c7e377_idx",
+        "Seq_in_index": 1,
+        "Column_name": "trigger_id",
+        "Collation": "A",
+        "Cardinality": 541,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "YES",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_alertazabbix",
+        "Non_unique": 1,
+        "Key_name": "incidencias_problem_f71ebc_idx",
+        "Seq_in_index": 1,
+        "Column_name": "problem_id",
+        "Collation": "A",
+        "Cardinality": 2,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "YES",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_alertazabbix",
+        "Non_unique": 1,
+        "Key_name": "incidencias_host_id_bfea11_idx",
+        "Seq_in_index": 1,
+        "Column_name": "host_id",
+        "Collation": "A",
+        "Cardinality": 2,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_alertazabbix",
+        "Non_unique": 1,
+        "Key_name": "incidencias_estado__6d930f_idx",
+        "Seq_in_index": 1,
+        "Column_name": "estado_zabbix",
+        "Collation": "A",
+        "Cardinality": 2,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_alertazabbix",
+        "Non_unique": 1,
+        "Key_name": "incidencias_severid_3d29f2_idx",
+        "Seq_in_index": 1,
+        "Column_name": "severidad",
+        "Collation": "A",
+        "Cardinality": 2,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_alertazabbix",
+        "Non_unique": 1,
+        "Key_name": "incidencias_fecha_e_13eb8f_idx",
+        "Seq_in_index": 1,
+        "Column_name": "fecha_evento",
+        "Collation": "A",
+        "Cardinality": 43340,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_alertazabbix",
+        "Non_unique": 1,
+        "Key_name": "incidencias_procesa_07d646_idx",
+        "Seq_in_index": 1,
+        "Column_name": "procesada",
+        "Collation": "A",
+        "Cardinality": 2,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_alertazabbix",
+        "Non_unique": 1,
+        "Key_name": "incidencias_alertaza_actualizado_por_id_d37b30a3_fk_auth_user",
+        "Seq_in_index": 1,
+        "Column_name": "actualizado_por_id",
+        "Collation": "A",
+        "Cardinality": 2,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "YES",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_alertazabbix",
+        "Non_unique": 1,
+        "Key_name": "incidencias_alertazabbix_creado_por_id_25943a4a_fk_auth_user_id",
+        "Seq_in_index": 1,
+        "Column_name": "creado_por_id",
+        "Collation": "A",
+        "Cardinality": 2,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "YES",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_alertazabbix",
+        "Non_unique": 1,
+        "Key_name": "incidencias_alertaza_componente_red_id_e5997ad6_fk_incidenci",
+        "Seq_in_index": 1,
+        "Column_name": "componente_red_id",
+        "Collation": "A",
+        "Cardinality": 2,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_alertazabbix",
+        "Non_unique": 1,
+        "Key_name": "zbx_noc_fk_restore_idx",
+        "Seq_in_index": 1,
+        "Column_name": "incidencia_seguimiento_id",
+        "Collation": "A",
+        "Cardinality": 461,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "YES",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_alertazabbix",
+        "Non_unique": 1,
+        "Key_name": "zbx_noc_ultimo_idx",
+        "Seq_in_index": 1,
+        "Column_name": "incidencia_seguimiento_id",
+        "Collation": "A",
+        "Cardinality": 451,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "YES",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_alertazabbix",
+        "Non_unique": 1,
+        "Key_name": "zbx_noc_ultimo_idx",
+        "Seq_in_index": 2,
+        "Column_name": "fecha_evento",
+        "Collation": "A",
+        "Cardinality": 43340,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_alertazabbix",
+        "Non_unique": 1,
+        "Key_name": "zbx_noc_ultimo_idx",
+        "Seq_in_index": 3,
+        "Column_name": "id",
+        "Collation": "A",
+        "Cardinality": 43340,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_alertazabbix",
+        "Non_unique": 1,
+        "Key_name": "zbx_noc_recuperacion_idx",
+        "Seq_in_index": 1,
+        "Column_name": "incidencia_seguimiento_id",
+        "Collation": "A",
+        "Cardinality": 476,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "YES",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_alertazabbix",
+        "Non_unique": 1,
+        "Key_name": "zbx_noc_recuperacion_idx",
+        "Seq_in_index": 2,
+        "Column_name": "fecha_recuperacion",
+        "Collation": "A",
+        "Cardinality": 43340,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "YES",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_alertazabbix",
+        "Non_unique": 1,
+        "Key_name": "zbx_noc_recuperacion_idx",
+        "Seq_in_index": 3,
+        "Column_name": "id",
+        "Collation": "A",
+        "Cardinality": 43340,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      }
+    ],
+    "incidencias_historialincidencia": [
+      {
+        "Table": "incidencias_historialincidencia",
+        "Non_unique": 0,
+        "Key_name": "PRIMARY",
+        "Seq_in_index": 1,
+        "Column_name": "id",
+        "Collation": "A",
+        "Cardinality": 22290,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_historialincidencia",
+        "Non_unique": 1,
+        "Key_name": "incidencias_accion_69c1e6_idx",
+        "Seq_in_index": 1,
+        "Column_name": "accion",
+        "Collation": "A",
+        "Cardinality": 6,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_historialincidencia",
+        "Non_unique": 1,
+        "Key_name": "incidencias_estado__f144fd_idx",
+        "Seq_in_index": 1,
+        "Column_name": "estado_anterior",
+        "Collation": "A",
+        "Cardinality": 2,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "YES",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_historialincidencia",
+        "Non_unique": 1,
+        "Key_name": "incidencias_estado__776879_idx",
+        "Seq_in_index": 1,
+        "Column_name": "estado_nuevo",
+        "Collation": "A",
+        "Cardinality": 2,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "YES",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_historialincidencia",
+        "Non_unique": 1,
+        "Key_name": "incidencias_fecha_e_611a37_idx",
+        "Seq_in_index": 1,
+        "Column_name": "fecha_evento",
+        "Collation": "A",
+        "Cardinality": 22290,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_historialincidencia",
+        "Non_unique": 1,
+        "Key_name": "incidencias_historia_actualizado_por_id_43a11534_fk_auth_user",
+        "Seq_in_index": 1,
+        "Column_name": "actualizado_por_id",
+        "Collation": "A",
+        "Cardinality": 2,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "YES",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_historialincidencia",
+        "Non_unique": 1,
+        "Key_name": "incidencias_historia_creado_por_id_e2105e59_fk_auth_user",
+        "Seq_in_index": 1,
+        "Column_name": "creado_por_id",
+        "Collation": "A",
+        "Cardinality": 2,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "YES",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_historialincidencia",
+        "Non_unique": 1,
+        "Key_name": "incidencias_historia_usuario_id_b1ff1578_fk_auth_user",
+        "Seq_in_index": 1,
+        "Column_name": "usuario_id",
+        "Collation": "A",
+        "Cardinality": 2,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "YES",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_historialincidencia",
+        "Non_unique": 1,
+        "Key_name": "hist_noc_fk_restore_idx",
+        "Seq_in_index": 1,
+        "Column_name": "incidencia_id",
+        "Collation": "A",
+        "Cardinality": 557,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_historialincidencia",
+        "Non_unique": 1,
+        "Key_name": "hist_noc_accion_fecha_idx",
+        "Seq_in_index": 1,
+        "Column_name": "incidencia_id",
+        "Collation": "A",
+        "Cardinality": 557,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_historialincidencia",
+        "Non_unique": 1,
+        "Key_name": "hist_noc_accion_fecha_idx",
+        "Seq_in_index": 2,
+        "Column_name": "accion",
+        "Collation": "A",
+        "Cardinality": 2229,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      },
+      {
+        "Table": "incidencias_historialincidencia",
+        "Non_unique": 1,
+        "Key_name": "hist_noc_accion_fecha_idx",
+        "Seq_in_index": 3,
+        "Column_name": "fecha_evento",
+        "Collation": "A",
+        "Cardinality": 22290,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Ignored": "NO"
+      }
+    ]
+  }
+}

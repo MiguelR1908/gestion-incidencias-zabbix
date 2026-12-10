@@ -731,6 +731,8 @@ class AlertaZabbix(ModeloAuditoria):
         verbose_name_plural = "Alertas Zabbix"
         ordering = ["-fecha_evento"]
         indexes = [
+            models.Index(fields=["incidencia_seguimiento", "fecha_evento", "id"], name="zbx_noc_ultimo_idx"),
+            models.Index(fields=["incidencia_seguimiento", "fecha_recuperacion", "id"], name="zbx_noc_recuperacion_idx"),
             models.Index(fields=["event_id"]),
             models.Index(fields=["trigger_id"]),
             models.Index(fields=["problem_id"]),
@@ -1573,6 +1575,7 @@ class HistorialIncidencia(ModeloAuditoria):
         verbose_name_plural = "Historial de incidencias"
         ordering = ["-fecha_evento"]
         indexes = [
+            models.Index(fields=["incidencia", "accion", "fecha_evento"], name="hist_noc_accion_fecha_idx"),
             models.Index(fields=["accion"]),
             models.Index(fields=["estado_anterior"]),
             models.Index(fields=["estado_nuevo"]),
